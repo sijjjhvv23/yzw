@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yzw - 游戏分区主页</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --gold: #f0a500;
+            --gold-hover: #ffbc2c;
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(78, 204, 163, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(78, 204, 163, 0.3) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        /* ========== Portal Layout ========== */
+        .portal {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 56px 24px 40px;
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(ellipse at center, rgba(78, 204, 163, 0.07) 0%, transparent 70%);
+        }
+
+        .portal-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .portal-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid rgba(78, 204, 163, 0.3);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .portal-header h1 {
+            font-size: clamp(36px, 7vw, 64px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .portal-header h1 .highlight {
+            color: var(--accent);
+        }
+
+        .portal-subtitle {
+            font-size: clamp(15px, 2.2vw, 18px);
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== 分区选择卡片 ========== */
+        .portal-grid {
+            width: 100%;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .portal-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+            padding: 36px 32px;
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+        }
+
+        .portal-card:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+        }
+
+        /* 卡片背景层 */
+        .card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .portal-card:hover .card-bg {
+            transform: scale(1.06);
+            filter: brightness(0.75);
+        }
+
+        .bg-mc {
+            background-image:
+                url(images/intro/build.jpg),
+                linear-gradient(145deg, #1b3b36 0%, #16213e 55%, #122629 100%);
+        }
+
+        .bg-pubg {
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(240, 165, 0, 0.22), transparent 55%),
+                linear-gradient(145deg, #2d2416 0%, #1d1c2e 55%, #161829 100%);
+        }
+
+        /* 遮罩层保障文字对比度 */
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            transition: background 0.35s ease;
+        }
+
+        .card-mc .card-overlay {
+            background: linear-gradient(160deg, rgba(16, 24, 42, 0.72) 0%, rgba(15, 22, 38, 0.88) 100%);
+        }
+
+        .card-pubg .card-overlay {
+            background: linear-gradient(160deg, rgba(24, 20, 32, 0.65) 0%, rgba(16, 18, 32, 0.88) 100%);
+        }
+
+        .card-mc:hover {
+            border-color: rgba(78, 204, 163, 0.55);
+        }
+
+        .card-pubg:hover {
+            border-color: rgba(240, 165, 0, 0.55);
+        }
+
+        .card-body,
+        .card-action {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .card-mc .card-tag {
+            color: var(--accent);
+            background: rgba(78, 204, 163, 0.12);
+            border: 1px solid rgba(78, 204, 163, 0.3);
+        }
+
+        .card-pubg .card-tag {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.12);
+            border: 1px solid rgba(240, 165, 0, 0.3);
+        }
+
+        .card-title {
+            font-size: clamp(26px, 3.6vw, 34px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 2px;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .card-action {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card-mc .card-action {
+            color: var(--accent);
+            border-bottom-color: rgba(78, 204, 163, 0.45);
+        }
+
+        .card-mc:hover .card-action {
+            color: #fff;
+            border-bottom-color: var(--accent);
+        }
+
+        .card-pubg .card-action {
+            color: var(--gold);
+            border-bottom-color: rgba(240, 165, 0, 0.45);
+        }
+
+        .card-pubg:hover .card-action {
+            color: #fff;
+            border-bottom-color: var(--gold);
+        }
+
+        .card-arrow {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+
+        .portal-card:hover .card-arrow {
+            transform: translateX(5px);
+        }
+
+        /* ========== 底部装饰线 ========== */
+        .portal-footer {
+            margin-top: 52px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .portal-footer::before,
+        .portal-footer::after {
+            content: "";
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .portal {
+                padding: 44px 20px 32px;
+            }
+
+            .portal-header {
+                margin-bottom: 32px;
+            }
+
+            .portal-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .portal-card {
+                min-height: 230px;
+                padding: 28px 24px;
+            }
+
+            .portal-footer {
+                margin-top: 36px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .portal-card,
+            .card-bg,
+            .card-overlay,
+            .card-action,
+            .card-arrow {
+                transition: none;
+            }
+
+            .portal-card:hover {
+                transform: none;
+            }
+
+            .portal-card:hover .card-bg {
+                transform: none;
+            }
+
+            .portal-card:hover .card-arrow {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 大主页分区入口 ==================== -->
+    <main class="portal">
+        <header class="portal-header">
+            <div class="portal-badge">MC · PUBG · 双分区入口</div>
+            <h1>欢迎来到 <span class="highlight">Yzw</span></h1>
+            <p class="portal-subtitle">请选择要进入的游戏栏目</p>
+        </header>
+
+        <nav class="portal-grid" aria-label="游戏分区选择">
+            <a href="mc.html" class="portal-card card-mc">
+                <div class="card-bg bg-mc" aria-hidden="true"></div>
+                <div class="card-overlay" aria-hidden="true"></div>
+                <div class="card-body">
+                    <span class="card-tag">Minecraft</span>
+                    <h2 class="card-title">MC 区</h2>
+                    <p class="card-desc">
+                        YzwCraft 我的世界生存服务器<br>
+                        纯生存 · 基岩版 · 插件服
+                    </p>
+                </div>
+                <span class="card-action">
+                    进入 MC 区 <span class="card-arrow" aria-hidden="true">&rarr;</span>
+                </span>
+            </a>
+
+            <a href="pubg.html" class="portal-card card-pubg">
+                <div class="card-bg bg-pubg" aria-hidden="true"></div>
+                <div class="card-overlay" aria-hidden="true"></div>
+                <div class="card-body">
+                    <span class="card-tag">PUBG</span>
+                    <h2 class="card-title">PUBG 区</h2>
+                    <p class="card-desc">
+                        绝地求生栏目<br>
+                        示例文本
+                    </p>
+                </div>
+                <span class="card-action">
+                    进入 PUBG 区 <span class="card-arrow" aria-hidden="true">&rarr;</span>
+                </span>
+            </a>
+        </nav>
+
+        <footer class="portal-footer">Yzw 游戏分区导航</footer>
+    </main>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+    </script>
+</body>
+</html>

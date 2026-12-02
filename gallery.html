@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图册 - YzwCraft</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --accent: #4ecca3;
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .grid-glow {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(78, 204, 163, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(78, 204, 163, 0.3) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 70%);
+            mask-image: radial-gradient(circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 70%);
+        }
+
+        a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #3db88e; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 24px; height: 64px;
+            background: var(--bg-nav); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+
+        .nav-links a {
+            display: inline-block; padding: 8px 20px; border-radius: 8px;
+            color: #c0c0d0; font-size: 15px; font-weight: 500;
+            transition: all 0.2s; letter-spacing: 0.5px; white-space: nowrap;
+        }
+        .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+        .nav-links a.active { color: var(--accent); background: rgba(78, 204, 163, 0.1); }
+
+        .nav-dropdown { position: relative; }
+        .nav-dropdown::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 10px; }
+
+        .dropdown-menu {
+            display: none; position: absolute; top: calc(100% + 6px); left: 50%;
+            transform: translateX(-50%); background: rgba(15, 15, 30, 0.98);
+            backdrop-filter: blur(16px); border: 1px solid var(--border);
+            border-radius: 10px; padding: 6px 0; list-style: none; min-width: 130px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); z-index: 1001;
+        }
+        .nav-dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a {
+            display: block; padding: 9px 22px; color: #c0c0d0;
+            font-size: 14px; font-weight: 500; transition: all 0.15s;
+            border-radius: 0; text-align: center;
+        }
+        .dropdown-menu a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px; cursor: pointer;
+            background: none; border: none; padding: 8px;
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+        }
+        .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+        .placeholder {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-height: 100vh; padding-top: 64px;
+        }
+        .placeholder h1 {
+            font-size: clamp(40px, 8vw, 72px); font-weight: 800;
+            color: #fff; letter-spacing: 2px; line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .placeholder .coming-soon {
+            font-size: clamp(14px, 2vw, 18px);
+            color: var(--text-muted); letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { justify-content: flex-start; padding: 0 60px 0 20px; }
+            .nav-links {
+                position: fixed; top: 64px; left: 0; right: 0;
+                flex-direction: column; background: var(--bg-nav);
+                backdrop-filter: blur(12px); padding: 12px 20px; gap: 2px;
+                transform: translateY(-120%); transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.open { transform: translateY(0); }
+            .nav-links a { display: block; padding: 12px 16px; border-radius: 8px; }
+            .hamburger { display: flex; }
+            .dropdown-menu { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-glow"></div>
+
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="mc.html">首页</a></li>
+            <li><a href="news.html">新闻</a></li>
+            <li class="nav-dropdown">
+                <a href="intro.html">介绍</a>
+                <ul class="dropdown-menu">
+                    <li><a href="intro-industry.html">工业</a></li>
+                    <li><a href="intro-build.html">建筑</a></li>
+                    <li><a href="intro-transport.html">交通</a></li>
+                    <li><a href="intro-region.html">区域</a></li>
+                    <li><a href="intro-plugin.html">插件</a></li>
+                    <li><a href="intro-culture.html">文化</a></li>
+                </ul>
+            </li>
+            <li><a href="map.html">地图室</a></li>
+            <li><a href="history.html">历史</a></li>
+            <li><a href="gallery.html" class="active">图册</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="菜单"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="placeholder"><h1>此页面尚未完成</h1><span class="coming-soon">Coming Soon</span></div>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => { navLinks.classList.toggle('open'); });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { navLinks.classList.remove('open'); });
+        });
+    </script>
+</body>
+</html>

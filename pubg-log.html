@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志 - Yzw PUBG 区</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.12);
+            --gold-border: rgba(240, 165, 0, 0.4);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #ffbc2c;
+        }
+
+        /* ========== Navigation Bar (居中) ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            height: 64px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            color: #c0c0d0;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.12);
+        }
+
+        /* 汉堡菜单 (移动端) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== Page Content ========== */
+        .page-content {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 96px 24px 80px;
+        }
+
+        .page-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .page-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 36px;
+        }
+
+        /* ========== Log Type Badge ========== */
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+
+        .type-notice {
+            color: #f0a500;
+            background: rgba(240, 165, 0, 0.12);
+        }
+
+        .type-event {
+            color: #5b9cf5;
+            background: rgba(91, 156, 245, 0.12);
+        }
+
+        .type-score {
+            color: #4ecca3;
+            background: rgba(78, 204, 163, 0.12);
+        }
+
+        /* ========== Vertical Log List ========== */
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* ========== Log Card ========== */
+        .log-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 28px;
+            transition: border-color 0.2s, transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        }
+
+        .log-card:hover {
+            border-color: rgba(240, 165, 0, 0.32);
+            transform: translateY(-2px);
+        }
+
+        .log-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .log-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .log-title {
+            font-size: 20px;
+            color: #fff;
+            font-weight: 600;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .log-summary {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .btn-read {
+            align-self: flex-start;
+            display: inline-block;
+            background: none;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0 0 2px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-read:hover {
+            color: #fff;
+            border-bottom-color: var(--gold);
+        }
+
+        /* ========== Detail Modal (<dialog>) ========== */
+        .log-dialog {
+            margin: auto;
+            width: min(680px, calc(100vw - 32px));
+            max-height: calc(100vh - 64px);
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid rgba(240, 165, 0, 0.3);
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .log-dialog::backdrop {
+            background: rgba(8, 10, 20, 0.72);
+            backdrop-filter: blur(4px);
+        }
+
+        .dialog-inner {
+            padding: 28px 30px 30px;
+            max-height: calc(100vh - 64px);
+            overflow-y: auto;
+        }
+
+        .dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .dialog-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dialog-close {
+            background: none;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .dialog-close:hover {
+            color: #fff;
+            border-bottom-color: var(--gold);
+        }
+
+        .dialog-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.35;
+            margin-bottom: 18px;
+        }
+
+        .dialog-content p {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.85;
+            margin-bottom: 12px;
+        }
+
+        .dialog-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ========== Footer ========== */
+        .page-footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 60px 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-nav);
+                backdrop-filter: blur(12px);
+                padding: 12px 20px;
+                gap: 2px;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-content {
+                padding: 84px 16px 60px;
+            }
+
+            .log-card {
+                padding: 20px 20px;
+            }
+
+            .log-title {
+                font-size: 18px;
+            }
+
+            .dialog-inner {
+                padding: 22px 20px 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-links,
+            .log-card {
+                transition: none;
+            }
+
+            .log-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg-rules.html">规则</a></li>
+            <li><a href="pubg-gallery.html">图册</a></li>
+            <li><a href="pubg-laws.html">蓝洞定律</a></li>
+            <li><a href="pubg-log.html" class="active">日志</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== 页面内容 ==================== -->
+    <main class="page-content">
+        <div class="page-badge">PUBG · 事件与公告播报</div>
+        <h1 class="page-title">日志</h1>
+        <p class="page-desc">记录最新发生的对局事件、规则变动与积分奖惩公告（当前为 3 条示例排版数据）</p>
+
+        <!-- 日志列表（按时间从上往下展示） -->
+        <div class="log-list" id="logList"></div>
+    </main>
+
+    <!-- 日志详情弹窗 -->
+    <dialog class="log-dialog" id="logDialog" aria-labelledby="dialogTitle">
+        <div class="dialog-inner">
+            <div class="dialog-head">
+                <div class="dialog-meta" id="dialogMeta"></div>
+                <button type="button" class="dialog-close" id="dialogClose">关闭</button>
+            </div>
+            <h2 class="dialog-title" id="dialogTitle"></h2>
+            <div class="dialog-content" id="dialogContent"></div>
+        </div>
+    </dialog>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="page-footer">
+        Yzw PUBG 区事件与公告日志
+    </footer>
+
+    <!-- ==================== 脚本与示例数据 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // ----- 汉堡菜单 -----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ----- HTML 转义 -----
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        // ==================== 日志数据库（离线兜底） ====================
+        // type 可选：'notice'（公告）、'event'（事件）、'score'（奖惩）
+        let LOG_LIST = [
+            {
+                id: 3,
+                date: '2026-11-28',
+                type: 'notice',
+                typeLabel: '公告',
+                title: '示例公告：积分规则更新播报',
+                summary: '示例文本：用于展示规则调整或重要通知的摘要排版效果。',
+                content: [
+                    '示例文本：这里是公告详情正文第一段，可填写规则变动说明、生效时间及适用范围。',
+                    '示例文本：这里是公告详情正文第二段，点击“阅读更多”即可弹出完整内容。'
+                ]
+            },
+            {
+                id: 2,
+                date: '2026-11-22',
+                type: 'event',
+                typeLabel: '事件',
+                title: '示例事件：周末四排精彩对局记录',
+                summary: '示例文本：用于展示近期对局中发生的趣味事件或名场面播报排版效果。',
+                content: [
+                    '示例文本：这里记录本次对局的时间、地图与关键经过，方便成员回顾。'
+                ]
+            },
+            {
+                id: 1,
+                date: '2026-11-15',
+                type: 'score',
+                typeLabel: '奖惩',
+                title: '示例奖惩：对局特殊加扣分公示',
+                summary: '示例文本：用于展示特殊加分或扣分记录的排版效果。',
+                content: [
+                    '示例文本：这里可记录对局中触发特殊加分（如晶片复活全队）或扣分的具体情况与分值变动。'
+                ]
+            }
+        ];
+
+        // 按日期降序排列（最新在前）
+        LOG_LIST.sort((a, b) => b.date.localeCompare(a.date));
+
+        const TYPE_CLASS = {
+            notice: 'type-notice',
+            event:  'type-event',
+            score:  'type-score'
+        };
+
+        function buildCard(item) {
+            return `
+                <article class="log-card">
+                    <div class="log-meta">
+                        <span class="log-date">${escapeHTML(item.date)}</span>
+                        <span class="type-badge ${TYPE_CLASS[item.type] || 'type-notice'}">${escapeHTML(item.typeLabel)}</span>
+                    </div>
+                    <h2 class="log-title">${escapeHTML(item.title)}</h2>
+                    <p class="log-summary">${escapeHTML(item.summary)}</p>
+                    <button type="button" class="btn-read" data-log-id="${item.id}">阅读更多</button>
+                </article>
+            `;
+        }
+
+        // 渲染列表
+        function renderLogList() {
+            LOG_LIST.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+            document.getElementById('logList').innerHTML = LOG_LIST.map(buildCard).join('');
+        }
+
+        renderLogList();
+
+        // 优先从服务器 data/pubg-data.json 读取最新日志（本地 file:// 打开失败时保留内置兜底数据）
+        if (typeof fetch === 'function') {
+            fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(data => {
+                    if (data && Array.isArray(data.logs)) {
+                        LOG_LIST = data.logs;
+                        renderLogList();
+                    }
+                })
+                .catch(() => {});
+        }
+
+        // ----- 日志详情弹窗 -----
+        const logDialog = document.getElementById('logDialog');
+        const dialogMeta = document.getElementById('dialogMeta');
+        const dialogTitle = document.getElementById('dialogTitle');
+        const dialogContent = document.getElementById('dialogContent');
+        const dialogClose = document.getElementById('dialogClose');
+
+        function openLogDetail(id) {
+            const item = LOG_LIST.find(entry => String(entry.id) === String(id));
+            if (!item) return;
+
+            dialogMeta.innerHTML = `
+                <span class="log-date">${escapeHTML(item.date)}</span>
+                <span class="type-badge ${TYPE_CLASS[item.type] || 'type-notice'}">${escapeHTML(item.typeLabel)}</span>
+            `;
+            dialogTitle.textContent = item.title;
+            dialogContent.innerHTML = (item.content || [item.summary])
+                .map(text => `<p>${escapeHTML(text)}</p>`)
+                .join('');
+
+            if (typeof logDialog.showModal === 'function') {
+                logDialog.showModal();
+            } else {
+                logDialog.setAttribute('open', '');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-log-id]');
+            if (trigger) {
+                openLogDetail(trigger.getAttribute('data-log-id'));
+            }
+        });
+
+        dialogClose.addEventListener('click', () => {
+            logDialog.close();
+        });
+
+        logDialog.addEventListener('click', (e) => {
+            if (e.target === logDialog) {
+                logDialog.close();
+            }
+        });
+    </script>
+</body>
+</html>

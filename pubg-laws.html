@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蓝洞定律 - Yzw PUBG 区</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.12);
+            --gold-border: rgba(240, 165, 0, 0.4);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.75;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #ffbc2c;
+        }
+
+        /* ========== Navigation Bar (居中) ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            height: 64px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            color: #c0c0d0;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.12);
+        }
+
+        /* 汉堡菜单 (移动端) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== Page Container ========== */
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 96px 24px 72px;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .page-header .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ========== Laws Grid ========== */
+        .laws-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            list-style: none;
+        }
+
+        .law-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 28px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            overflow: hidden;
+        }
+
+        .law-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), rgba(240, 165, 0, 0.15));
+            opacity: 0.7;
+        }
+
+        .law-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-border);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+        }
+
+        .law-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .law-text {
+            font-size: clamp(18px, 2.2vw, 21px);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+        }
+
+        .laws-note {
+            margin-top: 36px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 60px 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-nav);
+                backdrop-filter: blur(12px);
+                padding: 12px 20px;
+                gap: 2px;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-wrapper {
+                padding: 84px 16px 56px;
+            }
+
+            .laws-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .law-card {
+                padding: 22px 20px 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-links,
+            .law-card {
+                transition: none;
+            }
+
+            .law-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg-rules.html">规则</a></li>
+            <li><a href="pubg-gallery.html">图册</a></li>
+            <li><a href="pubg-laws.html" class="active">蓝洞定律</a></li>
+            <li><a href="pubg-log.html">日志</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== 页面内容 ==================== -->
+    <main class="page-wrapper">
+        <header class="page-header">
+            <div class="page-badge">PUBG · 玩家玄学总结</div>
+            <h1>蓝洞定律</h1>
+            <p class="subtitle" id="lawsSubtitle">Yzw 玩家在长期对局中总结出的经典搞笑规律</p>
+        </header>
+
+        <ol class="laws-grid" id="lawsGrid" aria-label="蓝洞定律列表">
+            <li class="law-card">
+                <span class="law-label">LAW 01</span>
+                <p class="law-text">游戏时禁止大小便，否则会来人</p>
+            </li>
+            <li class="law-card">
+                <span class="law-label">LAW 02</span>
+                <p class="law-text">不捡烟（2颗及以上）后果惨重</p>
+            </li>
+            <li class="law-card">
+                <span class="law-label">LAW 03</span>
+                <p class="law-text">上把吃鸡，下把必定吃食</p>
+            </li>
+            <li class="law-card">
+                <span class="law-label">LAW 04</span>
+                <p class="law-text">fish来必吃食，fish不来必吃鸡。</p>
+            </li>
+        </ol>
+
+        <p class="laws-note" id="lawsNote">以上定律来源于实战统计，信则有，不信则落地成盒</p>
+    </main>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // ----- 汉堡菜单 -----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ----- HTML 转义 -----
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function renderLaws(laws) {
+            if (!laws || !Array.isArray(laws.items)) return;
+            const subtitleEl = document.getElementById('lawsSubtitle');
+            const noteEl = document.getElementById('lawsNote');
+            const gridEl = document.getElementById('lawsGrid');
+            if (typeof laws.subtitle === 'string') subtitleEl.textContent = laws.subtitle;
+            if (typeof laws.note === 'string') noteEl.textContent = laws.note;
+            gridEl.innerHTML = laws.items.map((text, idx) => `
+                <li class="law-card">
+                    <span class="law-label">LAW ${String(idx + 1).padStart(2, '0')}</span>
+                    <p class="law-text">${escapeHTML(text)}</p>
+                </li>
+            `).join('');
+        }
+
+        // 优先从服务器 data/pubg-data.json 读取最新蓝洞定律
+        if (typeof fetch === 'function') {
+            fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(data => {
+                    if (data && data.laws) renderLaws(data.laws);
+                })
+                .catch(() => {});
+        }
+    </script>
+</body>
+</html>

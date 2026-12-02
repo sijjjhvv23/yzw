@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分规则 - Yzw PUBG 区</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.12);
+            --gold-border: rgba(240, 165, 0, 0.4);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.75;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #ffbc2c;
+        }
+
+        /* ========== Navigation Bar (居中) ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            height: 64px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            color: #c0c0d0;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.12);
+        }
+
+        /* 汉堡菜单 (移动端) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== Page Container ========== */
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 96px 24px 72px;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+        }
+
+        .page-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .page-header .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ========== Rule Section Card ========== */
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 34px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            border-radius: 2px;
+            background: var(--gold);
+        }
+
+        .section-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            padding: 3px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-lead {
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 22px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: rgba(15, 15, 30, 0.45);
+            border-left: 3px solid var(--gold);
+        }
+
+        /* ========== Numbered Rule List ========== */
+        .rule-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .rule-num {
+            flex: 0 0 28px;
+            height: 28px;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rule-content {
+            flex: 1;
+            min-width: 0;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .rule-content strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ========== Rank Score Table ========== */
+        .rank-table-wrap {
+            margin-top: 12px;
+            max-width: 420px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: rgba(15, 15, 30, 0.4);
+        }
+
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rank-table th,
+        .rank-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .rank-table thead th {
+            background: rgba(15, 15, 30, 0.65);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .rank-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rank-table tbody td:last-child {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .rank-table tr.row-wwcd {
+            background: rgba(240, 165, 0, 0.1);
+        }
+
+        .rank-table tr.row-wwcd td {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ========== Challenge Summary Callout ========== */
+        .challenge-box {
+            margin-top: 22px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: rgba(240, 165, 0, 0.06);
+            border: 1px solid rgba(240, 165, 0, 0.25);
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .challenge-box-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .rule-footnote {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 60px 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-nav);
+                backdrop-filter: blur(12px);
+                padding: 12px 20px;
+                gap: 2px;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-wrapper {
+                padding: 84px 16px 56px;
+            }
+
+            .rule-card {
+                padding: 24px 20px;
+            }
+
+            .rank-table-wrap {
+                max-width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-links {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg-rules.html" class="active">规则</a></li>
+            <li><a href="pubg-gallery.html">图册</a></li>
+            <li><a href="pubg-laws.html">蓝洞定律</a></li>
+            <li><a href="pubg-log.html">日志</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== 页面内容 ==================== -->
+    <main class="page-wrapper" id="rulesMain">
+        <header class="page-header">
+            <div class="page-badge">PUBG · 积分与挑战制度</div>
+            <h1 id="rulesPageTitle">Bearshopen PUBG 积分规则</h1>
+            <p class="subtitle" id="rulesPageSubtitle">适用于 Yzw PUBG 小队每周常规对局与职业挑战赛的计分与结算说明</p>
+        </header>
+
+        <div id="rulesContainer">
+
+        <!-- 经典积分规则 -->
+        <section class="rule-card" aria-labelledby="classicTitle">
+            <div class="section-head">
+                <h2 class="section-title" id="classicTitle">经典积分规则</h2>
+                <span class="section-tag">个人得分适用</span>
+            </div>
+
+            <ol class="rule-list">
+                <li class="rule-item">
+                    <span class="rule-num">1</span>
+                    <div class="rule-content">
+                        <strong>击杀得分：</strong>每击杀 1 人得 1 分。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">2</span>
+                    <div class="rule-content">
+                        <strong>伤害得分机制：</strong>将总伤害减去「击杀数 &times; 100」后，每满 150 点伤害得 1 分。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">3</span>
+                    <div class="rule-content">
+                        <strong>排名机制：</strong>小队达成以下排名时，全员均可获得对应排名分：
+                        <div class="rank-table-wrap">
+                            <table class="rank-table" aria-label="经典积分规则排名得分表">
+                                <thead>
+                                    <tr>
+                                        <th>排名（及以上）</th>
+                                        <th>得分</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#一半</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#5</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#3</td>
+                                        <td>5</td>
+                                    </tr>
+                                    <tr class="row-wwcd">
+                                        <td>#1（WWCD）</td>
+                                        <td>10</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">4</span>
+                    <div class="rule-content">
+                        <strong>助攻与救援：</strong>助攻与救援次数合并统计，每累计 2 次得 1 分。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">5</span>
+                    <div class="rule-content">
+                        <strong>黄金分机制：</strong>当日每人场均得分（当日总分 &divide; 对局数）在小队中最高者，获得 <span class="gold-text">黄金分 1 分</span>。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">6</span>
+                    <div class="rule-content">
+                        <strong>特殊加扣分与日志：</strong>对局中临时出现的特殊表现或引发民愤的行为（如恶意攻击队友、通过晶片复活全队等），将记录在日志中并酌情给予加分或扣分；后续规则更新也会通过日志及时同步。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">7</span>
+                    <div class="rule-content">
+                        <strong>季度结算与奖励：</strong>1 分折合 0.5 元，按四季划分为四个季度。每季度结算后普通积分清零，并分别为得分成员发放现金红包（每人单季上限 100 元）；<span class="gold-text">黄金分</span> 用于评比季度冠军，每次结算的黄金分奖励形式与额度不定。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">8</span>
+                    <div class="rule-content">
+                        <strong>生效条件：</strong>以上规则仅在有 Bearshopen 参与的四排对局中，且经小队全员同意后生效。
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- PUBG 职业挑战赛 -->
+        <section class="rule-card" aria-labelledby="proTitle">
+            <div class="section-head">
+                <h2 class="section-title" id="proTitle">证明自己！——PUBG 职业挑战赛</h2>
+                <span class="section-tag">小队共同得分</span>
+            </div>
+
+            <p class="section-lead">
+                当 Bearshopen 不在场时，小队可在三人四排或四排模式下，按照职业比赛计分模式与 Bearshopen 进行对赌挑战。
+            </p>
+
+            <ol class="rule-list">
+                <li class="rule-item">
+                    <span class="rule-num">1</span>
+                    <div class="rule-content">
+                        <strong>击杀得分：</strong>每击杀 1 人得 1 分。
+                    </div>
+                </li>
+
+                <li class="rule-item">
+                    <span class="rule-num">2</span>
+                    <div class="rule-content">
+                        <strong>排名机制：</strong>
+                        <div class="rank-table-wrap">
+                            <table class="rank-table" aria-label="PUBG 职业挑战赛排名得分表">
+                                <thead>
+                                    <tr>
+                                        <th>排名</th>
+                                        <th>得分</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#8、#7</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#6</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#5</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#4</td>
+                                        <td>4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#3</td>
+                                        <td>5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2</td>
+                                        <td>6</td>
+                                    </tr>
+                                    <tr class="row-wwcd">
+                                        <td>#1（WWCD）</td>
+                                        <td>10</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="challenge-box">
+                <div class="challenge-box-title">挑战流程与结算规则</div>
+                <p>
+                    小队需在艾伦格、米拉玛、泰戈或荣都地图中连续完成 5 局对局（需有人投屏并截图保留战绩证明），职业挑战赛每日最多进行一次。最终小队总分若超过 30 分，则每人均可获得超过 30 分后的小队总分；若未超过 30 分，则每人均不得分。若挑战中断（包括成员退出），同样每人均不得分。
+                </p>
+            </div>
+        </section>
+
+        <p class="rule-footnote" id="rulesFootnote">（以上规则后续会根据实际情况适时调整）</p>
+        </div>
+    </main>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // ----- 汉堡菜单 -----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ----- HTML 转义 -----
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function renderRuleItems(items) {
+            return (items || []).map((item, idx) => {
+                let tableHtml = '';
+                if (Array.isArray(item.table) && item.table.length > 0) {
+                    const headers = Array.isArray(item.tableHeader) && item.tableHeader.length === 2
+                        ? item.tableHeader
+                        : ['排名', '得分'];
+                    const rows = item.table.map(row => `
+                        <tr${row.highlight ? ' class="row-wwcd"' : ''}>
+                            <td>${escapeHTML(row.rank)}</td>
+                            <td>${escapeHTML(row.points)}</td>
+                        </tr>
+                    `).join('');
+                    tableHtml = `
+                        <div class="rank-table-wrap">
+                            <table class="rank-table">
+                                <thead>
+                                    <tr>
+                                        <th>${escapeHTML(headers[0])}</th>
+                                        <th>${escapeHTML(headers[1])}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+                const labelHtml = item.label ? `<strong>${escapeHTML(item.label)}：</strong>` : '';
+                return `
+                    <li class="rule-item">
+                        <span class="rule-num">${idx + 1}</span>
+                        <div class="rule-content">
+                            ${labelHtml}${escapeHTML(item.text || '')}
+                            ${tableHtml}
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function renderRules(rules) {
+            if (!rules) return;
+            if (typeof rules.title === 'string') {
+                document.getElementById('rulesPageTitle').textContent = rules.title;
+            }
+            if (typeof rules.subtitle === 'string') {
+                document.getElementById('rulesPageSubtitle').textContent = rules.subtitle;
+            }
+            const blocks = [];
+            if (rules.classic) {
+                blocks.push(`
+                    <section class="rule-card" aria-labelledby="classicTitle">
+                        <div class="section-head">
+                            <h2 class="section-title" id="classicTitle">${escapeHTML(rules.classic.title || '经典积分规则')}</h2>
+                            ${rules.classic.tag ? `<span class="section-tag">${escapeHTML(rules.classic.tag)}</span>` : ''}
+                        </div>
+                        <ol class="rule-list">${renderRuleItems(rules.classic.items)}</ol>
+                    </section>
+                `);
+            }
+            if (rules.pro) {
+                blocks.push(`
+                    <section class="rule-card" aria-labelledby="proTitle">
+                        <div class="section-head">
+                            <h2 class="section-title" id="proTitle">${escapeHTML(rules.pro.title || 'PUBG 职业挑战赛')}</h2>
+                            ${rules.pro.tag ? `<span class="section-tag">${escapeHTML(rules.pro.tag)}</span>` : ''}
+                        </div>
+                        ${rules.pro.lead ? `<p class="section-lead">${escapeHTML(rules.pro.lead)}</p>` : ''}
+                        <ol class="rule-list">${renderRuleItems(rules.pro.items)}</ol>
+                        ${rules.pro.challengeText ? `
+                            <div class="challenge-box">
+                                <div class="challenge-box-title">${escapeHTML(rules.pro.challengeTitle || '挑战流程与结算规则')}</div>
+                                <p>${escapeHTML(rules.pro.challengeText)}</p>
+                            </div>
+                        ` : ''}
+                    </section>
+                `);
+            }
+            if (typeof rules.footnote === 'string' && rules.footnote.trim()) {
+                blocks.push(`<p class="rule-footnote">${escapeHTML(rules.footnote)}</p>`);
+            }
+            if (blocks.length > 0) {
+                document.getElementById('rulesContainer').innerHTML = blocks.join('');
+            }
+        }
+
+        // 优先从服务器 data/pubg-data.json 读取最新规则
+        if (typeof fetch === 'function') {
+            fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' })
+                .then(res => (res.ok ? res.json() : null))
+                .then(data => {
+                    if (data && data.rules) renderRules(data.rules);
+                })
+                .catch(() => {});
+        }
+    </script>
+</body>
+</html>

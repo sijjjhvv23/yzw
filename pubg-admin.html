@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员后台 - Yzw PUBG 区</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.96);
+            --bg-card: #16213e;
+            --bg-input: #0f172a;
+            --accent: #4ecca3;
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.14);
+            --gold-border: rgba(240, 165, 0, 0.42);
+            --danger: #e94560;
+            --danger-soft: rgba(233, 69, 96, 0.14);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== Login Gate ========== */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .login-card h1 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .login-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 84px;
+            line-height: 1.6;
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: 13px;
+            min-height: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* ========== Buttons ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #141422;
+        }
+
+        .btn-gold:hover {
+            background: #ffbc2c;
+            border-color: #ffbc2c;
+        }
+
+        .btn-danger {
+            color: #ff7b91;
+            border-color: rgba(233, 69, 96, 0.35);
+            background: var(--danger-soft);
+        }
+
+        .btn-danger:hover {
+            background: rgba(233, 69, 96, 0.24);
+            border-color: var(--danger);
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 13px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .link-subtle {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .link-subtle:hover {
+            color: #fff;
+            border-bottom-color: var(--gold);
+        }
+
+        /* ========== Admin Header & Toolbar ========== */
+        .admin-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar-brand h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .status-pill {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(78, 204, 163, 0.14);
+            color: var(--accent);
+            border: 1px solid rgba(78, 204, 163, 0.35);
+        }
+
+        .status-pill.dirty {
+            background: var(--gold-soft);
+            color: var(--gold);
+            border-color: var(--gold-border);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* ========== Main Admin Layout ========== */
+        .admin-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 24px 80px;
+        }
+
+        .toast {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            background: rgba(78, 204, 163, 0.12);
+            border-color: rgba(78, 204, 163, 0.35);
+            color: #d8fff2;
+        }
+
+        .toast.error {
+            background: var(--danger-soft);
+            border-color: rgba(233, 69, 96, 0.45);
+            color: #ffd0d8;
+        }
+
+        .toast a {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        /* ========== Tabs ========== */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            background: var(--gold-soft);
+            border-color: var(--gold-border);
+        }
+
+        /* ========== Cards & Panels ========== */
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .panel-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        /* ========== Player Chips ========== */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .player-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ========== Score Day Editor Table ========== */
+        .day-card {
+            background: rgba(15, 15, 30, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .day-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .day-date-input {
+            width: 180px !important;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .edit-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            min-width: 680px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .edit-table th,
+        .edit-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .edit-table thead th {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .edit-table .col-label {
+            width: 96px;
+            text-align: left;
+            padding-left: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .edit-table input[type="number"] {
+            text-align: center;
+            padding: 6px 4px;
+        }
+
+        .gold-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 54px;
+            height: 28px;
+            padding: 0 8px;
+            border-radius: 999px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: var(--gold-soft);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        /* ========== Log & Law & Rule Items ========== */
+        .item-box {
+            background: rgba(15, 15, 30, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .law-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .law-tag {
+            flex: 0 0 70px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            text-align: center;
+            padding: 4px 8px;
+        }
+
+        .rank-row {
+            display: grid;
+            grid-template-columns: 1fr 120px 110px auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .code-out {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            font-family: Consolas, Monaco, monospace;
+            font-size: 13px;
+            color: var(--accent);
+            word-break: break-all;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-topbar {
+                padding: 12px 16px;
+            }
+            .admin-main {
+                padding: 18px 16px 64px;
+            }
+            .panel-card {
+                padding: 18px 16px;
+            }
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .rank-row {
+                grid-template-columns: 1fr 90px;
+            }
+            .law-row {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 管理员登录门禁 ==================== -->
+    <section class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="badge">PUBG · 管理员后台</div>
+            <h1>管理员登录</h1>
+            <p class="login-desc">登录后可统一编辑得分、日志、蓝洞定律与积分规则，并实时同步到服务器。</p>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label for="adminPassword">管理员密码</label>
+                    <input type="password" id="adminPassword" autocomplete="current-password" placeholder="请输入管理员密码" required>
+                </div>
+                <div class="error-text" id="loginError"></div>
+                <button type="submit" class="btn btn-gold btn-full">登录后台</button>
+            </form>
+
+            <a href="pubg.html" class="link-subtle">返回 PUBG 得分页</a>
+        </div>
+    </section>
+
+    <!-- ==================== 管理后台主界面 ==================== -->
+    <div id="adminApp" class="hidden">
+        <header class="admin-topbar">
+            <div class="topbar-inner">
+                <div class="topbar-brand">
+                    <h1>PUBG 内容管理后台</h1>
+                    <span class="status-pill" id="dirtyPill">已加载</span>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-sm" id="btnReload">拉取服务器数据</button>
+                    <button type="button" class="btn btn-sm" id="btnImport">导入 JSON</button>
+                    <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
+                    <button type="button" class="btn btn-sm" id="btnExport">导出 pubg-data.json</button>
+                    <button type="button" class="btn btn-gold btn-sm" id="btnPublish">保存到服务器 (GitHub)</button>
+                    <a href="pubg.html" class="btn btn-sm">查看前台</a>
+                    <button type="button" class="btn btn-danger btn-sm" id="btnLogout">退出登录</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="toast hidden" id="toastBox" role="status"></div>
+
+            <nav class="tabs" aria-label="管理栏目切换">
+                <button type="button" class="tab-btn active" data-tab="scores">得分管理</button>
+                <button type="button" class="tab-btn" data-tab="logs">日志管理</button>
+                <button type="button" class="tab-btn" data-tab="laws">蓝洞定律</button>
+                <button type="button" class="tab-btn" data-tab="rules">规则管理</button>
+                <button type="button" class="tab-btn" data-tab="settings">服务器与密码设置</button>
+            </nav>
+
+            <!-- Tab 1: 得分管理 -->
+            <section id="tab-scores" class="tab-panel">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">玩家列表</h2>
+                        <button type="button" class="btn btn-sm" id="btnAddPlayer">新增玩家</button>
+                    </div>
+                    <p class="panel-hint">修改玩家名或增删玩家会自动同步到所有历史每日得分表。</p>
+                    <div class="player-grid" id="playersEditor"></div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">每日得分记录</h2>
+                        <button type="button" class="btn btn-gold btn-sm" id="btnAddDay">新增游戏日</button>
+                    </div>
+                    <p class="panel-hint">输入每位玩家的当日得分与游戏局数，系统自动计算平均得分并标记当日黄金得分获得者。</p>
+                    <div id="daysEditor"></div>
+                </div>
+            </section>
+
+            <!-- Tab 2: 日志管理 -->
+            <section id="tab-logs" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">事件与公告日志</h2>
+                        <button type="button" class="btn btn-gold btn-sm" id="btnAddLog">新增日志</button>
+                    </div>
+                    <p class="panel-hint">前台按日期从新到旧纵向展示。正文文本框中每一行将渲染为一个段落。</p>
+                    <div id="logsEditor"></div>
+                </div>
+            </section>
+
+            <!-- Tab 3: 蓝洞定律 -->
+            <section id="tab-laws" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">蓝洞定律管理</h2>
+                        <button type="button" class="btn btn-gold btn-sm" id="btnAddLaw">新增定律</button>
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 18px;">
+                        <div class="field">
+                            <label for="lawsSubtitleInput">页面副标题</label>
+                            <input type="text" id="lawsSubtitleInput">
+                        </div>
+                        <div class="field">
+                            <label for="lawsNoteInput">底部附注</label>
+                            <input type="text" id="lawsNoteInput">
+                        </div>
+                    </div>
+                    <div id="lawsEditor"></div>
+                </div>
+            </section>
+
+            <!-- Tab 4: 规则管理 -->
+            <section id="tab-rules" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">页面标题与附注</h2>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="rulesTitleInput">规则页主标题</label>
+                            <input type="text" id="rulesTitleInput">
+                        </div>
+                        <div class="field">
+                            <label for="rulesSubtitleInput">规则页副标题</label>
+                            <input type="text" id="rulesSubtitleInput">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="rulesFootnoteInput">页尾附注</label>
+                        <input type="text" id="rulesFootnoteInput">
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">经典积分规则</h2>
+                        <button type="button" class="btn btn-sm" id="btnAddClassicRule">新增条目</button>
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 14px;">
+                        <div class="field">
+                            <label for="classicTitleInput">板块标题</label>
+                            <input type="text" id="classicTitleInput">
+                        </div>
+                        <div class="field">
+                            <label for="classicTagInput">右上角标签</label>
+                            <input type="text" id="classicTagInput">
+                        </div>
+                    </div>
+                    <div id="classicRulesEditor"></div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">PUBG 职业挑战赛规则</h2>
+                        <button type="button" class="btn btn-sm" id="btnAddProRule">新增条目</button>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="proTitleInput">板块标题</label>
+                            <input type="text" id="proTitleInput">
+                        </div>
+                        <div class="field">
+                            <label for="proTagInput">右上角标签</label>
+                            <input type="text" id="proTagInput">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="proLeadInput">触发说明</label>
+                        <textarea id="proLeadInput"></textarea>
+                    </div>
+                    <div id="proRulesEditor"></div>
+                    <div class="grid-2" style="margin-top: 14px;">
+                        <div class="field">
+                            <label for="proChallengeTitleInput">挑战说明框标题</label>
+                            <input type="text" id="proChallengeTitleInput">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="proChallengeTextInput">挑战流程与结算说明</label>
+                        <textarea id="proChallengeTextInput"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 5: 服务器与密码设置 -->
+            <section id="tab-settings" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">GitHub Pages 在线直推设置</h2>
+                    </div>
+                    <p class="panel-hint">
+                        如果网站托管在 GitHub Pages，配置仓库与 Fine-Grained Personal Access Token（仅需对当前仓库开启 Contents: Read and write 权限）后，点击顶栏“保存到服务器 (GitHub)”即可直接在线更新 data/pubg-data.json。凭据仅保存在当前浏览器的 localStorage 中，绝不会写入仓库代码。
+                    </p>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="ghRepo">GitHub 仓库（格式：用户名/仓库名）</label>
+                            <input type="text" id="ghRepo" placeholder="例如：yourname/yzw-homepage">
+                        </div>
+                        <div class="field">
+                            <label for="ghBranch">分支名</label>
+                            <input type="text" id="ghBranch" placeholder="main">
+                        </div>
+                        <div class="field">
+                            <label for="ghPath">数据文件路径</label>
+                            <input type="text" id="ghPath" placeholder="data/pubg-data.json">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="ghToken">GitHub Personal Access Token</label>
+                        <input type="password" id="ghToken" placeholder="github_pat_...">
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-gold btn-sm" id="btnSaveGh">保存连接配置</button>
+                        <button type="button" class="btn btn-sm" id="btnTestGh">测试仓库连接</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btnClearGh">清除本地凭据</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">通用静态主机更新方式（Nginx / 对象存储）</h2>
+                    </div>
+                    <p class="panel-hint">
+                        如果网站部署在纯静态 Nginx 或对象存储上，点击顶栏“导出 pubg-data.json”，将下载的文件直接覆盖上传到服务器的 data/pubg-data.json 路径即可生效，无需修改任何 HTML 页面。
+                    </p>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">修改管理员登录密码</h2>
+                    </div>
+                    <p class="panel-hint">
+                        默认登录密码为 yzwpubg2026。输入新密码生成 SHA-256 哈希后，替换 pubg-admin.html 脚本顶部的 ADMIN_PASSWORD_HASH 常量即可完成改密。
+                    </p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <input type="password" id="newPasswordInput" placeholder="输入新的管理员密码" style="max-width: 320px;">
+                        <button type="button" class="btn btn-sm" id="btnGenHash">生成密码哈希</button>
+                    </div>
+                    <div class="code-out hidden" id="hashOutput"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // ==================== 管理员密码配置 ====================
+        // 默认密码：yzwpubg2026（可在后台“服务器与密码设置”中生成新密码的 SHA-256 哈希并替换此值）
+        const ADMIN_PASSWORD_HASH = 'a4194ab29b0ec5ed2473fb18a9bac3705bb387a38c9374607b651f0cc163764d';
+        const SESSION_KEY = 'yzw_pubg_admin_auth_v1';
+        const GH_CONFIG_KEY = 'yzw_pubg_gh_config_v1';
+        const DRAFT_KEY = 'yzw_pubg_admin_draft_v1';
+
+        // 纯 JS SHA-256（兼容 file://、http:// 与 https://）
+        function sha256Hex(str) {
+            const bytes = new TextEncoder().encode(str);
+            const K = [
+                0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+                0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+                0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+                0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+                0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+            ];
+            let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+            let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+            const bitLen = bytes.length * 8;
+            const totalLen = Math.ceil((bytes.length + 9) / 64) * 64;
+            const buf = new Uint8Array(totalLen);
+            buf.set(bytes);
+            buf[bytes.length] = 0x80;
+            const view = new DataView(buf.buffer);
+            view.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
+            view.setUint32(totalLen - 4, bitLen >>> 0, false);
+            const w = new Uint32Array(64);
+            const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+            for (let i = 0; i < totalLen; i += 64) {
+                for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+                for (let j = 16; j < 64; j++) {
+                    const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+                    const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+                    w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+                }
+                let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+                for (let j = 0; j < 64; j++) {
+                    const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                    const ch = (e & f) ^ (~e & g);
+                    const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+                    const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const t2 = (S0 + maj) >>> 0;
+                    h = g; g = f; f = e; e = (d + t1) >>> 0;
+                    d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+                }
+                h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+                h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+            }
+            return [h0, h1, h2, h3, h4, h5, h6, h7].map(n => n.toString(16).padStart(8, '0')).join('');
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        // ==================== 默认内置数据（离线兜底） ====================
+        const DEFAULT_DATA = {
+            updatedAt: '2026-12-02T23:10:00+08:00',
+            scores: {
+                players: ['玩家1', '玩家2', '玩家3', '玩家4', '玩家5', '玩家6', '玩家7'],
+                daily: [
+                    { date: '2026-11-29', scores: [38, 26, 44, 19, 31, 14, 27], games: [4, 3, 4, 3, 4, 2, 3] },
+                    { date: '2026-11-22', scores: [45, 33, 21, 29, 18, 36, 24], games: [4, 4, 3, 3, 2, 4, 3] },
+                    { date: '2026-11-15', scores: [22, 41, 30, 17, 39, 25, 16], games: [3, 4, 4, 2, 3, 3, 2] },
+                    { date: '2026-11-08', scores: [34, 28, 19, 46, 23, 31, 20], games: [4, 3, 3, 4, 3, 4, 2] },
+                    { date: '2026-11-01', scores: [29, 15, 42, 24, 35, 18, 33], games: [3, 2, 4, 3, 4, 2, 3] }
+                ]
+            },
+            logs: [
+                {
+                    id: 3,
+                    date: '2026-11-28',
+                    type: 'notice',
+                    typeLabel: '公告',
+                    title: '示例公告：积分规则更新播报',
+                    summary: '示例文本：用于展示规则调整或重要通知的摘要排版效果。',
+                    content: [
+                        '示例文本：这里是公告详情正文第一段，可填写规则变动说明、生效时间及适用范围。',
+                        '示例文本：这里是公告详情正文第二段，点击“阅读更多”即可弹出完整内容。'
+                    ]
+                },
+                {
+                    id: 2,
+                    date: '2026-11-22',
+                    type: 'event',
+                    typeLabel: '事件',
+                    title: '示例事件：周末四排精彩对局记录',
+                    summary: '示例文本：用于展示近期对局中发生的趣味事件或名场面播报排版效果。',
+                    content: ['示例文本：这里记录本次对局的时间、地图与关键经过，方便成员回顾。']
+                },
+                {
+                    id: 1,
+                    date: '2026-11-15',
+                    type: 'score',
+                    typeLabel: '奖惩',
+                    title: '示例奖惩：对局特殊加扣分公示',
+                    summary: '示例文本：用于展示特殊加分或扣分记录的排版效果。',
+                    content: ['示例文本：这里可记录对局中触发特殊加分（如晶片复活全队）或扣分的具体情况与分值变动。']
+                }
+            ],
+            laws: {
+                subtitle: 'Yzw 玩家在长期对局中总结出的经典搞笑规律',
+                note: '以上定律来源于实战统计，信则有，不信则落地成盒',
+                items: [
+                    '游戏时禁止大小便，否则会来人',
+                    '不捡烟（2颗及以上）后果惨重',
+                    '上把吃鸡，下把必定吃食',
+                    'fish来必吃食，fish不来必吃鸡。'
+                ]
+            },
+            rules: {
+                title: 'Bearshopen PUBG 积分规则',
+                subtitle: '适用于 Yzw PUBG 小队每周常规对局与职业挑战赛的计分与结算说明',
+                classic: {
+                    title: '经典积分规则',
+                    tag: '常规四排适用',
+                    items: [
+                        { label: '击杀得分', text: '每击杀 1 人得 1 分。' },
+                        { label: '伤害得分机制', text: '将总伤害减去「击杀数 × 100」后，每满 150 点伤害得 1 分。' },
+                        {
+                            label: '排名机制',
+                            text: '小队达成以下排名时，全员均可获得对应排名分：',
+                            tableHeader: ['排名（及以上）', '得分'],
+                            table: [
+                                { rank: '#一半', points: '1' },
+                                { rank: '#5', points: '3' },
+                                { rank: '#3', points: '5' },
+                                { rank: '#1（WWCD）', points: '10', highlight: true }
+                            ]
+                        },
+                        { label: '助攻与救援', text: '助攻与救援次数合并统计，每累计 2 次得 1 分。' },
+                        { label: '黄金分机制', text: '当日每人场均得分（当日总分 ÷ 对局数）在小队中最高者，获得黄金分 1 分。' },
+                        { label: '特殊加扣分与日志', text: '对局中临时出现的特殊表现或引发民愤的行为（如恶意攻击队友、通过晶片复活全队等），将记录在日志中并酌情给予加分或扣分；后续规则更新也会通过日志及时同步。' },
+                        { label: '季度结算与奖励', text: '1 分折合 0.5 元，按四季划分为四个季度。每季度结算后普通积分清零，并为得分成员发放现金红包（每人单季上限 100 元）；黄金分用于评比季度冠军，每次结算的黄金分奖励形式与额度不定。' },
+                        { label: '生效条件', text: '以上规则在有 Bearshopen 参与的四排对局中，经小队全员同意后生效。' }
+                    ]
+                },
+                pro: {
+                    title: '证明自己！——PUBG 职业挑战赛',
+                    tag: '小队共同得分',
+                    lead: '当 Bearshopen 不在场时，小队可在三人四排或四排模式下，按照职业比赛计分模式与 Bearshopen 进行对赌挑战。',
+                    items: [
+                        { label: '击杀得分', text: '每击杀 1 人得 1 分。' },
+                        {
+                            label: '排名机制',
+                            text: '',
+                            tableHeader: ['排名', '得分'],
+                            table: [
+                                { rank: '#8、#7', points: '1' },
+                                { rank: '#6', points: '2' },
+                                { rank: '#5', points: '3' },
+                                { rank: '#4', points: '4' },
+                                { rank: '#3', points: '5' },
+                                { rank: '#2', points: '6' },
+                                { rank: '#1（WWCD）', points: '10', highlight: true }
+                            ]
+                        }
+                    ],
+                    challengeTitle: '挑战流程与结算规则',
+                    challengeText: '小队需在艾伦格、米拉玛、泰戈或荣都地图中连续完成 5 局对局（需有人投屏并截图保留战绩证明），职业挑战赛每日最多进行一次。最终小队总分若超过 30 分，则每人均可获得超过 30 分后的小队总分；若未超过 30 分，则每人均不得分。'
+                },
+                footnote: '（以上规则后续会根据实际情况适时调整）'
+            }
+        };
+
+        const LOG_TYPE_LABELS = { notice: '公告', event: '事件', score: '奖惩' };
+
+        let state = structuredClone(DEFAULT_DATA);
+        let isDirty = false;
+
+        function setDirty(flag) {
+            isDirty = flag;
+            const pill = document.getElementById('dirtyPill');
+            if (flag) {
+                pill.textContent = '有未保存修改';
+                pill.classList.add('dirty');
+                try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (_) {}
+            } else {
+                pill.textContent = '已同步';
+                pill.classList.remove('dirty');
+            }
+        }
+
+        function showToast(htmlMsg, isError = false) {
+            const box = document.getElementById('toastBox');
+            box.innerHTML = htmlMsg;
+            box.classList.toggle('error', isError);
+            box.classList.remove('hidden');
+        }
+
+        // ==================== 登录逻辑 ====================
+        const loginScreen = document.getElementById('loginScreen');
+        const adminApp = document.getElementById('adminApp');
+
+        function unlockAdmin() {
+            loginScreen.classList.add('hidden');
+            adminApp.classList.remove('hidden');
+            loadGhConfig();
+            initData();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById('adminPassword').value;
+            const err = document.getElementById('loginError');
+            if (sha256Hex(pwd) === ADMIN_PASSWORD_HASH) {
+                err.textContent = '';
+                sessionStorage.setItem(SESSION_KEY, ADMIN_PASSWORD_HASH);
+                unlockAdmin();
+            } else {
+                err.textContent = '密码错误，请重试。';
+            }
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            adminApp.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            document.getElementById('adminPassword').value = '';
+        });
+
+        // ==================== Tab 切换 ====================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+            });
+        });
+
+        // ==================== 数据加载 ====================
+        async function fetchServerData() {
+            try {
+                const res = await fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.scores && data.logs && data.laws && data.rules) {
+                        state = data;
+                        renderAll();
+                        setDirty(false);
+                        showToast('已从服务器加载最新 data/pubg-data.json 数据。');
+                        return true;
+                    }
+                }
+            } catch (_) {}
+            return false;
+        }
+
+        async function initData() {
+            const loaded = await fetchServerData();
+            if (!loaded) {
+                try {
+                    const draft = localStorage.getItem(DRAFT_KEY);
+                    if (draft) {
+                        state = JSON.parse(draft);
+                        renderAll();
+                        setDirty(true);
+                        showToast('当前为本地预览模式，已恢复上次未发布的本地草稿。');
+                        return;
+                    }
+                } catch (_) {}
+                state = structuredClone(DEFAULT_DATA);
+                renderAll();
+                setDirty(false);
+                showToast('当前为离线/本地模式，已加载内置默认数据。你可以编辑后导出 pubg-data.json 或配置 GitHub 直推。');
+            }
+        }
+
+        document.getElementById('btnReload').addEventListener('click', async () => {
+            const ok = await fetchServerData();
+            if (!ok) {
+                showToast('未能通过 HTTP 拉取服务器 data/pubg-data.json（本地直接打开文件时可使用“导入 JSON”）。', true);
+            }
+        });
+
+        // ==================== 渲染：得分管理 ====================
+        function analyzeDay(day) {
+            const avgs = state.scores.players.map((_, idx) => {
+                const s = Number(day.scores[idx]) || 0;
+                const g = Number(day.games[idx]) || 0;
+                return g > 0 ? s / g : null;
+            });
+            let maxAvg = -Infinity;
+            avgs.forEach(a => { if (a !== null && a > maxAvg) maxAvg = a; });
+            const winners = new Set();
+            if (maxAvg > -Infinity) {
+                avgs.forEach((a, idx) => { if (a !== null && Math.abs(a - maxAvg) < 1e-9) winners.add(idx); });
+            }
+            return { avgs, winners };
+        }
+
+        function renderScoresEditor() {
+            const pWrap = document.getElementById('playersEditor');
+            pWrap.innerHTML = state.scores.players.map((name, idx) => `
+                <div class="player-chip">
+                    <input type="text" value="${escapeHTML(name)}" data-player-idx="${idx}" aria-label="玩家 ${idx + 1} 名称">
+                    <button type="button" class="btn btn-danger btn-sm" data-del-player="${idx}" title="删除玩家">删</button>
+                </div>
+            `).join('');
+
+            const dWrap = document.getElementById('daysEditor');
+            dWrap.innerHTML = state.scores.daily.map((day, dIdx) => {
+                const { avgs, winners } = analyzeDay(day);
+                const headCols = state.scores.players.map(n => `<th>${escapeHTML(n)}</th>`).join('');
+                const scoreInputs = state.scores.players.map((_, pIdx) => `
+                    <td><input type="number" step="1" value="${Number(day.scores[pIdx]) || 0}" data-day="${dIdx}" data-field="scores" data-p="${pIdx}"></td>
+                `).join('');
+                const gameInputs = state.scores.players.map((_, pIdx) => `
+                    <td><input type="number" min="0" step="1" value="${Number(day.games[pIdx]) || 0}" data-day="${dIdx}" data-field="games" data-p="${pIdx}"></td>
+                `).join('');
+                const avgCells = avgs.map((a, pIdx) => {
+                    if (a === null) return '<td>-</td>';
+                    const txt = a.toFixed(2);
+                    return winners.has(pIdx) ? `<td><span class="gold-mark">${txt}</span></td>` : `<td>${txt}</td>`;
+                }).join('');
+
+                return `
+                    <div class="day-card">
+                        <div class="day-head">
+                            <input type="date" class="day-date-input" value="${escapeHTML(day.date)}" data-day-date="${dIdx}">
+                            <button type="button" class="btn btn-danger btn-sm" data-del-day="${dIdx}">删除该日</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="edit-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-label">项目</th>
+                                        ${headCols}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th class="col-label">当日得分</th>
+                                        ${scoreInputs}
+                                    </tr>
+                                    <tr>
+                                        <th class="col-label">游戏局数</th>
+                                        ${gameInputs}
+                                    </tr>
+                                    <tr>
+                                        <th class="col-label">平均得分</th>
+                                        ${avgCells}
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('btnAddPlayer').addEventListener('click', () => {
+            const nextNum = state.scores.players.length + 1;
+            state.scores.players.push('玩家' + nextNum);
+            state.scores.daily.forEach(d => {
+                d.scores.push(0);
+                d.games.push(0);
+            });
+            renderScoresEditor();
+            setDirty(true);
+        });
+
+        document.getElementById('btnAddDay').addEventListener('click', () => {
+            const today = new Date().toISOString().slice(0, 10);
+            state.scores.daily.unshift({
+                date: today,
+                scores: state.scores.players.map(() => 0),
+                games: state.scores.players.map(() => 0)
+            });
+            renderScoresEditor();
+            setDirty(true);
+        });
+
+        document.getElementById('playersEditor').addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-player-idx');
+            if (idx !== null) {
+                state.scores.players[Number(idx)] = e.target.value;
+                renderScoresEditor();
+                setDirty(true);
+            }
+        });
+
+        document.getElementById('playersEditor').addEventListener('click', (e) => {
+            const idx = e.target.getAttribute('data-del-player');
+            if (idx !== null) {
+                if (state.scores.players.length <= 1) return;
+                const i = Number(idx);
+                state.scores.players.splice(i, 1);
+                state.scores.daily.forEach(d => {
+                    d.scores.splice(i, 1);
+                    d.games.splice(i, 1);
+                });
+                renderScoresEditor();
+                setDirty(true);
+            }
+        });
+
+        document.getElementById('daysEditor').addEventListener('change', (e) => {
+            const dDate = e.target.getAttribute('data-day-date');
+            if (dDate !== null) {
+                state.scores.daily[Number(dDate)].date = e.target.value;
+                setDirty(true);
+                return;
+            }
+            const dIdx = e.target.getAttribute('data-day');
+            const field = e.target.getAttribute('data-field');
+            const pIdx = e.target.getAttribute('data-p');
+            if (dIdx !== null && field && pIdx !== null) {
+                state.scores.daily[Number(dIdx)][field][Number(pIdx)] = Number(e.target.value) || 0;
+                renderScoresEditor();
+                setDirty(true);
+            }
+        });
+
+        document.getElementById('daysEditor').addEventListener('click', (e) => {
+            const del = e.target.getAttribute('data-del-day');
+            if (del !== null) {
+                state.scores.daily.splice(Number(del), 1);
+                renderScoresEditor();
+                setDirty(true);
+            }
+        });
+
+        // ==================== 渲染：日志管理 ====================
+        function renderLogsEditor() {
+            const wrap = document.getElementById('logsEditor');
+            wrap.innerHTML = state.logs.map((log, idx) => `
+                <div class="item-box">
+                    <div class="grid-3">
+                        <div class="field">
+                            <label>日期</label>
+                            <input type="date" value="${escapeHTML(log.date)}" data-log-idx="${idx}" data-log-field="date">
+                        </div>
+                        <div class="field">
+                            <label>类型</label>
+                            <select data-log-idx="${idx}" data-log-field="type">
+                                <option value="notice"${log.type === 'notice' ? ' selected' : ''}>公告</option>
+                                <option value="event"${log.type === 'event' ? ' selected' : ''}>事件</option>
+                                <option value="score"${log.type === 'score' ? ' selected' : ''}>奖惩</option>
+                            </select>
+                        </div>
+                        <div class="field" style="justify-content: flex-end;">
+                            <label>&nbsp;</label>
+                            <button type="button" class="btn btn-danger btn-sm" data-del-log="${idx}">删除此日志</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>标题</label>
+                        <input type="text" value="${escapeHTML(log.title)}" data-log-idx="${idx}" data-log-field="title">
+                    </div>
+                    <div class="field">
+                        <label>摘要</label>
+                        <input type="text" value="${escapeHTML(log.summary)}" data-log-idx="${idx}" data-log-field="summary">
+                    </div>
+                    <div class="field" style="margin-bottom: 0;">
+                        <label>详情正文（每行一段）</label>
+                        <textarea data-log-idx="${idx}" data-log-field="content">${escapeHTML((log.content || []).join('\n'))}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('btnAddLog').addEventListener('click', () => {
+            const maxId = state.logs.reduce((m, item) => Math.max(m, Number(item.id) || 0), 0);
+            state.logs.unshift({
+                id: maxId + 1,
+                date: new Date().toISOString().slice(0, 10),
+                type: 'notice',
+                typeLabel: '公告',
+                title: '新日志标题',
+                summary: '',
+                content: ['']
+            });
+            renderLogsEditor();
+            setDirty(true);
+        });
+
+        document.getElementById('logsEditor').addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-log-idx');
+            const field = e.target.getAttribute('data-log-field');
+            if (idx === null || !field) return;
+            const item = state.logs[Number(idx)];
+            if (field === 'content') {
+                item.content = e.target.value.split(/\r?\n/).filter(line => line.trim() !== '');
+            } else if (field === 'type') {
+                item.type = e.target.value;
+                item.typeLabel = LOG_TYPE_LABELS[item.type] || '公告';
+            } else {
+                item[field] = e.target.value;
+            }
+            setDirty(true);
+        });
+
+        document.getElementById('logsEditor').addEventListener('click', (e) => {
+            const del = e.target.getAttribute('data-del-log');
+            if (del !== null) {
+                state.logs.splice(Number(del), 1);
+                renderLogsEditor();
+                setDirty(true);
+            }
+        });
+
+        // ==================== 渲染：蓝洞定律 ====================
+        function renderLawsEditor() {
+            document.getElementById('lawsSubtitleInput').value = state.laws.subtitle || '';
+            document.getElementById('lawsNoteInput').value = state.laws.note || '';
+            const wrap = document.getElementById('lawsEditor');
+            wrap.innerHTML = (state.laws.items || []).map((text, idx) => `
+                <div class="law-row">
+                    <span class="law-tag">LAW ${String(idx + 1).padStart(2, '0')}</span>
+                    <input type="text" value="${escapeHTML(text)}" data-law-idx="${idx}">
+                    <button type="button" class="btn btn-sm" data-law-move="${idx}:-1">上移</button>
+                    <button type="button" class="btn btn-sm" data-law-move="${idx}:1">下移</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-law="${idx}">删</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('lawsSubtitleInput').addEventListener('input', (e) => {
+            state.laws.subtitle = e.target.value;
+            setDirty(true);
+        });
+        document.getElementById('lawsNoteInput').addEventListener('input', (e) => {
+            state.laws.note = e.target.value;
+            setDirty(true);
+        });
+        document.getElementById('btnAddLaw').addEventListener('click', () => {
+            state.laws.items.push('新的蓝洞定律');
+            renderLawsEditor();
+            setDirty(true);
+        });
+        document.getElementById('lawsEditor').addEventListener('input', (e) => {
+            const idx = e.target.getAttribute('data-law-idx');
+            if (idx !== null) {
+                state.laws.items[Number(idx)] = e.target.value;
+                setDirty(true);
+            }
+        });
+        document.getElementById('lawsEditor').addEventListener('click', (e) => {
+            const move = e.target.getAttribute('data-law-move');
+            if (move) {
+                const [idxStr, dirStr] = move.split(':');
+                const i = Number(idxStr), j = i + Number(dirStr);
+                if (j >= 0 && j < state.laws.items.length) {
+                    [state.laws.items[i], state.laws.items[j]] = [state.laws.items[j], state.laws.items[i]];
+                    renderLawsEditor();
+                    setDirty(true);
+                }
+                return;
+            }
+            const del = e.target.getAttribute('data-del-law');
+            if (del !== null) {
+                state.laws.items.splice(Number(del), 1);
+                renderLawsEditor();
+                setDirty(true);
+            }
+        });
+
+        // ==================== 渲染：规则管理 ====================
+        function renderRuleSectionItems(sectionKey, containerId) {
+            const items = state.rules[sectionKey].items || [];
+            document.getElementById(containerId).innerHTML = items.map((item, idx) => {
+                const hasTable = Array.isArray(item.table) && item.table.length > 0;
+                const tableHtml = hasTable ? `
+                    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span style="font-size:13px; color:var(--text-muted); font-weight:600;">附带排名得分表</span>
+                            <button type="button" class="btn btn-sm" data-add-rank="${sectionKey}:${idx}">新增排名行</button>
+                        </div>
+                        ${item.table.map((row, rIdx) => `
+                            <div class="rank-row">
+                                <input type="text" value="${escapeHTML(row.rank)}" placeholder="排名" data-rank-edit="${sectionKey}:${idx}:${rIdx}:rank">
+                                <input type="text" value="${escapeHTML(row.points)}" placeholder="得分" data-rank-edit="${sectionKey}:${idx}:${rIdx}:points">
+                                <label class="checkbox-label">
+                                    <input type="checkbox"${row.highlight ? ' checked' : ''} data-rank-edit="${sectionKey}:${idx}:${rIdx}:highlight">
+                                    金色高亮
+                                </label>
+                                <button type="button" class="btn btn-danger btn-sm" data-del-rank="${sectionKey}:${idx}:${rIdx}">删</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : `
+                    <div style="margin-top: 10px;">
+                        <button type="button" class="btn btn-sm" data-add-rank="${sectionKey}:${idx}">为此条添加排名表</button>
+                    </div>
+                `;
+
+                return `
+                    <div class="item-box">
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>第 ${idx + 1} 条小标题</label>
+                                <input type="text" value="${escapeHTML(item.label || '')}" data-rule-edit="${sectionKey}:${idx}:label">
+                            </div>
+                            <div class="field" style="justify-content: flex-end; align-items: flex-end;">
+                                <button type="button" class="btn btn-danger btn-sm" data-del-rule="${sectionKey}:${idx}">删除此条</button>
+                            </div>
+                        </div>
+                        <div class="field" style="margin-bottom: 0;">
+                            <label>规则正文</label>
+                            <textarea data-rule-edit="${sectionKey}:${idx}:text">${escapeHTML(item.text || '')}</textarea>
+                        </div>
+                        ${tableHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRulesEditor() {
+            const r = state.rules;
+            document.getElementById('rulesTitleInput').value = r.title || '';
+            document.getElementById('rulesSubtitleInput').value = r.subtitle || '';
+            document.getElementById('rulesFootnoteInput').value = r.footnote || '';
+            document.getElementById('classicTitleInput').value = r.classic?.title || '';
+            document.getElementById('classicTagInput').value = r.classic?.tag || '';
+            document.getElementById('proTitleInput').value = r.pro?.title || '';
+            document.getElementById('proTagInput').value = r.pro?.tag || '';
+            document.getElementById('proLeadInput').value = r.pro?.lead || '';
+            document.getElementById('proChallengeTitleInput').value = r.pro?.challengeTitle || '';
+            document.getElementById('proChallengeTextInput').value = r.pro?.challengeText || '';
+
+            renderRuleSectionItems('classic', 'classicRulesEditor');
+            renderRuleSectionItems('pro', 'proRulesEditor');
+        }
+
+        const ruleFieldBindings = [
+            ['rulesTitleInput', v => { state.rules.title = v; }],
+            ['rulesSubtitleInput', v => { state.rules.subtitle = v; }],
+            ['rulesFootnoteInput', v => { state.rules.footnote = v; }],
+            ['classicTitleInput', v => { state.rules.classic.title = v; }],
+            ['classicTagInput', v => { state.rules.classic.tag = v; }],
+            ['proTitleInput', v => { state.rules.pro.title = v; }],
+            ['proTagInput', v => { state.rules.pro.tag = v; }],
+            ['proLeadInput', v => { state.rules.pro.lead = v; }],
+            ['proChallengeTitleInput', v => { state.rules.pro.challengeTitle = v; }],
+            ['proChallengeTextInput', v => { state.rules.pro.challengeText = v; }]
+        ];
+        ruleFieldBindings.forEach(([id, setter]) => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                setter(e.target.value);
+                setDirty(true);
+            });
+        });
+
+        document.getElementById('btnAddClassicRule').addEventListener('click', () => {
+            state.rules.classic.items.push({ label: '新规则条目', text: '' });
+            renderRulesEditor();
+            setDirty(true);
+        });
+        document.getElementById('btnAddProRule').addEventListener('click', () => {
+            state.rules.pro.items.push({ label: '新规则条目', text: '' });
+            renderRulesEditor();
+            setDirty(true);
+        });
+
+        document.getElementById('tab-rules').addEventListener('input', (e) => {
+            const ruleEdit = e.target.getAttribute('data-rule-edit');
+            if (ruleEdit) {
+                const [sec, idx, field] = ruleEdit.split(':');
+                state.rules[sec].items[Number(idx)][field] = e.target.value;
+                setDirty(true);
+                return;
+            }
+            const rankEdit = e.target.getAttribute('data-rank-edit');
+            if (rankEdit) {
+                const [sec, idx, rIdx, field] = rankEdit.split(':');
+                const row = state.rules[sec].items[Number(idx)].table[Number(rIdx)];
+                row[field] = field === 'highlight' ? e.target.checked : e.target.value;
+                setDirty(true);
+            }
+        });
+
+        document.getElementById('tab-rules').addEventListener('click', (e) => {
+            const delRule = e.target.getAttribute('data-del-rule');
+            if (delRule) {
+                const [sec, idx] = delRule.split(':');
+                state.rules[sec].items.splice(Number(idx), 1);
+                renderRulesEditor();
+                setDirty(true);
+                return;
+            }
+            const addRank = e.target.getAttribute('data-add-rank');
+            if (addRank) {
+                const [sec, idx] = addRank.split(':');
+                const item = state.rules[sec].items[Number(idx)];
+                if (!Array.isArray(item.table)) item.table = [];
+                item.table.push({ rank: '#1', points: '1' });
+                renderRulesEditor();
+                setDirty(true);
+                return;
+            }
+            const delRank = e.target.getAttribute('data-del-rank');
+            if (delRank) {
+                const [sec, idx, rIdx] = delRank.split(':');
+                state.rules[sec].items[Number(idx)].table.splice(Number(rIdx), 1);
+                renderRulesEditor();
+                setDirty(true);
+            }
+        });
+
+        function renderAll() {
+            renderScoresEditor();
+            renderLogsEditor();
+            renderLawsEditor();
+            renderRulesEditor();
+        }
+
+        // ==================== 导入 / 导出 JSON ====================
+        function buildOutputJSON() {
+            state.updatedAt = new Date().toISOString();
+            return JSON.stringify(state, null, 2) + '\n';
+        }
+
+        document.getElementById('btnExport').addEventListener('click', () => {
+            const blob = new Blob([buildOutputJSON()], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'pubg-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            setDirty(false);
+            showToast('已导出 pubg-data.json，覆盖上传到服务器的 data/pubg-data.json 即可生效。');
+        });
+
+        const importInput = document.getElementById('importFileInput');
+        document.getElementById('btnImport').addEventListener('click', () => importInput.click());
+        importInput.addEventListener('change', async () => {
+            const file = importInput.files && importInput.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!parsed.scores || !parsed.logs || !parsed.laws || !parsed.rules) {
+                    throw new Error('JSON 缺少必要字段（scores / logs / laws / rules）');
+                }
+                state = parsed;
+                renderAll();
+                setDirty(true);
+                showToast('已成功导入 ' + escapeHTML(file.name) + '。');
+            } catch (err) {
+                showToast('导入失败：' + escapeHTML(err.message), true);
+            }
+            importInput.value = '';
+        });
+
+        // ==================== GitHub API 实时保存 ====================
+        function getGhConfig() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_KEY);
+                return raw ? JSON.parse(raw) : { repo: '', branch: 'main', path: 'data/pubg-data.json', token: '' };
+            } catch (_) {
+                return { repo: '', branch: 'main', path: 'data/pubg-data.json', token: '' };
+            }
+        }
+
+        function loadGhConfig() {
+            const cfg = getGhConfig();
+            document.getElementById('ghRepo').value = cfg.repo || '';
+            document.getElementById('ghBranch').value = cfg.branch || 'main';
+            document.getElementById('ghPath').value = cfg.path || 'data/pubg-data.json';
+            document.getElementById('ghToken').value = cfg.token || '';
+        }
+
+        function saveGhConfigFromInputs() {
+            const cfg = {
+                repo: document.getElementById('ghRepo').value.trim(),
+                branch: document.getElementById('ghBranch').value.trim() || 'main',
+                path: document.getElementById('ghPath').value.trim() || 'data/pubg-data.json',
+                token: document.getElementById('ghToken').value.trim()
+            };
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+            return cfg;
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            bytes.forEach(b => { binary += String.fromCharCode(b); });
+            return btoa(binary);
+        }
+
+        document.getElementById('btnSaveGh').addEventListener('click', () => {
+            saveGhConfigFromInputs();
+            showToast('GitHub 连接配置已保存在当前浏览器本地。');
+        });
+
+        document.getElementById('btnClearGh').addEventListener('click', () => {
+            localStorage.removeItem(GH_CONFIG_KEY);
+            loadGhConfig();
+            showToast('已清除当前浏览器中保存的 GitHub 凭据。');
+        });
+
+        document.getElementById('btnTestGh').addEventListener('click', async () => {
+            const cfg = saveGhConfigFromInputs();
+            if (!cfg.repo || !cfg.token) {
+                showToast('请先填写 GitHub 仓库与 Personal Access Token。', true);
+                return;
+            }
+            try {
+                const res = await fetch(`https://api.github.com/repos/${cfg.repo}`, {
+                    headers: {
+                        Authorization: 'Bearer ' + cfg.token,
+                        Accept: 'application/vnd.github+json'
+                    }
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const info = await res.json();
+                showToast('连接成功：仓库 ' + escapeHTML(info.full_name) + '（默认分支 ' + escapeHTML(info.default_branch) + '）。');
+            } catch (err) {
+                showToast('连接失败：' + escapeHTML(err.message) + '，请检查仓库名与 Token 权限。', true);
+            }
+        });
+
+        document.getElementById('btnPublish').addEventListener('click', async () => {
+            const cfg = getGhConfig();
+            if (!cfg.repo || !cfg.token) {
+                document.querySelector('[data-tab="settings"]').click();
+                showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，或点击“导出 pubg-data.json”手动上传。', true);
+                return;
+            }
+            const btn = document.getElementById('btnPublish');
+            btn.disabled = true;
+            btn.textContent = '正在保存...';
+            try {
+                const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+                const headers = {
+                    Authorization: 'Bearer ' + cfg.token,
+                    Accept: 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                };
+                let sha = undefined;
+                const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                } else if (getRes.status !== 404) {
+                    throw new Error('读取原文件失败（HTTP ' + getRes.status + '）');
+                }
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                        message: 'Update PUBG data via admin console (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')',
+                        content: utf8ToBase64(buildOutputJSON()),
+                        branch: cfg.branch,
+                        sha
+                    })
+                });
+                if (!putRes.ok) {
+                    const errBody = await putRes.json().catch(() => ({}));
+                    throw new Error(errBody.message || ('HTTP ' + putRes.status));
+                }
+                const result = await putRes.json();
+                localStorage.removeItem(DRAFT_KEY);
+                setDirty(false);
+                const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : '';
+                showToast(
+                    '已成功保存到服务器！GitHub Pages 通常在 1 分钟内生效。' +
+                    (commitUrl ? ` <a href="${escapeHTML(commitUrl)}" target="_blank" rel="noopener noreferrer">查看提交记录</a>` : '')
+                );
+            } catch (err) {
+                showToast('保存到服务器失败：' + escapeHTML(err.message), true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '保存到服务器 (GitHub)';
+            }
+        });
+
+        // ==================== 密码哈希生成器 ====================
+        document.getElementById('btnGenHash').addEventListener('click', () => {
+            const pwd = document.getElementById('newPasswordInput').value;
+            if (!pwd) return;
+            const out = document.getElementById('hashOutput');
+            out.textContent = sha256Hex(pwd);
+            out.classList.remove('hidden');
+        });
+
+        // 自动恢复当前标签页登录态
+        if (sessionStorage.getItem(SESSION_KEY) === ADMIN_PASSWORD_HASH) {
+            unlockAdmin();
+        }
+    </script>
+</body>
+</html>

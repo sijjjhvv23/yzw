@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图册 - Yzw PUBG 区</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.12);
+            --gold-border: rgba(240, 165, 0, 0.4);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #ffbc2c;
+        }
+
+        /* ========== Navigation Bar (居中) ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            height: 64px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            color: #c0c0d0;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.12);
+        }
+
+        /* 汉堡菜单 (移动端) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== Page Content ========== */
+        .page-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 96px 32px 80px;
+        }
+
+        .page-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .page-title {
+            font-size: clamp(28px, 4vw, 34px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .page-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        /* 快速跳转栏 */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .quick-link {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .quick-link:hover {
+            color: var(--gold);
+            border-color: var(--gold-border);
+            background: var(--gold-soft);
+        }
+
+        /* ========== Map Card (仿照 MC map.html) ========== */
+        .map-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 32px 24px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            transition: border-color 0.2s;
+        }
+
+        .map-card:hover {
+            border-color: rgba(240, 165, 0, 0.28);
+        }
+
+        .map-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .map-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .map-image-wrapper {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+            transition: transform 0.45s cubic-bezier(0.33, 0, 0.1, 1);
+        }
+
+        .map-image-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .map-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-top: 6px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            color: #fff;
+            border-bottom-color: var(--gold);
+        }
+
+        /* ========== Footer ========== */
+        .page-footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 60px 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-nav);
+                backdrop-filter: blur(12px);
+                padding: 12px 20px;
+                gap: 2px;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-content {
+                padding: 84px 16px 60px;
+            }
+
+            .map-card {
+                padding: 20px 18px 18px;
+            }
+
+            .map-title {
+                font-size: 19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-links,
+            .map-card,
+            .map-image-wrapper {
+                transition: none;
+            }
+
+            .map-image-wrapper:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg-rules.html">规则</a></li>
+            <li><a href="pubg-gallery.html" class="active">图册</a></li>
+            <li><a href="pubg-laws.html">蓝洞定律</a></li>
+            <li><a href="pubg-log.html">日志</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== 页面内容 ==================== -->
+    <main class="page-content">
+        <div class="page-badge">PUBG · 实用点位图册</div>
+        <h1 class="page-title">特殊物资点分布图</h1>
+        <p class="page-desc">收录艾伦格、泰戈、维寒迪三张地图的特殊物资点参考图，支持查看或下载原图</p>
+
+        <nav class="quick-nav" aria-label="地图快速跳转">
+            <a href="#erangel" class="quick-link">艾伦格</a>
+            <a href="#taego" class="quick-link">泰戈</a>
+            <a href="#vikendi" class="quick-link">维寒迪</a>
+        </nav>
+
+        <!-- 艾伦格 -->
+        <section class="map-card" id="erangel">
+            <h2 class="map-title">艾伦格 特殊物资点分布图</h2>
+            <p class="map-meta">Erangel · 特殊物资点位参考</p>
+            <div class="map-image-wrapper">
+                <img class="map-image" src="images/pubg/erangel.jpg" alt="艾伦格特殊物资点分布图">
+            </div>
+            <div class="card-actions">
+                <a href="images/pubg/erangel.jpg" target="_blank" rel="noopener noreferrer" class="btn-download">查看原图</a>
+                <a href="images/pubg/erangel.jpg" download="艾伦格-特殊物资点分布图.jpg" class="btn-download">下载原图</a>
+            </div>
+        </section>
+
+        <!-- 泰戈 -->
+        <section class="map-card" id="taego">
+            <h2 class="map-title">泰戈 特殊物资点分布图</h2>
+            <p class="map-meta">Taego · 特殊物资点位参考</p>
+            <div class="map-image-wrapper">
+                <img class="map-image" src="images/pubg/taego.jpg" alt="泰戈特殊物资点分布图" loading="lazy">
+            </div>
+            <div class="card-actions">
+                <a href="images/pubg/taego.jpg" target="_blank" rel="noopener noreferrer" class="btn-download">查看原图</a>
+                <a href="images/pubg/taego.jpg" download="泰戈-特殊物资点分布图.jpg" class="btn-download">下载原图</a>
+            </div>
+        </section>
+
+        <!-- 维寒迪 -->
+        <section class="map-card" id="vikendi">
+            <h2 class="map-title">维寒迪 特殊物资点分布图</h2>
+            <p class="map-meta">Vikendi · 特殊物资点位参考</p>
+            <div class="map-image-wrapper">
+                <img class="map-image" src="images/pubg/vikendi.jpg" alt="维寒迪特殊物资点分布图" loading="lazy">
+            </div>
+            <div class="card-actions">
+                <a href="images/pubg/vikendi.jpg" target="_blank" rel="noopener noreferrer" class="btn-download">查看原图</a>
+                <a href="images/pubg/vikendi.jpg" download="维寒迪-特殊物资点分布图.jpg" class="btn-download">下载原图</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="page-footer">
+        Yzw PUBG 区实用图册
+    </footer>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // ----- 汉堡菜单 -----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>

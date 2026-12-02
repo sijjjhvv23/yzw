@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻详情 - YzwCraft</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(78, 204, 163, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(78, 204, 163, 0.3) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover { color: var(--accent-hover); }
+
+        /* ========== Navigation Bar ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            height: 64px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            color: #c0c0d0;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+            background: rgba(78, 204, 163, 0.1);
+        }
+
+        /* ========== Dropdown Menu ========== */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        /* 透明桥接层 —— 填补按钮与下拉菜单之间的空隙 */
+        .nav-dropdown::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 15, 30, 0.98);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 0;
+            list-style: none;
+            min-width: 130px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 9px 22px;
+            color: #c0c0d0;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+            border-radius: 0;
+            text-align: center;
+        }
+
+        .dropdown-menu a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== Page Content ========== */
+        .page-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 96px 32px 80px;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+            transition: all 0.2s;
+            margin-bottom: 32px;
+        }
+        .back-link:hover {
+            color: #fff;
+            border-bottom-color: var(--accent);
+        }
+
+        /* Article header */
+        .article-header {
+            margin-bottom: 36px;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .article-date {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .type-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+        .type-icon .icon-slot {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .type-maintenance .icon-slot { background-image: url(images/icons/type-maintenance.ico); }
+        .type-event       .icon-slot { background-image: url(images/icons/type-event.ico); }
+        .type-achievement .icon-slot { background-image: url(images/icons/type-achievement.ico); }
+
+        .type-maintenance { color: #f0a500; background: rgba(240, 165, 0, 0.1); }
+        .type-event      { color: #5b9cf5; background: rgba(91, 156, 245, 0.1); }
+        .type-achievement{ color: #4ecca3; background: rgba(78, 204, 163, 0.1); }
+
+        .article-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .article-author {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        /* Article image */
+        .article-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            margin-bottom: 36px;
+            display: block;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+        }
+
+        /* Content image */
+        .content-image-wrapper {
+            margin: 28px 0;
+        }
+        .content-image-wrapper img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+        }
+        .content-image-caption {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Article body */
+        .article-body {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-body p {
+            margin-bottom: 18px;
+        }
+
+        .article-body h3 {
+            color: #fff;
+            font-size: 18px;
+            margin: 28px 0 12px;
+        }
+
+        /* ========== 404 state ========== */
+        .not-found {
+            text-align: center;
+            padding: 60px 0;
+        }
+        .not-found .nf-title {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .not-found .nf-desc {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        /* ========== Footer ========== */
+        .page-footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 60px 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-nav);
+                backdrop-filter: blur(12px);
+                padding: 12px 20px;
+                gap: 2px;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dropdown-menu {
+                display: none !important;
+            }
+
+            .page-content {
+                padding: 88px 20px 60px;
+            }
+
+            .article-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="mc.html">首页</a></li>
+            <li><a href="news.html" class="active">新闻</a></li>
+            <li class="nav-dropdown">
+                <a href="intro.html">介绍</a>
+                <ul class="dropdown-menu">
+                    <li><a href="intro-industry.html">工业</a></li>
+                    <li><a href="intro-build.html">建筑</a></li>
+                    <li><a href="intro-transport.html">交通</a></li>
+                    <li><a href="intro-region.html">区域</a></li>
+                    <li><a href="intro-plugin.html">插件</a></li>
+                    <li><a href="intro-culture.html">文化</a></li>
+                </ul>
+            </li>
+            <li><a href="map.html">地图室</a></li>
+            <li><a href="history.html">历史</a></li>
+            <li><a href="gallery.html">图册</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== 页面内容 ==================== -->
+    <main class="page-content" id="pageContent">
+        <!-- 由 JS 动态渲染 -->
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="page-footer">
+        &copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。
+    </footer>
+
+    <!-- ==================== 新闻数据 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // ===== 新闻数据库 =====
+        // 每条新闻的正文使用实例文本（非真实服务器信息）
+        const NEWS_DATA = {
+            1: {
+                id: 1,
+                title: '农耕控制枢纽项目正式开工',
+                date: '2026-07-11',
+                type: 'achievement',
+                typeLabel: '成就',
+                author: 'sijjjhvv, ab123none',
+                titleImage: 'images/news/title.jpeg',
+                content: [
+                    { tag: 'p', text: '农耕控制枢纽于2026年7月11日晚开始建设，ab123none是项目的发起者与建设者。' },
+                    { tag: 'p', text: '该项目是服务器现代风格建筑发展的关键一步，也标志着晨曦酒庄区东部发展的开端，促进了传统意义上的城区与旧工业区的融合。' },
+                    { tag: 'h3', text: '该项目的更多信息' },
+                    { tag: 'p', text: '农耕控制枢纽的占地面积约为71x40，处于旧工业区西南方、现代别墅正东方和合欢村正北方，建筑风格为现代风格，与附近的现代别墅相呼应。' },
+                    { tag: 'p', text: '根据项目发起者ab123none的介绍，农耕控制枢纽项目的建设意义可大致分为两点：长时间以来，玩家对晨曦酒庄区的重视程度不高，而该地区建筑密度较低，长期处于尴尬地位，因此农耕控制枢纽项目可视为晨曦酒庄区复兴的开始。同时，该项目有效连通了周边建筑、工业设施与交通线路，促进了光速船、地铁11号线、现代别墅与旧工业区协同发展。' },
+                    { tag: 'p', text: '根据ab123none的预测，该项目的预计工期在2026年8月8日前，以作为服务器三周年献礼。' },
+                    { tag: 'img', src: 'images/news/content.jpeg', caption: '7月11日项目工地现场照片' },
+                    { tag: 'h3', text: '项目发起者ab123none发表感言' },
+                    { tag: 'p', text: '我听说，古时候的匠人若要修一座高台，必先选定地基，再备齐木石砖瓦，然后择吉日动土。无非是“名正言顺”——地基不稳，则高台易倾；材料不齐，则工程难成。今日我在我的世界中开工一个新工程，虽然不过是方块堆砌，可难道不也像当年诸侯营建宫室一般，需要先定下名分、备好材料、再动工吗？我既然选了这块地，便如同匠人得了基址；我既然心中有图纸，便如同有了礼法章程。这样看来，这工程虽小，却也得合乎“先谋后动”的规矩。若有人问起，我便说：这不过是尽了我作为建造者的本分罢了。' }
+                ]
+            },
+            5: {
+                id: 5,
+                title: '生存服掀起暑期建设热潮，多个区域建设取得突破',
+                date: '2026-08-04',
+                type: 'achievement',
+                typeLabel: '成就',
+                author: 'sijjjhvv',
+                titleImage: 'images/news/title-5.jpeg',
+                content: [
+                    { tag: 'p', text: '2026年8月初，服务器迎来建设热潮，竞技场区（旧名）、主城区、园林区、金沙滩、晨曦酒庄区发生这些变化：' },
+                    { tag: 'h3', text: '竞技场建设工作持续推进，改名潘多拉区是何意味？' },
+                    { tag: 'p', text: '时间进入8月，在WindyBison54816和ab123none的共同努力下，竞技场观景台已建设完成。' },
+                    { tag: 'img', src: 'images/news/content-5-1.jpeg', caption: '竞技场观景台外观' },
+                    { tag: 'p', text: '观景台的风格充分融入竞技场建筑风格，内部更以海景灯条装饰，与暗黑的墙壁形成强烈反差，带来独特的艺术效果。' },
+                    { tag: 'img', src: 'images/news/content-5-2.jpeg', caption: '竞技场观景台内部' },
+                    { tag: 'p', text: '行至竞技场外部，WindyBison已在北部规划竞技场入口、地铁站、彩虹信标与潘多拉公园，是否预示昔日的“超平坦”即将翻身？' },
+                    { tag: 'p', text: '然而，说到超平坦，竞技场西部的问题更为严峻。WindyBison指出，未来的西部将规划新的“潘多拉城”，原1号线沙湖村站也将改名“潘多拉城站”。这也引入新的话题：竞技场区改名。' },
+                    { tag: 'p', text: 'WindyBison决定将竞技场区改名潘多拉城，体现他把西北沙漠把竞技场单体建筑区，转变为建筑群的雄心壮志。“潘多拉城”以竞技场为中心，带动周边沙漠区域发展。然而，潘多拉城的项目周期十分漫长，单是竞技场的建设就足够让人心力交瘁。毕竟，竞技场的单体面积已远超主城区整体面积，建设难度不容小觑。' },
+                    { tag: 'img', src: 'images/news/content-5-3.png', caption: '竞技场与城区面积比较' },
+                    { tag: 'h3', text: '主城区道路系统全面铺设，杂化工程即将拉开序幕' },
+                    { tag: 'p', text: '有了宝瓶口的成功经验，sijjjhvv正把“石板路+杂化”的美化模式复制到整个主城区。目前，主城区的全部道路已基本建设完毕，但路灯、杂化及其他小型景观仍待建设。同时，主城区新增教堂公园，更为主城区添加“人味”。' },
+                    { tag: 'img', src: 'images/news/content-5-4.jpeg', caption: '主城区新道路与教堂公园' },
+                    { tag: 'h3', text: '园林区建筑数量剧增，中式建筑群初现规模' },
+                    { tag: 'p', text: '海蜇与sijjjhvv分别在园林区新建怿劾园、五桥，同时海蜇正在建设逊嘉苑。中式建筑逐渐从单体连成整体，占据城区半壁江山。亭台楼阁、屋瓦层叠，正成为园林区的独特风景。' },
+                    { tag: 'img', src: 'images/news/content-5-5.jpeg', caption: '园林区五桥' },
+                    { tag: 'img', src: 'images/news/content-5-6.jpeg', caption: '怿劾园与逊嘉苑外观' },
+                    { tag: 'h3', text: '金沙滩新区初成，海滨风景增添趣味' },
+                    { tag: 'p', text: 'r1pple与icu7517在金沙滩分别建设svv小屋与酒店，成为金沙滩地区自码头拆除后的首批建筑。金沙滩也获得设区资格，成为服务器第10个建成区，不过，该区命名仍在商议中。' },
+                    { tag: 'img', src: 'images/news/content-5-7.jpeg', caption: 'svv小屋与酒店外观' },
+                    { tag: 'h3', text: '合欢村正式拆除，是衰败亦是涅槃？' },
+                    { tag: 'p', text: '8月4日，位于金合欢林北的村庄（又名合欢村）由ab123none拆除，标志合欢村的历史正式拉下帷幕。' },
+                    { tag: 'img', src: 'images/news/content-5-8.jpeg', caption: '合欢村拆除前外观' },
+                    { tag: 'p', text: '作为服务器发现与开发的首个村庄，合欢村具有独特的历史意义和情怀。' },
+                    { tag: 'p', text: '服务器的第一段地铁路线（家-金合欢林北），第一个村民交易处，以及重要的三线交通枢纽（1、5、11号线），这些头衔都述说着合欢村的意义非凡。' },
+                    { tag: 'p', text: '然而在服务器的发展历史中，合欢村的地位却一直尴尬。虽然地理位置紧邻家与旧工业区，服务器初期的村民交易重心仍更多被放在海畔村上。即使在历史上看，合欢村最多也是只个“5号线换乘枢纽”，并未发挥重要作用。' },
+                    { tag: 'p', text: '雪上加霜的是，后来建设的光速船把合欢村拦腰斩断，部分房子不得不变得残缺，合欢村的村民也消失殆尽。' },
+                    { tag: 'p', text: '然而，当晨曦酒庄区东部得到开发，金合欢林北迎来了新的机遇。拆除村庄不是一种放弃，而是为这片土地开拓新的发展空间。' },
+                    { tag: 'p', text: '向已经拆除的合欢村致以崇高的敬意。' },
+                    { tag: 'img', src: 'images/news/content-5-9.jpeg', caption: '现在的金合欢林北' }
+                ]
+            },
+            4: {
+                id: 4,
+                title: '服务器搬迁至新域名',
+                date: '2026-08-04',
+                type: 'maintenance',
+                typeLabel: '维护',
+                author: 'sijjjhvv',
+                titleImage: 'images/news/title-4.png',
+                content: [
+                    { tag: 'p', text: '鉴于服务器原域名yimiwu.icu将于2026年8月21日到期，sijjjhvv于8月4日晚以4.19美元（28.30人民币）的价格购买了新域名ojolm.dog为期一年的使用权。此后一年内玩家可使用ojolm.dog进入服务器，同时yimiwu.icu在到期前仍能提供服务。本次域名搬迁对服务器本身无影响。' }
+                ]
+            },
+            3: {
+                id: 3,
+                title: '彩虹信标开始修建',
+                date: '2026-08-01',
+                type: 'achievement',
+                typeLabel: '成就',
+                author: 'ab123none',
+                titleImage: 'images/news/title-3.png',
+                content: [
+                    { tag: 'p', text: '我听说有人要在我的世界里修一座彩虹信标，这让我想起从前有个贤者，他花三年时间在自家后院砌了一座七色砖墙。邻居问他图什么，他说："我每天路过都看见灰墙，心里就少了一分明亮。"后来那面墙成了全村人歇脚的地方。' },
+                    { tag: 'p', text: '如今你要在服务器里修彩虹信标，我细想这里头的名分。信标本是引路之物，你把它修成七色，便不只是引路，还是给每个路过的玩家心里添一分欢喜。这就像有人把自家门前的灯笼换成彩色的，不违礼法，反而添了生气。' },
+                    { tag: 'p', text: '若有人问，修信标不就是为了增益状态么，何必多此一举？我反问你一句：宴席上的菜，不都是为了吃饱么，为何还要讲究摆盘？可见人活着，除了实用，还讲究个体面与颜色。你修彩虹信标，正是给这方天地补一道本该有的光彩，这就可以说是尽了玩家的本分。' }
+                ]
+            },
+            2: {
+                id: 2,
+                title: '农耕控制枢纽项目提前20天完工！但这些问题仍然不能忽视……',
+                date: '2026-07-18',
+                type: 'achievement',
+                typeLabel: '成就',
+                author: 'sijjjhvv',
+                content: [
+                    { tag: 'p', text: '此前于7月11日开始建设的农耕控制枢纽项目正式在7月18日完工，相比预计工期提前20天。' },
+                    { tag: 'p', text: '在项目中，作为该项目的发起者与建设者，ab123none功不可没。他分享自己的感受“没想到自己能建得这么快”。' },
+                    { tag: 'img', src: 'images/news/content-2-1.png', caption: '农耕控制枢纽完工图' },
+                    { tag: 'h3', text: '不只是“完工一个现代建筑”' },
+                    { tag: 'p', text: '值得一提的是，这一天完工的不只是该建筑本身，还包括晨曦酒庄区山体改造工程，与现代别墅地面更换工程，这些工程大大改变了晨曦酒庄区的风貌。' },
+                    { tag: 'img', src: 'images/news/content-2-2.png', caption: '改造后的山体与别墅外地面' },
+                    { tag: 'p', text: '随着主城区、市集区的建设趋于饱和，晨曦酒庄区的快速发展成为必然。除了地上工程，晨曦酒庄区的地下工程也正如火如荼进行。11号线地下化改造段（猪人塔-合欢村）正在成为继3号线（家-樱花庄园）后第二段"视觉盛宴"铁路，为正在推进的铁路景观化计划添砖加瓦。乘客将自己置身于铁路隧道，不再只是为了跨越空间距离，更是为了一种视觉享受。' },
+                    { tag: 'img', src: 'images/news/content-2-3.png', caption: '此前建设完成的3号线“视觉盛宴”' },
+                    { tag: 'h3', text: '新机遇还是“回光返照”？' },
+                    { tag: 'p', text: '然而，新项目的完成不能掩盖固有的问题。项目完成固然值得庆祝，但服务器的人员流失问题仍然值得关注。晨曦酒庄区的新项目几乎全部由ab123none推动，仅有少部分工作量由sijjjhvv与ab123none共同承担，而其他玩家在2026年春季后就很少上线建设。' },
+                    { tag: 'p', text: '出现问题的不仅是服务器玩家人数，我们引以为傲的服务器建设，似乎也并不像我们想象的那么美好。平滑地形后，农耕控制枢纽的周围仍有大片空地，基础建设与景观改造仍然未能跟上建筑发展。遗憾的是，这个问题在其他高度发达的区域存在已久。在市集区，基础的道路、照明设施及小型景观仍然欠缺。在晨曦酒庄区，美化工程还有很长一段路要走。' },
+                    { tag: 'img', src: 'images/news/content-2-4.png', caption: '基础建设欠缺的市集区' },
+                    { tag: 'p', text: '尽管如此，服务器中仍然活跃的玩家已经着手改变这一现状，例如最近主城区西部地区（俗称ojolm区）已经铺设了路灯、喷泉，以及水池、人造树，赢得服务器玩家“有活人味”的赞誉。不过，多久才能把全服建设得如此"有活人味"，仍然是个未知数。' },
+                    { tag: 'img', src: 'images/news/content-2-5.png', caption: '"ojolm"的"活人味"道路' },
+                    { tag: 'p', text: '城区继续“摊大饼”式扩大的服务器，既迎来机遇，又面对挑战。服务器的发展，将何去何从？' },
+                    { tag: 'img', src: 'images/news/content-2-6.png', caption: '晨曦酒庄区西部' }
+                ]
+            }
+        };
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+        // ===== 根据 URL 参数渲染 =====
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const newsId = parseInt(params.get('id'), 10);
+            const container = document.getElementById('pageContent');
+            const news = NEWS_DATA[newsId];
+
+            // 更新页面标题
+            if (news) {
+                document.title = news.title + ' - YzwCraft';
+            }
+
+            if (!news) {
+                // 新闻不存在
+                container.innerHTML = `
+                    <div class="not-found">
+                        <div class="nf-title">新闻未找到</div>
+                        <div class="nf-desc">未找到编号为 ${newsId || '未知'} 的新闻，请检查链接是否正确。</div>
+                        <a href="news.html" class="back-link">返回新闻列表</a>
+                    </div>`;
+                return;
+            }
+
+            // 类型标签 HTML
+            const typeClass = {
+                maintenance: 'type-maintenance',
+                event: 'type-event',
+                achievement: 'type-achievement'
+            }[news.type] || '';
+
+            const typeBadge = `
+                <span class="type-icon ${typeClass}">
+                    <span class="icon-slot"></span> ${news.typeLabel}
+                </span>`;
+
+            // 正文 HTML
+            const contentHTML = news.content.map(block => {
+                if (block.tag === 'h3') {
+                    return `<h3>${escapeHTML(block.text)}</h3>`;
+                }
+                if (block.tag === 'img') {
+                    return `
+                    <div class="content-image-wrapper">
+                        <img src="${escapeHTML(block.src)}" alt="${escapeHTML(block.caption || '')}">
+                        ${block.caption ? `<p class="content-image-caption">${escapeHTML(block.caption)}</p>` : ''}
+                    </div>`;
+                }
+                return `<p>${escapeHTML(block.text)}</p>`;
+            }).join('\n');
+
+            container.innerHTML = `
+                <a href="news.html" class="back-link">-- 返回新闻列表</a>
+
+                <div class="article-header">
+                    <div class="article-meta">
+                        <span class="article-date">${news.date}</span>
+                        ${typeBadge}
+                    </div>
+                    <h1 class="article-title">${escapeHTML(news.title)}</h1>
+                    ${news.author ? `<p class="article-author">作者：${escapeHTML(news.author)}</p>` : ''}
+                </div>
+
+                ${news.titleImage ? `<img class="article-image" src="${escapeHTML(news.titleImage)}" alt="${escapeHTML(news.title)}">` : ''}
+
+                <div class="article-body">
+                    ${contentHTML}
+                </div>`;
+        })();
+    </script>
+
+    <!-- ==================== 汉堡菜单脚本 ==================== -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+    </script>
+</body>
+</html>

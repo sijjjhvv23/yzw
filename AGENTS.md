@@ -1,0 +1,107 @@
+# AGENTS.md
+
+## 本地新闻制作工具
+
+`tools/news-editor.html` 为本地无依赖编辑器，支持项目文件夹读取、段落/小标题/图片区块排序、图片注释、原版详情模板预览、完整 JSON 草稿与发布 ZIP 导出。使用流程见 `docs/news-editor.md`。新源稿保存为 `docs/news<ID>-editor.json`，人工流程仍可保留 Markdown。新闻数据继续内联，编辑器不直接写文件或自动部署。维护检查：`node tools/test-news-editor.cjs`。修改新闻模板时必须验证编辑器兼容性。列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML。工具不加入公开导航。
+
+本文件供 AI 编码代理（Codex 等）阅读，包含项目全貌、约定、当前进度与待办。CLAUDE.md 是 Claude Code 的等价说明，两份文件需保持同步。
+
+@docs/how-to-add-news.md
+
+## 项目
+
+YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部内联在每个 .html 内，无框架、无构建工具、无 npm。浏览器直接打开 .html 即可预览，无需本地服务器。
+
+注意：当前目录**不是 git 仓库**。若接手后要长期维护，建议先 git init 并提交一次基线。
+
+## 文件清单与状态
+
+| 文件 | 状态 | 说明 |
+|------|------|------|
+| index.html | 完成 | 大主页（分区入口）：包含 MC 区（mc.html）与 PUBG 区（pubg.html）选择按钮 |
+| mc.html | 完成 | MC 区单屏主页（原 index.html），html/body overflow:hidden，全屏 Hero |
+| pubg.html | 完成 | PUBG 区得分统计页（总计得分表 + 历史每日得分小表格，含游戏局数与平均得分自动计算） |
+| pubg-rules.html | 完成 | PUBG 区积分规则页（经典积分规则 + 职业挑战赛规则） |
+| pubg-gallery.html | 完成 | PUBG 区实用图册页（仿照 map.html，收录艾伦格/泰戈/维寒迪特殊物资点分布图） |
+| pubg-laws.html | 完成 | PUBG 区“蓝洞定律”页面（收录玩家总结的 4 条搞笑游戏定律） |
+| pubg-log.html | 完成 | PUBG 区“日志”页面（纵向纯文字卡片，读取 data/pubg-data.json，支持详情弹窗） |
+| pubg-admin.html | 完成 | PUBG 区独立管理后台（不入公开导航）：管理员密码登录，统一编辑得分/日志/蓝洞定律/规则，支持 GitHub API 在线直推与 JSON 导入导出 |
+| data/pubg-data.json | 数据 | PUBG 区统一数据源（得分、日志、蓝洞定律、规则），供四个 PUBG 前台页面实时读取 |
+| news.html | 完成 | 新闻列表，数据驱动（NEWS_LIST 数组，script 内"新闻数据库"注释处） |
+| news-detail.html | 完成 | 新闻详情，数据驱动（NEWS_DATA 对象，按 URL 的 id 参数渲染） |
+| intro.html | 完成 | 介绍总览，6 张卡片链接到尚未创建的子页 |
+| map.html | 完成 | 地图室：实时地图区块 + 3 张导览图，各带"下载原图"按钮 |
+| faq.html | 完成 | 分类手风琴 FAQ（.faq-category > .faq-item，点击展开） |
+| history.html | 占位符 | 仅"此页面尚未完成"，待建 |
+| gallery.html | 占位符 | 仅"此页面尚未完成"，待建 |
+| news-old.html | 废弃 | 旧版静态新闻页，已被 news.html + news-detail.html 取代，勿修改 |
+| docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
+| docs/news1.md ~ news5.md | 源稿 | 5 条已发布新闻的原始 markdown |
+| images/ | 资源 | icons/ intro/ maps/ news/ pubg/ 五个子目录 |
+
+**死链**：intro.html 及所有 MC 页面导航下拉菜单指向的 intro-industry.html、intro-build.html、intro-transport.html、intro-region.html、intro-plugin.html、intro-culture.html 六个文件**尚未创建**。
+
+## 页面类型
+
+- 大主页：index.html，MC 区与 PUBG 区双分区选择入口，无 MC 顶部导航栏。
+- MC 单屏主页：mc.html，overflow:hidden 全屏 Hero。
+- 内容页：max-width:1200px，侧边栏 + 主内容（news / faq / map）。
+- 占位页：history.html、gallery.html 目前是 .placeholder 结构。建正式页时以 faq.html 为骨架参考（导航 + grid-glow + 内容 + 汉堡菜单脚本）。
+
+## 导航
+
+MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻·介绍·地图室·历史·图册·常见问题。每个 HTML 各自内联一份完整导航（没有共享组件）。**新增页面时必须同步修改所有文件中 .nav-links 的 href 和 class="active"**。
+
+"介绍"在桌面端有悬停下拉菜单（6 子项，即未创建的 intro-*.html），移动端隐藏（dropdown-menu 设 display:none!important）。
+
+响应式断点：主页 768px、FAQ 900px 以下切换汉堡菜单（.hamburger 按钮切换 .nav-links.open）。
+
+## 设计系统
+
+所有页面共享同一组 CSS 变量，定义在各页 :root 中。无构建工具，改动必须**逐文件手动同步**：
+
+| 变量 | 值 |
+|------|-----|
+| --bg-dark | #1a1a2e |
+| --bg-nav | rgba(15,15,30,0.95) |
+| --bg-card | #16213e |
+| --accent | #4ecca3 |
+| --accent-hover | #3db88e |
+| --text | #e0e0e0 |
+| --text-muted | #a0a0b8 |
+| --border | rgba(255,255,255,0.08) |
+
+背景：body 上 32px 网格纹理；每页放一个 .grid-glow 元素实现鼠标跟随绿色网格光晕（CSS mask-image + --mouse-x/--mouse-y 变量，由 JS mousemove 更新）。内容容器必须 position:relative; z-index:1，否则光晕会盖在图片上。
+
+按钮：小面积按钮为纯文字 + 下划线，无背景无边框；默认 --text-muted，悬停 #fff + --accent 下划线。
+
+新闻类型徽章：.type-maintenance / .type-event / .type-achievement 三个 CSS 类，图标在 images/icons/。
+
+## 内容规则
+
+1. 页面内容禁止 emoji。
+2. 未提供真实素材时用"示例文本"等占位符，禁止编造真实内容。
+3. 图片统一放 images/ 子目录；CSS 背景图必须用双层 background-image 以渐变兜底：`background-image: url(images/...), linear-gradient(...);`
+
+## 新闻体系（高频任务）
+
+新闻采用数据驱动：news.html 的 NEWS_LIST 数组存列表元数据，news-detail.html 的 NEWS_DATA 对象存正文（content 数组，支持 h3 / p / img 三种 tag，img 可带可选 caption）。列表按日期自动降序排列，前 2 条作为 feature 卡展示。
+
+添加新闻的标准流程见 docs/how-to-add-news.md（若导入未生效请直接阅读该文件），要点：md 源稿存 docs/、图片存 images/news/、两处数据结构的 id 必须一致。
+
+## 当前待办
+
+1. 创建 6 个 intro-*.html 子页面（当前为死链）。可复用 intro.html 的卡片样式与 images/intro/ 下 6 张现有图片（build / industry / transport / region / plugin / culture.jpg）。
+2. 将 history.html、gallery.html 从占位符建成正式页面。
+3. 建议 git init + 基线提交（当前无版本控制）。
+4. 可选：确认 news-old.html 不再需要后删除。
+
+## 验证方式
+
+无自动化测试。浏览器直接打开对应 .html 检查：导航 active 高亮、悬停下拉菜单、移动端（<768px，FAQ <900px）汉堡菜单、新闻列表/详情渲染、地图图片、FAQ 展开收起、网格光晕不遮挡图片与文字。新增页面后逐一打开所有页面确认导航一致。
+
+## 其他
+
+- CLAUDE.md：Claude Code 的等价说明，与本文件内容需保持同步。
+- .claude/settings.local.json：Claude Code 本机权限快照，与项目无关，不要提交或移交。
+- 文档用中文书写，遵循与页面相同的内容规则（禁 emoji）。
