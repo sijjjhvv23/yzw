@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T18:23:00.971Z",
+  "updatedAt": "2026-12-02T18:23:31.302Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -201,8 +201,8 @@
     ]
   },
   "rules": {
-    "title": "Bearshopen PUBG 积分规则",
-    "subtitle": "适用于 Yzw PUBG 小队每周常规对局与职业挑战赛的计分与结算说明",
+    "title": "Bearshopen PUBG积分规则",
+    "subtitle": "适用于 Yzw PUBG小队每周常规对局与职业挑战赛的计分与结算说明",
     "classic": {
       "title": "经典积分规则",
       "tag": "常规四排适用",
