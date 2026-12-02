@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T17:21:37.729Z",
+  "updatedAt": "2026-12-02T17:24:09.938Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -98,6 +98,17 @@
     ]
   },
   "logs": [
+    {
+      "id": 7,
+      "date": "2024-10-19",
+      "type": "event",
+      "typeLabel": "事件",
+      "title": "8场吃3场，愿永远铭记",
+      "summary": "",
+      "content": [
+        ""
+      ]
+    },
     {
       "id": 6,
       "date": "2026-12-02",
