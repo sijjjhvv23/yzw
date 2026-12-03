@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T16:16:15.570Z",
+  "updatedAt": "2026-12-03T16:24:59.242Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -97,6 +97,12 @@
       }
     ],
     "records": [
+      {
+        "type": "settlement",
+        "date": "2026-09-01",
+        "note": "正式开启S1赛季（2026第四赛季）",
+        "clearGold": true
+      },
       {
         "type": "custom",
         "date": "2026-10-25",
