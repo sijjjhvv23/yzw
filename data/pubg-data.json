@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T16:07:44.054Z",
+  "updatedAt": "2026-12-03T16:09:34.772Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -126,27 +126,27 @@
           {
             "playerIdx": 1,
             "delta": 99,
-            "reason": "补分"
+            "reason": "更新系统后补先前的分"
           },
           {
             "playerIdx": 2,
             "delta": 40,
-            "reason": "补分"
+            "reason": "更新系统后补先前的分"
           },
           {
             "playerIdx": 3,
             "delta": 43,
-            "reason": "补分"
+            "reason": "更新系统后补先前的分"
           },
           {
             "playerIdx": 4,
             "delta": 68,
-            "reason": "补分"
+            "reason": "更新系统后补先前的分"
           },
           {
             "playerIdx": 5,
             "delta": 5,
-            "reason": "补分"
+            "reason": "更新系统后补先前的分"
           }
         ]
       },
