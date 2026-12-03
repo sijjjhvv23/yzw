@@ -581,7 +581,7 @@
 
         .log-img-row {
             display: grid;
-            grid-template-columns: 76px 1fr 1fr auto;
+            grid-template-columns: 76px 1fr 1fr 190px auto;
             gap: 10px;
             align-items: center;
             padding: 10px;
@@ -1668,12 +1668,39 @@
 
         function ensureLogImages(log) {
             if (!Array.isArray(log.images)) log.images = [];
-            log.images = log.images.map(img => (
-                typeof img === 'string'
-                    ? { src: img, caption: '' }
-                    : { src: String(img?.src || ''), caption: String(img?.caption || '') }
-            ));
+            log.images = log.images.map(img => {
+                if (typeof img === 'string') return { src: img, caption: '' };
+                const out = { src: String(img?.src || ''), caption: String(img?.caption || '') };
+                if (img && img.position !== undefined && img.position !== null && img.position !== '' && Number.isFinite(Number(img.position))) {
+                    out.position = Number(img.position);
+                }
+                return out;
+            });
             return log.images;
+        }
+
+        // 构建“插入位置”下拉选项：正文开头 / 第 N 段之后 / 正文末尾
+        function buildPositionOptions(log, img) {
+            const paraCount = (log.content || []).filter(t => String(t).trim() !== '').length;
+            const hasPos = img.position !== undefined && img.position !== null;
+            const selected = hasPos ? Math.min(Math.max(img.position, 0), paraCount) : 'end';
+            const opts = [`<option value="0"${selected === 0 ? ' selected' : ''}>正文开头（第 1 段之前）</option>`];
+            for (let n = 1; n <= paraCount; n++) {
+                const isLast = n === paraCount;
+                opts.push(`<option value="${n}"${selected === n && !(isLast && !hasPos) ? ' selected' : ''}>第 ${n} 段之后</option>`);
+            }
+            opts.push(`<option value="end"${selected === 'end' ? ' selected' : ''}>正文末尾（默认）</option>`);
+            return opts.join('');
+        }
+
+        function refreshPositionSelects(logIdx) {
+            const log = state.logs[logIdx];
+            if (!log) return;
+            const images = ensureLogImages(log);
+            document.querySelectorAll(`#logsEditor select[data-log-img-pos^="${logIdx}:"]`).forEach(sel => {
+                const iIdx = Number(sel.getAttribute('data-log-img-pos').split(':')[1]);
+                if (images[iIdx]) sel.innerHTML = buildPositionOptions(log, images[iIdx]);
+            });
         }
 
         function renderLogsEditor() {
@@ -1687,6 +1714,9 @@
                             <img class="log-img-thumb" src="${escapeHTML(previewSrc)}" alt="插图预览" data-log-img-thumb="${idx}:${iIdx}">
                             <input type="text" value="${escapeHTML(img.src)}" placeholder="图片/动图路径或 https:// 链接" data-log-img-edit="${idx}:${iIdx}:src" aria-label="图片地址">
                             <input type="text" value="${escapeHTML(img.caption)}" placeholder="图片说明（可选）" data-log-img-edit="${idx}:${iIdx}:caption" aria-label="图片说明">
+                            <select data-log-img-pos="${idx}:${iIdx}" aria-label="图片插入位置" title="图片在详情正文中的插入位置">
+                                ${buildPositionOptions(log, img)}
+                            </select>
                             <div class="log-img-actions">
                                 <button type="button" class="btn btn-sm" data-log-img-move="${idx}:${iIdx}:-1">上移</button>
                                 <button type="button" class="btn btn-sm" data-log-img-move="${idx}:${iIdx}:1">下移</button>
@@ -1838,6 +1868,20 @@
         });
 
         document.getElementById('logsEditor').addEventListener('input', (e) => {
+            const posAttr = e.target.getAttribute('data-log-img-pos');
+            if (posAttr) {
+                const [lIdx, iIdx] = posAttr.split(':').map(Number);
+                const img = ensureLogImages(state.logs[lIdx])[iIdx];
+                if (img) {
+                    if (e.target.value === 'end') {
+                        delete img.position;
+                    } else {
+                        img.position = Number(e.target.value);
+                    }
+                    setDirty(true);
+                }
+                return;
+            }
             const imgEdit = e.target.getAttribute('data-log-img-edit');
             if (imgEdit) {
                 const [lIdx, iIdx, iField] = imgEdit.split(':');
@@ -1858,6 +1902,7 @@
             const item = state.logs[Number(idx)];
             if (field === 'content') {
                 item.content = e.target.value.split(/\r?\n/).filter(line => line.trim() !== '');
+                refreshPositionSelects(Number(idx));
             } else if (field === 'type') {
                 item.type = e.target.value;
                 item.typeLabel = LOG_TYPE_LABELS[item.type] || '公告';

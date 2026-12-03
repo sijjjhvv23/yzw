@@ -384,7 +384,7 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            margin-top: 22px;
+            margin: 6px 0 16px;
         }
 
         .dialog-figure {
@@ -675,19 +675,37 @@
             return clean;
         }
 
+        // position：图片插在第几段之前的段落数（0 = 正文开头，N = 第 N 段之后），缺省或超出则放在正文末尾
         function resolveLogImages(item) {
             if (!Array.isArray(item.images)) return [];
             return item.images
                 .map(entry => {
                     if (typeof entry === 'string') {
-                        return { src: normalizeImageSrc(entry), caption: '' };
+                        return { src: normalizeImageSrc(entry), caption: '', position: null };
                     }
                     if (entry && typeof entry === 'object') {
-                        return { src: normalizeImageSrc(entry.src), caption: String(entry.caption || '').trim() };
+                        const pos = (entry.position === undefined || entry.position === null || entry.position === '')
+                            ? null : Number(entry.position);
+                        return {
+                            src: normalizeImageSrc(entry.src),
+                            caption: String(entry.caption || '').trim(),
+                            position: Number.isFinite(pos) ? pos : null
+                        };
                     }
-                    return { src: '', caption: '' };
+                    return { src: '', caption: '', position: null };
                 })
                 .filter(img => img.src);
+        }
+
+        function buildFigureHTML(img, item, i) {
+            return `
+                <figure class="dialog-figure">
+                    <a href="${escapeHTML(img.src)}" target="_blank" rel="noopener noreferrer" title="新标签查看原图">
+                        <img src="${escapeHTML(img.src)}" alt="${escapeHTML(img.caption || (item.title + ' 插图 ' + (i + 1)))}" loading="lazy">
+                    </a>
+                    ${img.caption ? `<figcaption class="dialog-caption">${escapeHTML(img.caption)}</figcaption>` : ''}
+                </figure>
+            `;
         }
 
         function openLogDetail(id) {
@@ -700,26 +718,25 @@
             `;
             dialogTitle.textContent = item.title;
 
-            const paragraphs = (Array.isArray(item.content) && item.content.length > 0 ? item.content : [item.summary])
-                .filter(text => String(text || '').trim() !== '')
-                .map(text => `<p>${escapeHTML(text)}</p>`)
-                .join('');
+            const texts = (Array.isArray(item.content) && item.content.length > 0 ? item.content : [item.summary])
+                .filter(text => String(text || '').trim() !== '');
+            const images = resolveLogImages(item).map((img, i) => ({ ...img, _i: i }));
 
-            const images = resolveLogImages(item);
-            const galleryHtml = images.length > 0 ? `
-                <div class="dialog-gallery">
-                    ${images.map((img, i) => `
-                        <figure class="dialog-figure">
-                            <a href="${escapeHTML(img.src)}" target="_blank" rel="noopener noreferrer" title="新标签查看原图">
-                                <img src="${escapeHTML(img.src)}" alt="${escapeHTML(img.caption || (item.title + ' 插图 ' + (i + 1)))}" loading="lazy">
-                            </a>
-                            ${img.caption ? `<figcaption class="dialog-caption">${escapeHTML(img.caption)}</figcaption>` : ''}
-                        </figure>
-                    `).join('')}
-                </div>
-            ` : '';
+            const gallery = html => html ? `<div class="dialog-gallery">${html}</div>` : '';
+            let body = '';
+            texts.forEach((text, idx) => {
+                // 插在第 idx 段之前（即 position === idx）的图片
+                body += gallery(images
+                    .filter(img => img.position === idx)
+                    .map(img => buildFigureHTML(img, item, img._i)).join(''));
+                body += `<p>${escapeHTML(text)}</p>`;
+            });
+            // 其余（position 为空、等于段落总数或超出范围）的图片放在正文末尾
+            body += gallery(images
+                .filter(img => img.position === null || img.position < 0 || img.position >= texts.length)
+                .map(img => buildFigureHTML(img, item, img._i)).join(''));
 
-            dialogContent.innerHTML = (paragraphs || '<p>暂无正文内容</p>') + galleryHtml;
+            dialogContent.innerHTML = body || '<p>暂无正文内容</p>';
 
             if (typeof logDialog.showModal === 'function') {
                 logDialog.showModal();
