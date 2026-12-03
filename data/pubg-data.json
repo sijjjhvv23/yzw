@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T16:13:09.923Z",
+  "updatedAt": "2026-12-03T16:16:15.570Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -107,7 +107,7 @@
             "reason": "恶意伤害队友"
           }
         ],
-        "tag": "fix"
+        "tag": "reward"
       },
       {
         "type": "custom",
@@ -149,7 +149,8 @@
             "delta": 5,
             "reason": "更新系统后补先前的分"
           }
-        ]
+        ],
+        "tag": "fix"
       },
       {
         "type": "classic",
