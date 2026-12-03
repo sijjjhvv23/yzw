@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T15:43:32.605Z",
+  "updatedAt": "2026-12-03T16:02:32.215Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -97,6 +97,37 @@
       }
     ],
     "records": [
+      {
+        "type": "custom",
+        "date": "2026-12-03",
+        "entries": [
+          {
+            "playerIdx": 1,
+            "delta": 99,
+            "reason": "补分"
+          },
+          {
+            "playerIdx": 2,
+            "delta": 43,
+            "reason": "补分"
+          },
+          {
+            "playerIdx": 3,
+            "delta": 43,
+            "reason": "补分"
+          },
+          {
+            "playerIdx": 4,
+            "delta": 66,
+            "reason": "补分"
+          },
+          {
+            "playerIdx": 5,
+            "delta": 5,
+            "reason": "补分"
+          }
+        ]
+      },
       {
         "type": "classic",
         "date": "2026-11-01",
