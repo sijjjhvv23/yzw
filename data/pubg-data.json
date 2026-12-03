@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T16:09:34.772Z",
+  "updatedAt": "2026-12-03T16:13:09.923Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -106,7 +106,8 @@
             "delta": -2,
             "reason": "恶意伤害队友"
           }
-        ]
+        ],
+        "tag": "fix"
       },
       {
         "type": "custom",
