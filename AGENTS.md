@@ -12,7 +12,7 @@
 
 YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部内联在每个 .html 内，无框架、无构建工具、无 npm。浏览器直接打开 .html 即可预览，无需本地服务器。
 
-注意：当前目录**不是 git 仓库**。若接手后要长期维护，建议先 git init 并提交一次基线。
+托管于 GitHub Pages（`sijjjhvv23/yzw`）。本地修改网页后可通过 `tools/publish.cmd`（调用 `tools/publish.ps1`）一键安全发布：脚本会自动保护线上后台提交的 `data/pubg-data.json`（先丢弃本地对该 JSON 的误改并执行 `git pull --rebase` 再推送，绝不使用 `--force`）。
 
 ## 文件清单与状态
 
@@ -37,6 +37,7 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | news-old.html | 废弃 | 旧版静态新闻页，已被 news.html + news-detail.html 取代，勿修改 |
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
 | docs/news1.md ~ news5.md | 源稿 | 5 条已发布新闻的原始 markdown |
+| tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json` 不被本地覆盖） |
 | images/ | 资源 | icons/ intro/ maps/ news/ pubg/ 五个子目录 |
 
 **死链**：intro.html 及所有 MC 页面导航下拉菜单指向的 intro-industry.html、intro-build.html、intro-transport.html、intro-region.html、intro-plugin.html、intro-culture.html 六个文件**尚未创建**。

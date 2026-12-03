@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-## 本地新闻制作工具
+## 本地新闻制作与一键发布工具
 
-`tools/news-editor.html` 为本地无依赖编辑器，支持项目文件夹读取、段落/小标题/图片区块排序、图片注释、原版详情模板预览、完整 JSON 草稿与发布 ZIP 导出。使用流程见 `docs/news-editor.md`。新源稿保存为 `docs/news<ID>-editor.json`，人工流程仍可保留 Markdown。新闻数据继续内联，编辑器不直接写文件或自动部署。维护检查：`node tools/test-news-editor.cjs`。修改新闻模板时必须验证编辑器兼容性。列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML。工具不加入公开导航。
+`tools/news-editor.html` 为本地无依赖编辑器，支持项目文件夹读取、段落/小标题/图片区块排序、图片注释、原版详情模板预览、完整 JSON 草稿与发布 ZIP 导出。使用流程见 `docs/news-editor.md`。新源稿保存为 `docs/news<ID>-editor.json`，人工流程仍可保留 Markdown。新闻数据继续内联，编辑器不直接写文件或自动部署。维护检查：`node tools/test-news-editor.cjs`。修改新闻模板时必须验证编辑器兼容性。列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML。工具不加入公开导航。本地修改网页后可双击 `tools/publish.cmd`（调用 `tools/publish.ps1`）一键安全发布到 GitHub Pages，自动通过 `git pull --rebase` 保留线上 `data/pubg-data.json` 最新数据。
 
 ## Project
 
