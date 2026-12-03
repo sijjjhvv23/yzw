@@ -357,6 +357,47 @@
             color: #fff;
         }
 
+        .panel-title-edit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 220px;
+            max-width: 460px;
+        }
+
+        .panel-title-input {
+            width: auto !important;
+            flex: 1;
+            min-width: 160px;
+            padding: 5px 10px !important;
+            font-size: 18px !important;
+            font-weight: 700;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.55) !important;
+            border: 1px dashed rgba(255, 255, 255, 0.18) !important;
+        }
+
+        .panel-title-input:hover {
+            border-color: var(--gold-border) !important;
+        }
+
+        .panel-title-input:focus {
+            background: var(--bg-input) !important;
+            border-style: solid !important;
+            border-color: var(--gold) !important;
+        }
+
+        .admin-only-tag {
+            flex-shrink: 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
         .panel-hint {
             font-size: 13px;
             color: var(--text-muted);
@@ -407,16 +448,21 @@
         .edit-table {
             width: 100%;
             border-collapse: collapse;
-            table-layout: fixed;
-            min-width: 680px;
+            table-layout: auto;
             text-align: center;
             font-variant-numeric: tabular-nums;
         }
 
         .edit-table th,
         .edit-table td {
-            padding: 8px 6px;
+            padding: 8px 10px;
             border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .edit-table th:not(.col-label),
+        .edit-table td:not(.col-label) {
+            min-width: 96px;
         }
 
         .edit-table thead th {
@@ -426,7 +472,8 @@
         }
 
         .edit-table .col-label {
-            width: 96px;
+            width: 1%;
+            min-width: 92px;
             text-align: left;
             padding-left: 8px;
             font-size: 13px;
@@ -435,6 +482,7 @@
         }
 
         .edit-table input[type="number"] {
+            min-width: 72px;
             text-align: center;
             padding: 6px 4px;
         }
@@ -452,6 +500,111 @@
             background: var(--gold-soft);
             font-weight: 700;
             font-size: 13px;
+        }
+
+        .rec-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .rec-badge-classic {
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+        }
+
+        .rec-badge-custom {
+            color: var(--accent);
+            background: rgba(78, 204, 163, 0.14);
+            border: 1px solid rgba(78, 204, 163, 0.35);
+        }
+
+        .rec-badge-settlement {
+            color: #5b9cf5;
+            background: rgba(91, 156, 245, 0.14);
+            border: 1px solid rgba(91, 156, 245, 0.38);
+        }
+
+        .custom-entry-row {
+            display: grid;
+            grid-template-columns: 180px 110px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .settlement-preview {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(91, 156, 245, 0.08);
+            border: 1px solid rgba(91, 156, 245, 0.25);
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.75;
+        }
+
+        .settlement-preview strong {
+            color: #fff;
+        }
+
+        .settlement-preview .pts {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .add-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .log-images-box {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .log-images-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .log-img-row {
+            display: grid;
+            grid-template-columns: 76px 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .log-img-thumb {
+            width: 76px;
+            height: 54px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            display: block;
+        }
+
+        .log-img-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: nowrap;
         }
 
         /* ========== Log & Law & Rule Items ========== */
@@ -541,6 +694,12 @@
             .rank-row {
                 grid-template-columns: 1fr 90px;
             }
+            .custom-entry-row {
+                grid-template-columns: 1fr 96px;
+            }
+            .log-img-row {
+                grid-template-columns: 64px 1fr;
+            }
             .law-row {
                 flex-wrap: wrap;
             }
@@ -565,7 +724,7 @@
                 <button type="submit" class="btn btn-gold btn-full">登录后台</button>
             </form>
 
-            <a href="pubg.html" class="link-subtle">返回 PUBG 得分页</a>
+            <a href="pubg.html" class="link-subtle">返回 PUBG 首页</a>
         </div>
     </section>
 
@@ -613,10 +772,14 @@
 
                 <div class="panel-card">
                     <div class="panel-head">
-                        <h2 class="panel-title">每日得分记录</h2>
-                        <button type="button" class="btn btn-gold btn-sm" id="btnAddDay">新增游戏日</button>
+                        <h2 class="panel-title">得分记录管理</h2>
+                        <div class="add-btn-group">
+                            <button type="button" class="btn btn-gold btn-sm" id="btnAddDay">+ 新增经典积分</button>
+                            <button type="button" class="btn btn-sm" id="btnAddCustom">+ 新增自定义得分</button>
+                            <button type="button" class="btn btn-sm" id="btnAddSettlement">+ 新增积分清算</button>
+                        </div>
                     </div>
-                    <p class="panel-hint">输入每位玩家的当日得分与游戏局数，系统自动计算平均得分并标记当日黄金得分获得者。</p>
+                    <p class="panel-hint">支持三种得分记录：经典积分（表格计算日均分与黄金得分）、自定义得分（活动加分或违规扣分）、积分清算（自动结算上一次清算后的积分并清零）。</p>
                     <div id="daysEditor"></div>
                 </div>
             </section>
@@ -658,7 +821,10 @@
             <section id="tab-rules" class="tab-panel hidden">
                 <div class="panel-card">
                     <div class="panel-head">
-                        <h2 class="panel-title">页面标题与附注</h2>
+                        <div class="panel-title-edit">
+                            <input type="text" class="panel-title-input" id="adminRuleTitleHeader" aria-label="板块后台名称" placeholder="输入后台板块名称">
+                            <span class="admin-only-tag">仅后台显示</span>
+                        </div>
                     </div>
                     <div class="grid-2">
                         <div class="field">
@@ -678,7 +844,10 @@
 
                 <div class="panel-card">
                     <div class="panel-head">
-                        <h2 class="panel-title">经典积分规则</h2>
+                        <div class="panel-title-edit">
+                            <input type="text" class="panel-title-input" id="adminRuleTitleClassic" aria-label="经典规则板块后台名称" placeholder="输入后台板块名称">
+                            <span class="admin-only-tag">仅后台显示</span>
+                        </div>
                         <button type="button" class="btn btn-sm" id="btnAddClassicRule">新增条目</button>
                     </div>
                     <div class="grid-2" style="margin-bottom: 14px;">
@@ -696,7 +865,10 @@
 
                 <div class="panel-card">
                     <div class="panel-head">
-                        <h2 class="panel-title">PUBG 职业挑战赛规则</h2>
+                        <div class="panel-title-edit">
+                            <input type="text" class="panel-title-input" id="adminRuleTitlePro" aria-label="挑战赛板块后台名称" placeholder="输入后台板块名称">
+                            <span class="admin-only-tag">仅后台显示</span>
+                        </div>
                         <button type="button" class="btn btn-sm" id="btnAddProRule">新增条目</button>
                     </div>
                     <div class="grid-2">
@@ -854,51 +1026,20 @@
             }[ch]));
         }
 
-        // ==================== 默认内置数据（离线兜底） ====================
+        const REMOTE_DATA_URLS = [
+            'https://sijjjhvv23.github.io/yzw/data/pubg-data.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/pubg-data.json'
+        ];
+
+        // ==================== 默认空结构（仅在完全离线时兜底） ====================
         const DEFAULT_DATA = {
-            updatedAt: '2026-12-02T23:10:00+08:00',
+            updatedAt: '',
             scores: {
-                players: ['玩家1', '玩家2', '玩家3', '玩家4', '玩家5', '玩家6', '玩家7'],
-                daily: [
-                    { date: '2026-11-29', scores: [38, 26, 44, 19, 31, 14, 27], games: [4, 3, 4, 3, 4, 2, 3] },
-                    { date: '2026-11-22', scores: [45, 33, 21, 29, 18, 36, 24], games: [4, 4, 3, 3, 2, 4, 3] },
-                    { date: '2026-11-15', scores: [22, 41, 30, 17, 39, 25, 16], games: [3, 4, 4, 2, 3, 3, 2] },
-                    { date: '2026-11-08', scores: [34, 28, 19, 46, 23, 31, 20], games: [4, 3, 3, 4, 3, 4, 2] },
-                    { date: '2026-11-01', scores: [29, 15, 42, 24, 35, 18, 33], games: [3, 2, 4, 3, 4, 2, 3] }
-                ]
+                players: [],
+                records: [],
+                daily: []
             },
-            logs: [
-                {
-                    id: 3,
-                    date: '2026-11-28',
-                    type: 'notice',
-                    typeLabel: '公告',
-                    title: '示例公告：积分规则更新播报',
-                    summary: '示例文本：用于展示规则调整或重要通知的摘要排版效果。',
-                    content: [
-                        '示例文本：这里是公告详情正文第一段，可填写规则变动说明、生效时间及适用范围。',
-                        '示例文本：这里是公告详情正文第二段，点击“阅读更多”即可弹出完整内容。'
-                    ]
-                },
-                {
-                    id: 2,
-                    date: '2026-11-22',
-                    type: 'event',
-                    typeLabel: '事件',
-                    title: '示例事件：周末四排精彩对局记录',
-                    summary: '示例文本：用于展示近期对局中发生的趣味事件或名场面播报排版效果。',
-                    content: ['示例文本：这里记录本次对局的时间、地图与关键经过，方便成员回顾。']
-                },
-                {
-                    id: 1,
-                    date: '2026-11-15',
-                    type: 'score',
-                    typeLabel: '奖惩',
-                    title: '示例奖惩：对局特殊加扣分公示',
-                    summary: '示例文本：用于展示特殊加分或扣分记录的排版效果。',
-                    content: ['示例文本：这里可记录对局中触发特殊加分（如晶片复活全队）或扣分的具体情况与分值变动。']
-                }
-            ],
+            logs: [],
             laws: {
                 subtitle: 'Yzw 玩家在长期对局中总结出的经典搞笑规律',
                 note: '以上定律来源于实战统计，信则有，不信则落地成盒',
@@ -1031,19 +1172,24 @@
 
         // ==================== 数据加载 ====================
         async function fetchServerData() {
-            try {
-                const res = await fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && data.scores && data.logs && data.laws && data.rules) {
-                        state = data;
-                        renderAll();
-                        setDirty(false);
-                        showToast('已从服务器加载最新 data/pubg-data.json 数据。');
-                        return true;
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_DATA_URLS
+                : ['data/pubg-data.json', ...REMOTE_DATA_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.scores && data.logs && data.laws && data.rules) {
+                            state = data;
+                            renderAll();
+                            setDirty(false);
+                            showToast('已从服务器加载最新 data/pubg-data.json 数据。');
+                            return true;
+                        }
                     }
-                }
-            } catch (_) {}
+                } catch (_) {}
+            }
             return false;
         }
 
@@ -1075,10 +1221,29 @@
         });
 
         // ==================== 渲染：得分管理 ====================
+        const RECORD_TYPE_ORDER = { classic: 0, custom: 1, settlement: 2 };
+
+        function ensureScoreRecords() {
+            if (!state.scores) state.scores = { players: [], records: [], daily: [] };
+            if (!Array.isArray(state.scores.players)) state.scores.players = [];
+            if (!Array.isArray(state.scores.records)) {
+                const legacyDaily = Array.isArray(state.scores.daily) ? state.scores.daily : [];
+                state.scores.records = legacyDaily.map(d => ({
+                    type: 'classic',
+                    date: d.date || '',
+                    scores: Array.isArray(d.scores) ? d.scores : state.scores.players.map(() => 0),
+                    games: Array.isArray(d.games) ? d.games : state.scores.players.map(() => 0)
+                }));
+            }
+            return state.scores.records;
+        }
+
         function analyzeDay(day) {
+            const scores = Array.isArray(day.scores) ? day.scores : [];
+            const games = Array.isArray(day.games) ? day.games : [];
             const avgs = state.scores.players.map((_, idx) => {
-                const s = Number(day.scores[idx]) || 0;
-                const g = Number(day.games[idx]) || 0;
+                const s = Number(scores[idx]) || 0;
+                const g = Number(games[idx]) || 0;
                 return g > 0 ? s / g : null;
             });
             let maxAvg = -Infinity;
@@ -1090,7 +1255,100 @@
             return { avgs, winners };
         }
 
+        function buildAvgCells(day) {
+            const { avgs, winners } = analyzeDay(day);
+            return avgs.map((a, pIdx) => {
+                if (a === null) return '<td>-</td>';
+                const txt = a.toFixed(2);
+                return winners.has(pIdx) ? `<td><span class="gold-mark">${txt}</span></td>` : `<td>${txt}</td>`;
+            }).join('');
+        }
+
+        // 计算每条积分清算记录的自动结算明细
+        function computeSettlementSnapshots() {
+            const records = ensureScoreRecords();
+            const indexed = records.map((rec, origIdx) => ({ rec, origIdx }));
+            indexed.sort((a, b) => {
+                const d = String(a.rec.date || '').localeCompare(String(b.rec.date || ''));
+                if (d !== 0) return d;
+                const t = (RECORD_TYPE_ORDER[a.rec.type || 'classic'] ?? 9) - (RECORD_TYPE_ORDER[b.rec.type || 'classic'] ?? 9);
+                if (t !== 0) return t;
+                return a.origIdx - b.origIdx;
+            });
+
+            const normal = state.scores.players.map(() => 0);
+            const gold = state.scores.players.map(() => 0);
+            const snapshots = new Map();
+
+            indexed.forEach(({ rec, origIdx }) => {
+                const kind = rec.type || 'classic';
+                if (kind === 'classic') {
+                    const scores = Array.isArray(rec.scores) ? rec.scores : [];
+                    state.scores.players.forEach((_, idx) => { normal[idx] += Number(scores[idx]) || 0; });
+                    analyzeDay(rec).winners.forEach(idx => { gold[idx] += 1; });
+                } else if (kind === 'custom') {
+                    (rec.entries || []).forEach(entry => {
+                        const idx = Number(entry.playerIdx);
+                        if (idx >= 0 && idx < state.scores.players.length) {
+                            normal[idx] += Number(entry.delta) || 0;
+                        }
+                    });
+                } else if (kind === 'settlement') {
+                    const clearGold = rec.clearGold !== false;
+                    snapshots.set(origIdx, {
+                        normal: [...normal],
+                        gold: [...gold],
+                        clearGold
+                    });
+                    for (let i = 0; i < state.scores.players.length; i++) {
+                        normal[i] = 0;
+                        if (clearGold) gold[i] = 0;
+                    }
+                }
+            });
+
+            return snapshots;
+        }
+
+        function buildSettlementPreviewHTML(snap) {
+            if (!snap) return '待计算结算明细...';
+            const lines = state.scores.players.map((name, idx) => ({
+                name,
+                normal: snap.normal[idx] || 0,
+                gold: snap.gold[idx] || 0
+            })).filter(item => item.normal !== 0 || (snap.clearGold && item.gold !== 0));
+
+            if (lines.length === 0) {
+                return '预览：本次清算日期前暂无待结算的剩余积分。';
+            }
+            return '预览结算明细：<br>' + lines.map(item => {
+                const goldPart = snap.clearGold && item.gold > 0
+                    ? `（黄金得分 <span class="pts">${item.gold}</span> 分）`
+                    : '';
+                return `<strong>${escapeHTML(item.name)}</strong> 积分结算 <span class="pts">${item.normal}</span> 分${goldPart}`;
+            }).join('<br>');
+        }
+
+        function updateAllSettlementPreviews() {
+            const snapshots = computeSettlementSnapshots();
+            document.querySelectorAll('#daysEditor [data-settlement-preview]').forEach(el => {
+                const rIdx = Number(el.getAttribute('data-settlement-preview'));
+                el.innerHTML = buildSettlementPreviewHTML(snapshots.get(rIdx));
+            });
+        }
+
+        function updateDayAverageRow(rIdx) {
+            const row = document.querySelector(`#daysEditor tr[data-avg-row="${rIdx}"]`);
+            const rec = ensureScoreRecords()[rIdx];
+            if (!row || !rec) return;
+            row.innerHTML = `<th class="col-label">平均得分</th>${buildAvgCells(rec)}`;
+            updateAllSettlementPreviews();
+        }
+
         function renderScoresEditor() {
+            const records = ensureScoreRecords();
+            const snapshots = computeSettlementSnapshots();
+
             const pWrap = document.getElementById('playersEditor');
             pWrap.innerHTML = state.scores.players.map((name, idx) => `
                 <div class="player-chip">
@@ -1100,70 +1358,150 @@
             `).join('');
 
             const dWrap = document.getElementById('daysEditor');
-            dWrap.innerHTML = state.scores.daily.map((day, dIdx) => {
-                const { avgs, winners } = analyzeDay(day);
-                const headCols = state.scores.players.map(n => `<th>${escapeHTML(n)}</th>`).join('');
-                const scoreInputs = state.scores.players.map((_, pIdx) => `
-                    <td><input type="number" step="1" value="${Number(day.scores[pIdx]) || 0}" data-day="${dIdx}" data-field="scores" data-p="${pIdx}"></td>
-                `).join('');
-                const gameInputs = state.scores.players.map((_, pIdx) => `
-                    <td><input type="number" min="0" step="1" value="${Number(day.games[pIdx]) || 0}" data-day="${dIdx}" data-field="games" data-p="${pIdx}"></td>
-                `).join('');
-                const avgCells = avgs.map((a, pIdx) => {
-                    if (a === null) return '<td>-</td>';
-                    const txt = a.toFixed(2);
-                    return winners.has(pIdx) ? `<td><span class="gold-mark">${txt}</span></td>` : `<td>${txt}</td>`;
-                }).join('');
+            if (records.length === 0) {
+                dWrap.innerHTML = '<p class="panel-hint" style="margin-bottom: 0;">暂无得分记录，请点击右上角按钮新增。</p>';
+                return;
+            }
 
-                return `
-                    <div class="day-card">
-                        <div class="day-head">
-                            <input type="date" class="day-date-input" value="${escapeHTML(day.date)}" data-day-date="${dIdx}">
-                            <button type="button" class="btn btn-danger btn-sm" data-del-day="${dIdx}">删除该日</button>
+            dWrap.innerHTML = records.map((rec, rIdx) => {
+                const kind = rec.type || 'classic';
+
+                if (kind === 'classic') {
+                    const scores = Array.isArray(rec.scores) ? rec.scores : [];
+                    const games = Array.isArray(rec.games) ? rec.games : [];
+                    const headCols = state.scores.players.map((n, pIdx) => `<th data-player-header="${pIdx}">${escapeHTML(n)}</th>`).join('');
+                    const scoreInputs = state.scores.players.map((_, pIdx) => `
+                        <td><input type="number" step="1" value="${Number(scores[pIdx]) || 0}" data-day="${rIdx}" data-field="scores" data-p="${pIdx}"></td>
+                    `).join('');
+                    const gameInputs = state.scores.players.map((_, pIdx) => `
+                        <td><input type="number" min="0" step="1" value="${Number(games[pIdx]) || 0}" data-day="${rIdx}" data-field="games" data-p="${pIdx}"></td>
+                    `).join('');
+                    const avgCells = buildAvgCells(rec);
+
+                    return `
+                        <div class="day-card">
+                            <div class="day-head">
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="rec-badge rec-badge-classic">经典积分记录</span>
+                                    <input type="date" class="day-date-input" value="${escapeHTML(rec.date || '')}" data-day-date="${rIdx}">
+                                </div>
+                                <button type="button" class="btn btn-danger btn-sm" data-del-day="${rIdx}">删除记录</button>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="edit-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-label">项目</th>
+                                            ${headCols}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th class="col-label">当日得分</th>
+                                            ${scoreInputs}
+                                        </tr>
+                                        <tr>
+                                            <th class="col-label">游戏局数</th>
+                                            ${gameInputs}
+                                        </tr>
+                                        <tr data-avg-row="${rIdx}">
+                                            <th class="col-label">平均得分</th>
+                                            ${avgCells}
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                        <div class="table-scroll">
-                            <table class="edit-table">
-                                <thead>
-                                    <tr>
-                                        <th class="col-label">项目</th>
-                                        ${headCols}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <th class="col-label">当日得分</th>
-                                        ${scoreInputs}
-                                    </tr>
-                                    <tr>
-                                        <th class="col-label">游戏局数</th>
-                                        ${gameInputs}
-                                    </tr>
-                                    <tr>
-                                        <th class="col-label">平均得分</th>
-                                        ${avgCells}
-                                    </tr>
-                                </tbody>
-                            </table>
+                    `;
+                }
+
+                if (kind === 'custom') {
+                    const entries = Array.isArray(rec.entries) ? rec.entries : [];
+                    const rowsHtml = entries.map((entry, eIdx) => {
+                        const options = state.scores.players.map((pName, pIdx) => `
+                            <option value="${pIdx}"${Number(entry.playerIdx) === pIdx ? ' selected' : ''}>${escapeHTML(pName)}</option>
+                        `).join('');
+                        return `
+                            <div class="custom-entry-row">
+                                <select data-custom-edit="${rIdx}:${eIdx}:playerIdx" aria-label="选择玩家">
+                                    ${options}
+                                </select>
+                                <input type="number" step="1" value="${Number(entry.delta) || 0}" placeholder="+/-分数" data-custom-edit="${rIdx}:${eIdx}:delta" aria-label="加减分数">
+                                <input type="text" value="${escapeHTML(entry.reason || '')}" placeholder="原因（如：打挑战赛成功 / 违规扣分）" data-custom-edit="${rIdx}:${eIdx}:reason" aria-label="加减分原因">
+                                <button type="button" class="btn btn-danger btn-sm" data-del-custom-entry="${rIdx}:${eIdx}">删</button>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="day-card">
+                            <div class="day-head">
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="rec-badge rec-badge-custom">自定义得分</span>
+                                    <input type="date" class="day-date-input" value="${escapeHTML(rec.date || '')}" data-day-date="${rIdx}">
+                                </div>
+                                <div style="display:flex; gap:8px;">
+                                    <button type="button" class="btn btn-sm" data-add-custom-entry="${rIdx}">+ 添加玩家项</button>
+                                    <button type="button" class="btn btn-danger btn-sm" data-del-day="${rIdx}">删除记录</button>
+                                </div>
+                            </div>
+                            <p class="panel-hint" style="margin-bottom:10px;">正数表示加分（前台绿字），负数表示扣分（前台红字）。</p>
+                            ${rowsHtml}
                         </div>
-                    </div>
-                `;
+                    `;
+                }
+
+                if (kind === 'settlement') {
+                    const clearGold = rec.clearGold !== false;
+                    return `
+                        <div class="day-card">
+                            <div class="day-head">
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="rec-badge rec-badge-settlement">积分清算</span>
+                                    <input type="date" class="day-date-input" value="${escapeHTML(rec.date || '')}" data-day-date="${rIdx}">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox"${clearGold ? ' checked' : ''} data-settlement-gold="${rIdx}">
+                                        同时清零黄金得分
+                                    </label>
+                                </div>
+                                <button type="button" class="btn btn-danger btn-sm" data-del-day="${rIdx}">删除记录</button>
+                            </div>
+                            <div class="field" style="margin-bottom: 0;">
+                                <label>清算说明（可选）</label>
+                                <input type="text" value="${escapeHTML(rec.note || '')}" placeholder="例如：2026年第四季度积分清算" data-settlement-note="${rIdx}">
+                            </div>
+                            <div class="settlement-preview" data-settlement-preview="${rIdx}">
+                                ${buildSettlementPreviewHTML(snapshots.get(rIdx))}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return '';
             }).join('');
         }
 
         document.getElementById('btnAddPlayer').addEventListener('click', () => {
+            const records = ensureScoreRecords();
             const nextNum = state.scores.players.length + 1;
             state.scores.players.push('玩家' + nextNum);
-            state.scores.daily.forEach(d => {
-                d.scores.push(0);
-                d.games.push(0);
+            records.forEach(r => {
+                if ((r.type || 'classic') === 'classic') {
+                    if (!Array.isArray(r.scores)) r.scores = [];
+                    if (!Array.isArray(r.games)) r.games = [];
+                    r.scores.push(0);
+                    r.games.push(0);
+                }
             });
             renderScoresEditor();
             setDirty(true);
         });
 
         document.getElementById('btnAddDay').addEventListener('click', () => {
+            const records = ensureScoreRecords();
             const today = new Date().toISOString().slice(0, 10);
-            state.scores.daily.unshift({
+            records.unshift({
+                type: 'classic',
                 date: today,
                 scores: state.scores.players.map(() => 0),
                 games: state.scores.players.map(() => 0)
@@ -1172,11 +1510,43 @@
             setDirty(true);
         });
 
+        document.getElementById('btnAddCustom').addEventListener('click', () => {
+            const records = ensureScoreRecords();
+            const today = new Date().toISOString().slice(0, 10);
+            records.unshift({
+                type: 'custom',
+                date: today,
+                entries: [{ playerIdx: 0, delta: 0, reason: '' }]
+            });
+            renderScoresEditor();
+            setDirty(true);
+        });
+
+        document.getElementById('btnAddSettlement').addEventListener('click', () => {
+            const records = ensureScoreRecords();
+            const today = new Date().toISOString().slice(0, 10);
+            records.unshift({
+                type: 'settlement',
+                date: today,
+                note: '',
+                clearGold: true
+            });
+            renderScoresEditor();
+            setDirty(true);
+        });
+
         document.getElementById('playersEditor').addEventListener('input', (e) => {
             const idx = e.target.getAttribute('data-player-idx');
             if (idx !== null) {
-                state.scores.players[Number(idx)] = e.target.value;
-                renderScoresEditor();
+                const name = e.target.value;
+                state.scores.players[Number(idx)] = name;
+                document.querySelectorAll(`#daysEditor th[data-player-header="${idx}"]`).forEach(th => {
+                    th.textContent = name;
+                });
+                document.querySelectorAll(`#daysEditor select[data-custom-edit] option[value="${idx}"]`).forEach(opt => {
+                    opt.textContent = name;
+                });
+                updateAllSettlementPreviews();
                 setDirty(true);
             }
         });
@@ -1187,19 +1557,31 @@
                 if (state.scores.players.length <= 1) return;
                 const i = Number(idx);
                 state.scores.players.splice(i, 1);
-                state.scores.daily.forEach(d => {
-                    d.scores.splice(i, 1);
-                    d.games.splice(i, 1);
+                ensureScoreRecords().forEach(r => {
+                    const kind = r.type || 'classic';
+                    if (kind === 'classic') {
+                        if (Array.isArray(r.scores)) r.scores.splice(i, 1);
+                        if (Array.isArray(r.games)) r.games.splice(i, 1);
+                    } else if (kind === 'custom' && Array.isArray(r.entries)) {
+                        r.entries = r.entries
+                            .filter(entry => Number(entry.playerIdx) !== i)
+                            .map(entry => ({
+                                ...entry,
+                                playerIdx: Number(entry.playerIdx) > i ? Number(entry.playerIdx) - 1 : Number(entry.playerIdx)
+                            }));
+                    }
                 });
                 renderScoresEditor();
                 setDirty(true);
             }
         });
 
-        document.getElementById('daysEditor').addEventListener('change', (e) => {
+        document.getElementById('daysEditor').addEventListener('input', (e) => {
+            const records = ensureScoreRecords();
             const dDate = e.target.getAttribute('data-day-date');
             if (dDate !== null) {
-                state.scores.daily[Number(dDate)].date = e.target.value;
+                records[Number(dDate)].date = e.target.value;
+                updateAllSettlementPreviews();
                 setDirty(true);
                 return;
             }
@@ -1207,58 +1589,236 @@
             const field = e.target.getAttribute('data-field');
             const pIdx = e.target.getAttribute('data-p');
             if (dIdx !== null && field && pIdx !== null) {
-                state.scores.daily[Number(dIdx)][field][Number(pIdx)] = Number(e.target.value) || 0;
-                renderScoresEditor();
+                const recIndex = Number(dIdx);
+                if (!Array.isArray(records[recIndex][field])) records[recIndex][field] = state.scores.players.map(() => 0);
+                records[recIndex][field][Number(pIdx)] = Number(e.target.value) || 0;
+                updateDayAverageRow(recIndex);
+                setDirty(true);
+                return;
+            }
+            const customEdit = e.target.getAttribute('data-custom-edit');
+            if (customEdit) {
+                const [rIdx, eIdx, cField] = customEdit.split(':');
+                const entry = records[Number(rIdx)].entries[Number(eIdx)];
+                entry[cField] = (cField === 'playerIdx' || cField === 'delta') ? (Number(e.target.value) || 0) : e.target.value;
+                updateAllSettlementPreviews();
+                setDirty(true);
+                return;
+            }
+            const settleNote = e.target.getAttribute('data-settlement-note');
+            if (settleNote !== null) {
+                records[Number(settleNote)].note = e.target.value;
+                setDirty(true);
+                return;
+            }
+            const settleGold = e.target.getAttribute('data-settlement-gold');
+            if (settleGold !== null) {
+                records[Number(settleGold)].clearGold = e.target.checked;
+                updateAllSettlementPreviews();
                 setDirty(true);
             }
         });
 
         document.getElementById('daysEditor').addEventListener('click', (e) => {
+            const records = ensureScoreRecords();
             const del = e.target.getAttribute('data-del-day');
             if (del !== null) {
-                state.scores.daily.splice(Number(del), 1);
+                records.splice(Number(del), 1);
+                renderScoresEditor();
+                setDirty(true);
+                return;
+            }
+            const addEntry = e.target.getAttribute('data-add-custom-entry');
+            if (addEntry !== null) {
+                const rec = records[Number(addEntry)];
+                if (!Array.isArray(rec.entries)) rec.entries = [];
+                rec.entries.push({ playerIdx: 0, delta: 0, reason: '' });
+                renderScoresEditor();
+                setDirty(true);
+                return;
+            }
+            const delEntry = e.target.getAttribute('data-del-custom-entry');
+            if (delEntry !== null) {
+                const [rIdx, eIdx] = delEntry.split(':');
+                const rec = records[Number(rIdx)];
+                if (rec.entries.length > 1) {
+                    rec.entries.splice(Number(eIdx), 1);
+                } else {
+                    records.splice(Number(rIdx), 1);
+                }
                 renderScoresEditor();
                 setDirty(true);
             }
         });
 
         // ==================== 渲染：日志管理 ====================
+        const logImagePreviewMap = new Map();
+
+        function resolveAdminImagePreview(src) {
+            const raw = String(src || '').trim();
+            if (!raw) return '';
+            if (logImagePreviewMap.has(raw)) return logImagePreviewMap.get(raw);
+            if (/^https?:\/\//i.test(raw)) return raw;
+            const clean = raw.replace(/^\/+/, '');
+            if (typeof location !== 'undefined' && location.protocol === 'file:') {
+                return 'https://sijjjhvv23.github.io/yzw/' + clean;
+            }
+            return clean;
+        }
+
+        function ensureLogImages(log) {
+            if (!Array.isArray(log.images)) log.images = [];
+            log.images = log.images.map(img => (
+                typeof img === 'string'
+                    ? { src: img, caption: '' }
+                    : { src: String(img?.src || ''), caption: String(img?.caption || '') }
+            ));
+            return log.images;
+        }
+
         function renderLogsEditor() {
             const wrap = document.getElementById('logsEditor');
-            wrap.innerHTML = state.logs.map((log, idx) => `
-                <div class="item-box">
-                    <div class="grid-3">
-                        <div class="field">
-                            <label>日期</label>
-                            <input type="date" value="${escapeHTML(log.date)}" data-log-idx="${idx}" data-log-field="date">
+            wrap.innerHTML = state.logs.map((log, idx) => {
+                const images = ensureLogImages(log);
+                const imagesHtml = images.length > 0 ? images.map((img, iIdx) => {
+                    const previewSrc = resolveAdminImagePreview(img.src);
+                    return `
+                        <div class="log-img-row">
+                            <img class="log-img-thumb" src="${escapeHTML(previewSrc)}" alt="插图预览" data-log-img-thumb="${idx}:${iIdx}">
+                            <input type="text" value="${escapeHTML(img.src)}" placeholder="图片/动图路径或 https:// 链接" data-log-img-edit="${idx}:${iIdx}:src" aria-label="图片地址">
+                            <input type="text" value="${escapeHTML(img.caption)}" placeholder="图片说明（可选）" data-log-img-edit="${idx}:${iIdx}:caption" aria-label="图片说明">
+                            <div class="log-img-actions">
+                                <button type="button" class="btn btn-sm" data-log-img-move="${idx}:${iIdx}:-1">上移</button>
+                                <button type="button" class="btn btn-sm" data-log-img-move="${idx}:${iIdx}:1">下移</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-del-log-img="${idx}:${iIdx}">删</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('') : '<p class="panel-hint" style="margin-bottom:0;">暂无插图（支持多张 JPG/PNG/WebP/GIF 动图，仅在点击日志详情时展示）。</p>';
+
+                return `
+                    <div class="item-box">
+                        <div class="grid-3">
+                            <div class="field">
+                                <label>日期</label>
+                                <input type="date" value="${escapeHTML(log.date)}" data-log-idx="${idx}" data-log-field="date">
+                            </div>
+                            <div class="field">
+                                <label>类型</label>
+                                <select data-log-idx="${idx}" data-log-field="type">
+                                    <option value="notice"${log.type === 'notice' ? ' selected' : ''}>公告</option>
+                                    <option value="event"${log.type === 'event' ? ' selected' : ''}>事件</option>
+                                    <option value="score"${log.type === 'score' ? ' selected' : ''}>奖惩</option>
+                                </select>
+                            </div>
+                            <div class="field" style="justify-content: flex-end;">
+                                <label>&nbsp;</label>
+                                <button type="button" class="btn btn-danger btn-sm" data-del-log="${idx}">删除此日志</button>
+                            </div>
                         </div>
                         <div class="field">
-                            <label>类型</label>
-                            <select data-log-idx="${idx}" data-log-field="type">
-                                <option value="notice"${log.type === 'notice' ? ' selected' : ''}>公告</option>
-                                <option value="event"${log.type === 'event' ? ' selected' : ''}>事件</option>
-                                <option value="score"${log.type === 'score' ? ' selected' : ''}>奖惩</option>
-                            </select>
+                            <label>标题</label>
+                            <input type="text" value="${escapeHTML(log.title)}" data-log-idx="${idx}" data-log-field="title">
                         </div>
-                        <div class="field" style="justify-content: flex-end;">
-                            <label>&nbsp;</label>
-                            <button type="button" class="btn btn-danger btn-sm" data-del-log="${idx}">删除此日志</button>
+                        <div class="field">
+                            <label>摘要</label>
+                            <input type="text" value="${escapeHTML(log.summary)}" data-log-idx="${idx}" data-log-field="summary">
+                        </div>
+                        <div class="field" style="margin-bottom: 0;">
+                            <label>详情正文（每行一段）</label>
+                            <textarea data-log-idx="${idx}" data-log-field="content">${escapeHTML((log.content || []).join('\n'))}</textarea>
+                        </div>
+                        <div class="log-images-box">
+                            <div class="log-images-head">
+                                <span style="font-size:13px; font-weight:600; color:var(--text-muted);">详情插图 / 动图（仅详情页展示，总览不显示）</span>
+                                <div class="add-btn-group">
+                                    <button type="button" class="btn btn-gold btn-sm" data-upload-log-img="${idx}">上传图片 / GIF</button>
+                                    <input type="file" accept="image/*,.gif,.webp,.png,.jpg,.jpeg" multiple class="hidden" data-upload-log-input="${idx}">
+                                    <button type="button" class="btn btn-sm" data-add-log-img="${idx}">+ 手动填路径/链接</button>
+                                </div>
+                            </div>
+                            ${imagesHtml}
                         </div>
                     </div>
-                    <div class="field">
-                        <label>标题</label>
-                        <input type="text" value="${escapeHTML(log.title)}" data-log-idx="${idx}" data-log-field="title">
-                    </div>
-                    <div class="field">
-                        <label>摘要</label>
-                        <input type="text" value="${escapeHTML(log.summary)}" data-log-idx="${idx}" data-log-field="summary">
-                    </div>
-                    <div class="field" style="margin-bottom: 0;">
-                        <label>详情正文（每行一段）</label>
-                        <textarea data-log-idx="${idx}" data-log-field="content">${escapeHTML((log.content || []).join('\n'))}</textarea>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+        }
+
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            const chunkSize = 0x8000;
+            let binary = '';
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary);
+        }
+
+        function getSafeImageExt(file) {
+            const nameMatch = String(file.name || '').match(/\.([a-zA-Z0-9]+)$/);
+            const ext = nameMatch ? nameMatch[1].toLowerCase() : '';
+            if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'].includes(ext)) return ext;
+            if (file.type === 'image/gif') return 'gif';
+            if (file.type === 'image/png') return 'png';
+            if (file.type === 'image/webp') return 'webp';
+            return 'jpg';
+        }
+
+        async function uploadLogFilesToGitHub(logIdx, files) {
+            const cfg = getGhConfig();
+            if (!cfg.repo || !cfg.token) {
+                document.querySelector('[data-tab="settings"]').click();
+                showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token 后再直接上传图片/动图；或点“+ 手动填路径/链接”。', true);
+                return;
+            }
+            const log = state.logs[logIdx];
+            if (!log) return;
+            ensureLogImages(log);
+
+            const headers = {
+                Authorization: 'Bearer ' + cfg.token,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            let uploadedCount = 0;
+            showToast('正在上传 ' + files.length + ' 张图片/动图到 GitHub，请稍候...');
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (file.size > 20 * 1024 * 1024) {
+                    showToast('跳过超大文件 ' + escapeHTML(file.name) + '（单张请控制在 20MB 以内）。', true);
+                    continue;
+                }
+                const ext = getSafeImageExt(file);
+                const stamp = Date.now().toString(36) + '-' + (i + 1);
+                const repoPath = `images/pubg/logs/log-${log.id || (logIdx + 1)}-${stamp}.${ext}`;
+                const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${repoPath}`;
+                const buf = await file.arrayBuffer();
+                const res = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                        message: `Upload PUBG log media: ${repoPath}`,
+                        content: arrayBufferToBase64(buf),
+                        branch: cfg.branch
+                    })
+                });
+                if (!res.ok) {
+                    const errBody = await res.json().catch(() => ({}));
+                    throw new Error(`上传 ${file.name} 失败：${errBody.message || ('HTTP ' + res.status)}`);
+                }
+                const localPreview = URL.createObjectURL(file);
+                logImagePreviewMap.set(repoPath, localPreview);
+                log.images.push({ src: repoPath, caption: '' });
+                uploadedCount++;
+            }
+
+            if (uploadedCount > 0) {
+                renderLogsEditor();
+                setDirty(true);
+                showToast(`已上传 ${uploadedCount} 张图片/动图到仓库 images/pubg/logs/，请点击顶栏“保存到服务器 (GitHub)”完成日志发布。`);
+            }
         }
 
         document.getElementById('btnAddLog').addEventListener('click', () => {
@@ -1270,13 +1830,28 @@
                 typeLabel: '公告',
                 title: '新日志标题',
                 summary: '',
-                content: ['']
+                content: [''],
+                images: []
             });
             renderLogsEditor();
             setDirty(true);
         });
 
         document.getElementById('logsEditor').addEventListener('input', (e) => {
+            const imgEdit = e.target.getAttribute('data-log-img-edit');
+            if (imgEdit) {
+                const [lIdx, iIdx, iField] = imgEdit.split(':');
+                const img = ensureLogImages(state.logs[Number(lIdx)])[Number(iIdx)];
+                if (img) {
+                    img[iField] = e.target.value;
+                    if (iField === 'src') {
+                        const thumb = document.querySelector(`#logsEditor img[data-log-img-thumb="${lIdx}:${iIdx}"]`);
+                        if (thumb) thumb.src = resolveAdminImagePreview(img.src);
+                    }
+                    setDirty(true);
+                }
+                return;
+            }
             const idx = e.target.getAttribute('data-log-idx');
             const field = e.target.getAttribute('data-log-field');
             if (idx === null || !field) return;
@@ -1292,7 +1867,54 @@
             setDirty(true);
         });
 
+        document.getElementById('logsEditor').addEventListener('change', async (e) => {
+            const upIdx = e.target.getAttribute('data-upload-log-input');
+            if (upIdx !== null) {
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0) return;
+                try {
+                    await uploadLogFilesToGitHub(Number(upIdx), files);
+                } catch (err) {
+                    showToast(escapeHTML(err.message), true);
+                }
+            }
+        });
+
         document.getElementById('logsEditor').addEventListener('click', (e) => {
+            const uploadBtn = e.target.getAttribute('data-upload-log-img');
+            if (uploadBtn !== null) {
+                const input = document.querySelector(`#logsEditor input[data-upload-log-input="${uploadBtn}"]`);
+                if (input) input.click();
+                return;
+            }
+            const addImg = e.target.getAttribute('data-add-log-img');
+            if (addImg !== null) {
+                ensureLogImages(state.logs[Number(addImg)]).push({ src: '', caption: '' });
+                renderLogsEditor();
+                setDirty(true);
+                return;
+            }
+            const moveImg = e.target.getAttribute('data-log-img-move');
+            if (moveImg) {
+                const [lIdx, iIdx, dir] = moveImg.split(':').map(Number);
+                const list = ensureLogImages(state.logs[lIdx]);
+                const target = iIdx + dir;
+                if (target >= 0 && target < list.length) {
+                    [list[iIdx], list[target]] = [list[target], list[iIdx]];
+                    renderLogsEditor();
+                    setDirty(true);
+                }
+                return;
+            }
+            const delImg = e.target.getAttribute('data-del-log-img');
+            if (delImg) {
+                const [lIdx, iIdx] = delImg.split(':').map(Number);
+                ensureLogImages(state.logs[lIdx]).splice(iIdx, 1);
+                renderLogsEditor();
+                setDirty(true);
+                return;
+            }
             const del = e.target.getAttribute('data-del-log');
             if (del !== null) {
                 state.logs.splice(Number(del), 1);
@@ -1407,8 +2029,23 @@
             }).join('');
         }
 
+        function ensureRuleAdminTitles() {
+            if (!state.rules.adminTitles || typeof state.rules.adminTitles !== 'object') {
+                state.rules.adminTitles = {
+                    header: '页面标题与附注',
+                    classic: '经典积分规则',
+                    pro: 'PUBG 职业挑战赛规则'
+                };
+            }
+            return state.rules.adminTitles;
+        }
+
         function renderRulesEditor() {
             const r = state.rules;
+            const adminTitles = ensureRuleAdminTitles();
+            document.getElementById('adminRuleTitleHeader').value = adminTitles.header ?? '页面标题与附注';
+            document.getElementById('adminRuleTitleClassic').value = adminTitles.classic ?? '经典积分规则';
+            document.getElementById('adminRuleTitlePro').value = adminTitles.pro ?? 'PUBG 职业挑战赛规则';
             document.getElementById('rulesTitleInput').value = r.title || '';
             document.getElementById('rulesSubtitleInput').value = r.subtitle || '';
             document.getElementById('rulesFootnoteInput').value = r.footnote || '';
@@ -1425,6 +2062,9 @@
         }
 
         const ruleFieldBindings = [
+            ['adminRuleTitleHeader', v => { ensureRuleAdminTitles().header = v; }],
+            ['adminRuleTitleClassic', v => { ensureRuleAdminTitles().classic = v; }],
+            ['adminRuleTitlePro', v => { ensureRuleAdminTitles().pro = v; }],
             ['rulesTitleInput', v => { state.rules.title = v; }],
             ['rulesSubtitleInput', v => { state.rules.subtitle = v; }],
             ['rulesFootnoteInput', v => { state.rules.footnote = v; }],
@@ -1508,6 +2148,11 @@
 
         // ==================== 导入 / 导出 JSON ====================
         function buildOutputJSON() {
+            const records = ensureScoreRecords();
+            // 同步 classic 记录到 daily，确保兼容旧结构
+            state.scores.daily = records
+                .filter(r => (r.type || 'classic') === 'classic')
+                .map(r => ({ date: r.date, scores: r.scores, games: r.games }));
             state.updatedAt = new Date().toISOString();
             return JSON.stringify(state, null, 2) + '\n';
         }

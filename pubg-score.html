@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>得分统计 - Yzw PUBG 区</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.95);
+            --bg-card: #16213e;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.14);
+            --gold-border: rgba(240, 165, 0, 0.45);
+            --green: #4ecca3;
+            --green-soft: rgba(78, 204, 163, 0.12);
+            --green-border: rgba(78, 204, 163, 0.35);
+            --red: #ff6b81;
+            --red-soft: rgba(233, 69, 96, 0.13);
+            --red-border: rgba(233, 69, 96, 0.38);
+            --blue: #5b9cf5;
+            --blue-soft: rgba(91, 156, 245, 0.12);
+            --blue-border: rgba(91, 156, 245, 0.38);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #ffbc2c;
+        }
+
+        /* ========== Navigation Bar (居中) ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            height: 64px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 8px;
+            color: #c0c0d0;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.12);
+        }
+
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--gold);
+            border-color: var(--gold-border);
+            background: var(--gold-soft);
+        }
+
+        /* 汉堡菜单 (移动端) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== Page Container ========== */
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 96px 24px 72px;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+        }
+
+        .page-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .page-header .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ========== Section Heading ========== */
+        .score-section {
+            margin-bottom: 48px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            border-radius: 2px;
+            background: var(--gold);
+        }
+
+        .section-note {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .legend {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: var(--gold-soft);
+            flex-shrink: 0;
+        }
+
+        /* ========== Summary Score Card & Table ========== */
+        .score-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score-table th,
+        .score-table td {
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .score-table th:not(.col-label),
+        .score-table td:not(.col-label) {
+            min-width: 96px;
+        }
+
+        .score-table thead th {
+            background: rgba(15, 15, 30, 0.55);
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .score-table tbody tr:last-child th,
+        .score-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .score-table .col-label {
+            text-align: left;
+            padding-left: 22px;
+            width: 1%;
+            min-width: 112px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .score-table td {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* 黄金得分行强调样式 */
+        .score-table tr.row-gold {
+            background: rgba(240, 165, 0, 0.08);
+        }
+
+        .score-table tr.row-gold th,
+        .score-table tr.row-gold td {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ========== 时间线得分记录 ========== */
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* 贯穿左侧时间轴的竖线 */
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 26px;
+            bottom: 26px;
+            left: 146px;
+            width: 2px;
+            background: linear-gradient(
+                180deg,
+                rgba(240, 165, 0, 0.45) 0%,
+                rgba(255, 255, 255, 0.12) 100%
+            );
+        }
+
+        .timeline-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 126px 40px minmax(0, 1fr);
+            align-items: start;
+        }
+
+        .timeline-date {
+            padding-top: 14px;
+            padding-right: 6px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timeline-date-year {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .timeline-date-md {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .timeline-axis {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            padding-top: 22px;
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 12px rgba(240, 165, 0, 0.45);
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item.kind-custom .timeline-dot {
+            border-color: var(--green);
+            box-shadow: 0 0 12px rgba(78, 204, 163, 0.45);
+        }
+
+        .timeline-item.kind-custom-neg .timeline-dot {
+            border-color: var(--red);
+            box-shadow: 0 0 12px rgba(233, 69, 96, 0.45);
+        }
+
+        .timeline-item.kind-settlement .timeline-dot {
+            border-color: var(--blue);
+            box-shadow: 0 0 12px rgba(91, 156, 245, 0.5);
+        }
+
+        .timeline-content {
+            min-width: 0;
+        }
+
+        /* ========== 记录卡片通用 ========== */
+        .record-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transition: border-color 0.2s ease;
+        }
+
+        .record-card:hover {
+            border-color: rgba(240, 165, 0, 0.28);
+        }
+
+        /* ----- 类型 1：经典积分记录（左侧标识 + 表格） ----- */
+        .classic-card {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .record-kind-strip {
+            flex: 0 0 122px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 16px 12px;
+            background: rgba(240, 165, 0, 0.08);
+            border-right: 1px solid rgba(240, 165, 0, 0.2);
+            text-align: center;
+        }
+
+        .kind-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .kind-pill-classic {
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+        }
+
+        .kind-pill-custom {
+            color: var(--green);
+            background: var(--green-soft);
+            border: 1px solid var(--green-border);
+        }
+
+        .kind-pill-settlement {
+            color: var(--blue);
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+        }
+
+        .strip-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .daily-table-wrap {
+            flex: 1;
+            min-width: 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .daily-table {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .daily-table th,
+        .daily-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .daily-table th:not(.col-label),
+        .daily-table td:not(.col-label) {
+            min-width: 92px;
+        }
+
+        .daily-table thead th {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: rgba(15, 15, 30, 0.32);
+        }
+
+        .daily-table tbody tr:last-child th,
+        .daily-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .daily-table .col-label {
+            text-align: left;
+            padding-left: 18px;
+            width: 1%;
+            min-width: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .daily-table tbody td {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .daily-table tr.row-games td {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .daily-table tr.row-avg {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .daily-table tr.row-avg td {
+            height: 48px;
+            color: #fff;
+        }
+
+        /* 当日黄金得分获得者：黄色圆圈 + 黄色字体（标在平均得分上） */
+        .gold-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 58px;
+            height: 32px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: var(--gold-soft);
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 0 12px rgba(240, 165, 0, 0.22);
+        }
+
+        /* ----- 类型 2：自定义得分（文字 + 红绿高亮） ----- */
+        .text-record-card {
+            padding: 20px 24px;
+        }
+
+        .record-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .record-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .custom-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .custom-entry {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .custom-entry.is-positive {
+            background: var(--green-soft);
+            border: 1px solid var(--green-border);
+            color: var(--green);
+        }
+
+        .custom-entry.is-negative {
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            color: var(--red);
+        }
+
+        .custom-player {
+            font-weight: 700;
+        }
+
+        .custom-delta {
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .custom-reason {
+            opacity: 0.92;
+        }
+
+        /* ----- 类型 3：积分清算 ----- */
+        .settlement-card {
+            border-color: rgba(91, 156, 245, 0.28);
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.98) 0%, rgba(20, 36, 70, 0.95) 100%);
+        }
+
+        .settlement-card:hover {
+            border-color: rgba(91, 156, 245, 0.5);
+        }
+
+        .settlement-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .settlement-line {
+            font-size: 15px;
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(15, 15, 30, 0.42);
+            border-left: 3px solid var(--blue);
+        }
+
+        .settlement-line strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .settlement-pts {
+            color: var(--gold);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .settlement-foot {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 900px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 60px 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-nav);
+                backdrop-filter: blur(12px);
+                padding: 12px 20px;
+                gap: 2px;
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-wrapper {
+                padding: 84px 16px 56px;
+            }
+
+            .timeline::before {
+                left: 11px;
+                top: 14px;
+                bottom: 14px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 24px minmax(0, 1fr);
+                row-gap: 8px;
+            }
+
+            .timeline-axis {
+                grid-column: 1;
+                grid-row: 1;
+                padding-top: 5px;
+            }
+
+            .timeline-date {
+                grid-column: 2;
+                grid-row: 1;
+                padding: 0 0 0 8px;
+                text-align: left;
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+            }
+
+            .timeline-date-year,
+            .timeline-date-md {
+                display: inline;
+                font-size: 14px;
+                color: #fff;
+                font-weight: 700;
+                margin-top: 0;
+            }
+
+            .timeline-content {
+                grid-column: 2;
+                grid-row: 2;
+                padding-left: 8px;
+            }
+
+            .classic-card {
+                flex-direction: column;
+            }
+
+            .record-kind-strip {
+                flex: none;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 10px 16px;
+                border-right: none;
+                border-bottom: 1px solid rgba(240, 165, 0, 0.2);
+            }
+
+            .text-record-card {
+                padding: 16px 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-links,
+            .record-card {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随网格光晕 -->
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">主站</a></li>
+            <li><a href="pubg.html">首页</a></li>
+            <li><a href="pubg-score.html" class="active">得分</a></li>
+            <li><a href="pubg-rules.html">规则</a></li>
+            <li><a href="pubg-gallery.html">图册</a></li>
+            <li><a href="pubg-laws.html">蓝洞定律</a></li>
+            <li><a href="pubg-log.html">日志</a></li>
+        </ul>
+
+        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
+
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== 页面内容 ==================== -->
+    <main class="page-wrapper">
+        <header class="page-header">
+            <div class="page-badge">PUBG · 每周得分统计</div>
+            <h1>玩家得分统计</h1>
+            <p class="subtitle">Yzw PUBG 小队当前剩余积分与时间线得分记录</p>
+        </header>
+
+        <!-- 总计得分（当前剩余积分） -->
+        <section class="score-section" aria-labelledby="summaryTitle">
+            <div class="section-head">
+                <h2 class="section-title" id="summaryTitle">总计得分</h2>
+                <span class="section-note" id="summaryNote">当前各玩家仍剩余的积分</span>
+            </div>
+            <div class="score-card">
+                <div class="table-scroll" id="summaryTableWrap"></div>
+            </div>
+        </section>
+
+        <!-- 得分记录（时间线） -->
+        <section class="score-section" aria-labelledby="historyTitle">
+            <div class="section-head">
+                <h2 class="section-title" id="historyTitle">得分记录</h2>
+                <div class="legend">
+                    <span class="legend-dot" aria-hidden="true"></span>
+                    <span>黄色圆圈表示当日平均得分最高（获得黄金得分）</span>
+                </div>
+            </div>
+            <div class="timeline" id="recordsTimeline"></div>
+        </section>
+    </main>
+
+    <!-- ==================== 脚本与得分数据 ==================== -->
+    <script>
+        // ----- 鼠标跟随网格光晕 -----
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // ----- 汉堡菜单 -----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ----- HTML 转义（防止纯文字被解析为 HTML） -----
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ==================== 得分数据（从 data/pubg-data.json 加载） ====================
+        const REMOTE_DATA_URLS = [
+            'https://sijjjhvv23.github.io/yzw/data/pubg-data.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/pubg-data.json'
+        ];
+
+        const TYPE_ORDER = { classic: 0, custom: 1, settlement: 2 };
+
+        let PLAYERS = [];
+        let SCORE_RECORDS = [];
+
+        // 兼容旧版 scores.daily 数据与新版 scores.records 数据
+        function normalizeRecords(scoresObj) {
+            if (!scoresObj) return [];
+            if (Array.isArray(scoresObj.records)) {
+                return scoresObj.records.map((rec, idx) => ({
+                    ...rec,
+                    type: rec.type || 'classic',
+                    _seq: idx
+                }));
+            }
+            if (Array.isArray(scoresObj.daily)) {
+                return scoresObj.daily.map((day, idx) => ({
+                    type: 'classic',
+                    date: day.date,
+                    scores: Array.isArray(day.scores) ? day.scores : [],
+                    games: Array.isArray(day.games) ? day.games : [],
+                    _seq: idx
+                }));
+            }
+            return [];
+        }
+
+        // 格式化日期为年 / 月日
+        function splitDate(isoDate) {
+            const parts = String(isoDate || '').split('-');
+            if (parts.length !== 3) {
+                return { year: '', md: isoDate || '' };
+            }
+            return {
+                year: parts[0] + '年',
+                md: Number(parts[1]) + '月' + Number(parts[2]) + '日'
+            };
+        }
+
+        // 计算经典积分单日平均得分与黄金得分获得者
+        function analyzeClassicDay(record) {
+            const scores = Array.isArray(record.scores) ? record.scores : [];
+            const games = Array.isArray(record.games) ? record.games : [];
+            const averages = PLAYERS.map((_, idx) => {
+                const score = Number(scores[idx]) || 0;
+                const g = Number(games[idx]) || 0;
+                return g > 0 ? score / g : null;
+            });
+
+            let maxAvg = -Infinity;
+            averages.forEach(avg => {
+                if (avg !== null && avg > maxAvg) {
+                    maxAvg = avg;
+                }
+            });
+
+            const goldWinners = new Set();
+            if (maxAvg > -Infinity) {
+                averages.forEach((avg, idx) => {
+                    if (avg !== null && Math.abs(avg - maxAvg) < 1e-9) {
+                        goldWinners.add(idx);
+                    }
+                });
+            }
+
+            return { averages, goldWinners };
+        }
+
+        function resolveCustomEntries(record) {
+            if (Array.isArray(record.entries)) return record.entries;
+            if (record.playerIdx !== undefined || record.playerName) {
+                return [{
+                    playerIdx: record.playerIdx,
+                    playerName: record.playerName,
+                    delta: record.delta,
+                    reason: record.reason
+                }];
+            }
+            return [];
+        }
+
+        function getPlayerIndex(entry) {
+            if (entry.playerIdx !== undefined && entry.playerIdx !== null && entry.playerIdx !== '') {
+                const idx = Number(entry.playerIdx);
+                if (idx >= 0 && idx < PLAYERS.length) return idx;
+            }
+            if (entry.playerName) {
+                return PLAYERS.indexOf(entry.playerName);
+            }
+            return -1;
+        }
+
+        // 按时间正序计算：每次清算前的结算明细，以及清算后最终剩余积分
+        function computeLedger() {
+            const chronological = [...SCORE_RECORDS].sort((a, b) => {
+                const dateCmp = String(a.date || '').localeCompare(String(b.date || ''));
+                if (dateCmp !== 0) return dateCmp;
+                const typeCmp = (TYPE_ORDER[a.type] ?? 9) - (TYPE_ORDER[b.type] ?? 9);
+                if (typeCmp !== 0) return typeCmp;
+                return (a._seq ?? 0) - (b._seq ?? 0);
+            });
+
+            const runningNormal = PLAYERS.map(() => 0);
+            const runningGold = PLAYERS.map(() => 0);
+            let lastSettlementDate = '';
+
+            const enriched = chronological.map(rec => {
+                if (rec.type === 'classic') {
+                    const scores = Array.isArray(rec.scores) ? rec.scores : [];
+                    PLAYERS.forEach((_, idx) => {
+                        runningNormal[idx] += Number(scores[idx]) || 0;
+                    });
+                    const analysis = analyzeClassicDay(rec);
+                    analysis.goldWinners.forEach(idx => {
+                        runningGold[idx] += 1;
+                    });
+                    return { ...rec, _analysis: analysis };
+                }
+
+                if (rec.type === 'custom') {
+                    const entries = resolveCustomEntries(rec);
+                    entries.forEach(entry => {
+                        const idx = getPlayerIndex(entry);
+                        if (idx >= 0) {
+                            runningNormal[idx] += Number(entry.delta) || 0;
+                        }
+                    });
+                    return { ...rec, _entries: entries };
+                }
+
+                if (rec.type === 'settlement') {
+                    const clearGold = rec.clearGold !== false;
+                    const settledNormal = [...runningNormal];
+                    const settledGold = [...runningGold];
+                    for (let i = 0; i < PLAYERS.length; i++) {
+                        runningNormal[i] = 0;
+                        if (clearGold) runningGold[i] = 0;
+                    }
+                    lastSettlementDate = rec.date || lastSettlementDate;
+                    return {
+                        ...rec,
+                        _clearGold: clearGold,
+                        _settledNormal: settledNormal,
+                        _settledGold: settledGold
+                    };
+                }
+
+                return rec;
+            });
+
+            return {
+                remainingNormal: runningNormal,
+                remainingGold: runningGold,
+                lastSettlementDate,
+                displayRecords: enriched.reverse()
+            };
+        }
+
+        function renderEmptyState(message) {
+            const msgHtml = `<p style="padding: 28px 24px; text-align: center; color: var(--text-muted); font-size: 14px;">${escapeHTML(message)}</p>`;
+            document.getElementById('summaryTableWrap').innerHTML = msgHtml;
+            document.getElementById('recordsTimeline').innerHTML = '';
+        }
+
+        function renderAll() {
+            if (PLAYERS.length === 0) {
+                renderEmptyState('暂无得分数据');
+                return;
+            }
+
+            const ledger = computeLedger();
+
+            // 1. 渲染顶部总计得分（当前剩余积分）
+            const noteEl = document.getElementById('summaryNote');
+            noteEl.textContent = ledger.lastSettlementDate
+                ? `当前剩余积分（自 ${ledger.lastSettlementDate} 积分清算后重新累计）`
+                : '当前各玩家仍剩余的积分';
+
+            const headCols = PLAYERS.map(name => `<th>${escapeHTML(name)}</th>`).join('');
+            const normalCells = ledger.remainingNormal.map(v => `<td>${v}</td>`).join('');
+            const goldCells = ledger.remainingGold.map(v => `<td>${v}</td>`).join('');
+
+            document.getElementById('summaryTableWrap').innerHTML = `
+                <table class="score-table" aria-label="总计得分表">
+                    <thead>
+                        <tr>
+                            <th class="col-label">项目</th>
+                            ${headCols}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="col-label">普通得分</th>
+                            ${normalCells}
+                        </tr>
+                        <tr class="row-gold">
+                            <th scope="row" class="col-label">黄金得分</th>
+                            ${goldCells}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            // 2. 渲染时间线得分记录
+            const timelineEl = document.getElementById('recordsTimeline');
+            if (ledger.displayRecords.length === 0) {
+                timelineEl.innerHTML = '<div class="record-card text-record-card"><p class="record-subtitle">暂无得分记录</p></div>';
+                return;
+            }
+
+            timelineEl.innerHTML = ledger.displayRecords.map(rec => {
+                const { year, md } = splitDate(rec.date);
+                const dateHtml = `
+                    <div class="timeline-date">
+                        <span class="timeline-date-year">${escapeHTML(year)}</span>
+                        <span class="timeline-date-md">${escapeHTML(md)}</span>
+                    </div>
+                `;
+
+                if (rec.type === 'classic') {
+                    const scores = Array.isArray(rec.scores) ? rec.scores : [];
+                    const games = Array.isArray(rec.games) ? rec.games : [];
+                    const { averages, goldWinners } = rec._analysis;
+
+                    const scoreCells = PLAYERS.map((_, idx) => `<td>${Number(scores[idx]) || 0}</td>`).join('');
+                    const gamesCells = PLAYERS.map((_, idx) => `<td>${Number(games[idx]) || 0}</td>`).join('');
+                    const avgCells = averages.map((avg, idx) => {
+                        if (avg === null) return '<td>-</td>';
+                        const text = avg.toFixed(2);
+                        if (goldWinners.has(idx)) {
+                            return `<td><span class="gold-mark" title="当日平均得分最高（获得黄金得分）">${text}</span></td>`;
+                        }
+                        return `<td>${text}</td>`;
+                    }).join('');
+
+                    return `
+                        <article class="timeline-item kind-classic" aria-label="${escapeHTML(year + md)} 经典积分记录">
+                            ${dateHtml}
+                            <div class="timeline-axis" aria-hidden="true"><span class="timeline-dot"></span></div>
+                            <div class="timeline-content">
+                                <div class="record-card classic-card">
+                                    <div class="record-kind-strip">
+                                        <span class="strip-title">经典积分记录</span>
+                                    </div>
+                                    <div class="daily-table-wrap">
+                                        <table class="daily-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="col-label">项目</th>
+                                                    ${headCols}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row" class="col-label">当日得分</th>
+                                                    ${scoreCells}
+                                                </tr>
+                                                <tr class="row-games">
+                                                    <th scope="row" class="col-label">游戏局数</th>
+                                                    ${gamesCells}
+                                                </tr>
+                                                <tr class="row-avg">
+                                                    <th scope="row" class="col-label">平均得分</th>
+                                                    ${avgCells}
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                if (rec.type === 'custom') {
+                    const entries = rec._entries || [];
+                    const allNeg = entries.length > 0 && entries.every(e => (Number(e.delta) || 0) < 0);
+                    const linesHtml = entries.length > 0 ? entries.map(entry => {
+                        const idx = getPlayerIndex(entry);
+                        const playerName = idx >= 0 ? PLAYERS[idx] : (entry.playerName || '未知玩家');
+                        const delta = Number(entry.delta) || 0;
+                        const isNeg = delta < 0;
+                        const deltaText = (delta >= 0 ? '+' : '') + delta + ' 分';
+                        const reasonText = String(entry.reason || '').trim();
+                        return `
+                            <li class="custom-entry ${isNeg ? 'is-negative' : 'is-positive'}">
+                                <span class="custom-player">${escapeHTML(playerName)}</span>
+                                <span class="custom-delta">${escapeHTML(deltaText)}</span>
+                                ${reasonText ? `<span class="custom-reason">${escapeHTML(reasonText)}</span>` : ''}
+                            </li>
+                        `;
+                    }).join('') : '<li class="record-subtitle">暂无明细</li>';
+
+                    return `
+                        <article class="timeline-item ${allNeg ? 'kind-custom-neg' : 'kind-custom'}" aria-label="${escapeHTML(year + md)} 自定义得分记录">
+                            ${dateHtml}
+                            <div class="timeline-axis" aria-hidden="true"><span class="timeline-dot"></span></div>
+                            <div class="timeline-content">
+                                <div class="record-card text-record-card">
+                                    <div class="record-header">
+                                        <span class="kind-pill kind-pill-custom">自定义得分</span>
+                                    </div>
+                                    <ul class="custom-list">${linesHtml}</ul>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                if (rec.type === 'settlement') {
+                    const settledItems = PLAYERS.map((name, idx) => ({
+                        name,
+                        normal: rec._settledNormal[idx] || 0,
+                        gold: rec._settledGold[idx] || 0
+                    })).filter(item => item.normal !== 0 || (rec._clearGold && item.gold !== 0));
+
+                    const linesHtml = settledItems.length > 0
+                        ? settledItems.map(item => {
+                            const goldPart = rec._clearGold && item.gold > 0
+                                ? `（黄金得分 <span class="settlement-pts">${item.gold}</span> 分）`
+                                : '';
+                            return `
+                                <li class="settlement-line">
+                                    <strong>${escapeHTML(item.name)}</strong> 积分结算 <span class="settlement-pts">${item.normal}</span> 分${goldPart}
+                                </li>
+                            `;
+                        }).join('')
+                        : '<li class="settlement-line">本次清算前暂无剩余积分。</li>';
+
+                    const noteText = String(rec.note || '').trim();
+                    const clearDesc = rec._clearGold
+                        ? '本次清算后，截止此前的普通得分与黄金得分均已清零。'
+                        : '本次清算后，截止此前的普通得分已清零（黄金得分保留累计）。';
+
+                    return `
+                        <article class="timeline-item kind-settlement" aria-label="${escapeHTML(year + md)} 积分清算记录">
+                            ${dateHtml}
+                            <div class="timeline-axis" aria-hidden="true"><span class="timeline-dot"></span></div>
+                            <div class="timeline-content">
+                                <div class="record-card text-record-card settlement-card">
+                                    <div class="record-header">
+                                        <span class="kind-pill kind-pill-settlement">积分清算</span>
+                                        ${noteText ? `<span class="record-subtitle">${escapeHTML(noteText)}</span>` : ''}
+                                    </div>
+                                    <ul class="settlement-list">${linesHtml}</ul>
+                                    <p class="settlement-foot">${escapeHTML(clearDesc)}</p>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                return '';
+            }).join('');
+        }
+
+        async function loadPubgData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_DATA_URLS
+                : ['data/pubg-data.json', ...REMOTE_DATA_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        return await res.json();
+                    }
+                } catch (_) {}
+            }
+            return null;
+        }
+
+        renderEmptyState('正在加载得分数据...');
+        if (typeof fetch === 'function') {
+            loadPubgData().then(data => {
+                if (data && data.scores && Array.isArray(data.scores.players)) {
+                    PLAYERS = data.scores.players;
+                    SCORE_RECORDS = normalizeRecords(data.scores);
+                    renderAll();
+                } else {
+                    renderEmptyState('未能加载得分数据，请确认网络畅通或通过网站地址访问。');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

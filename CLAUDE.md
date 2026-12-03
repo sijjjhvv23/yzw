@@ -10,9 +10,9 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML，CSS/JS 全部�
 
 ## Architecture
 
-**页面类型**：大主页（`index.html`，MC/PUBG 分区入口）+ MC 单屏主页（`mc.html`，`overflow:hidden`，全屏 Hero）+ 可滚动内容页（`max-width:1200px`，侧边栏+主内容，含 `pubg.html` 得分统计页）。
+**页面类型**：大主页（`index.html`，MC/PUBG 分区入口）+ 单屏主页（`mc.html` 与 `pubg.html`，`overflow:hidden`，全屏 Hero）+ 可滚动内容页（`max-width:1200px`，侧边栏+主内容，含 `pubg-score.html` 得分统计页）。
 
-**导航**：MC 区 8 项（主站·首页·新闻·介绍·地图室·历史·图册·常见问题，其中“主站”返回 `index.html`，“首页”指向 `mc.html`），PUBG 区 6 项（主站·得分·规则·图册·蓝洞定律·日志），每个 HTML 各自独立维护。新增页面需同步修改同区所有文件中 `.nav-links` 的 `href` 和 `class="active"`。PUBG 后台 `pubg-admin.html` 不加入公开导航，统一读写 `data/pubg-data.json`。
+**导航**：MC 区 8 项（主站·首页·新闻·介绍·地图室·历史·图册·常见问题，其中“主站”返回 `index.html`，“首页”指向 `mc.html`），PUBG 区 7 项（主站·首页·得分·规则·图册·蓝洞定律·日志，其中“首页”指向 `pubg.html`、“得分”指向 `pubg-score.html`）并在顶栏右上角提供 `pubg-admin.html` 管理后台入口，每个 HTML 各自独立维护。新增页面需同步修改同区所有文件中 `.nav-links` 的 `href` 和 `class="active"`。PUBG 后台统一读写 `data/pubg-data.json`。
 
 "介绍"有桌面端悬停下拉菜单（6 子项），移动端隐藏（`display:none!important`）。响应式：768px（主页）/ 900px（FAQ）切换汉堡菜单。
 

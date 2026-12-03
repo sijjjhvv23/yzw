@@ -119,6 +119,32 @@
             background: rgba(240, 165, 0, 0.12);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--gold);
+            border-color: var(--gold-border);
+            background: var(--gold-soft);
+        }
+
         /* 汉堡菜单 (移动端) */
         .hamburger {
             display: none;
@@ -404,6 +430,12 @@
                 display: flex;
             }
 
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+
             .page-wrapper {
                 padding: 84px 16px 56px;
             }
@@ -433,12 +465,15 @@
     <nav class="navbar" id="navbar">
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg.html">首页</a></li>
+            <li><a href="pubg-score.html">得分</a></li>
             <li><a href="pubg-rules.html" class="active">规则</a></li>
             <li><a href="pubg-gallery.html">图册</a></li>
             <li><a href="pubg-laws.html">蓝洞定律</a></li>
             <li><a href="pubg-log.html">日志</a></li>
         </ul>
+
+        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>
@@ -691,11 +726,13 @@
                     `;
                 }
                 const labelHtml = item.label ? `<strong>${escapeHTML(item.label)}：</strong>` : '';
+                const textVal = String(item.text || '').trim();
+                const textHtml = textVal ? `<span style="white-space: pre-line;">${escapeHTML(textVal)}</span>` : '';
                 return `
                     <li class="rule-item">
                         <span class="rule-num">${idx + 1}</span>
                         <div class="rule-content">
-                            ${labelHtml}${escapeHTML(item.text || '')}
+                            ${labelHtml}${textHtml}
                             ${tableHtml}
                         </div>
                     </li>
@@ -749,14 +786,29 @@
             }
         }
 
-        // 优先从服务器 data/pubg-data.json 读取最新规则
+        const REMOTE_DATA_URLS = [
+            'https://sijjjhvv23.github.io/yzw/data/pubg-data.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/pubg-data.json'
+        ];
+
+        async function loadPubgData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_DATA_URLS
+                : ['data/pubg-data.json', ...REMOTE_DATA_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) return await res.json();
+                } catch (_) {}
+            }
+            return null;
+        }
+
+        // 从 data/pubg-data.json（本地双击时自动读取 GitHub 线上 JSON）加载最新规则
         if (typeof fetch === 'function') {
-            fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' })
-                .then(res => (res.ok ? res.json() : null))
-                .then(data => {
-                    if (data && data.rules) renderRules(data.rules);
-                })
-                .catch(() => {});
+            loadPubgData().then(data => {
+                if (data && data.rules) renderRules(data.rules);
+            });
         }
     </script>
 </body>

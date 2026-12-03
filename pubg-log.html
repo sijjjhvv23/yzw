@@ -119,6 +119,32 @@
             background: rgba(240, 165, 0, 0.12);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--gold);
+            border-color: var(--gold-border);
+            background: var(--gold-soft);
+        }
+
         /* 汉堡菜单 (移动端) */
         .hamburger {
             display: none;
@@ -281,8 +307,8 @@
         /* ========== Detail Modal (<dialog>) ========== */
         .log-dialog {
             margin: auto;
-            width: min(680px, calc(100vw - 32px));
-            max-height: calc(100vh - 64px);
+            width: min(780px, calc(100vw - 32px));
+            max-height: calc(100vh - 56px);
             background: var(--bg-card);
             color: var(--text);
             border: 1px solid rgba(240, 165, 0, 0.3);
@@ -299,7 +325,7 @@
 
         .dialog-inner {
             padding: 28px 30px 30px;
-            max-height: calc(100vh - 64px);
+            max-height: calc(100vh - 56px);
             overflow-y: auto;
         }
 
@@ -354,6 +380,42 @@
             margin-bottom: 0;
         }
 
+        .dialog-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .dialog-figure {
+            margin: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: rgba(15, 15, 30, 0.55);
+        }
+
+        .dialog-figure a {
+            display: block;
+        }
+
+        .dialog-figure img {
+            display: block;
+            width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            background: rgba(10, 12, 22, 0.7);
+            cursor: zoom-in;
+        }
+
+        .dialog-caption {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
         /* ========== Footer ========== */
         .page-footer {
             position: relative;
@@ -401,6 +463,12 @@
                 display: flex;
             }
 
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+
             .page-content {
                 padding: 84px 16px 60px;
             }
@@ -439,12 +507,15 @@
     <nav class="navbar" id="navbar">
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg.html">首页</a></li>
+            <li><a href="pubg-score.html">得分</a></li>
             <li><a href="pubg-rules.html">规则</a></li>
             <li><a href="pubg-gallery.html">图册</a></li>
             <li><a href="pubg-laws.html">蓝洞定律</a></li>
             <li><a href="pubg-log.html" class="active">日志</a></li>
         </ul>
+
+        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>
@@ -457,7 +528,7 @@
     <main class="page-content">
         <div class="page-badge">PUBG · 事件与公告播报</div>
         <h1 class="page-title">日志</h1>
-        <p class="page-desc">记录最新发生的对局事件、规则变动与积分奖惩公告（当前为 3 条示例排版数据）</p>
+        <p class="page-desc">记录最新发生的对局事件、规则变动与积分奖惩公告</p>
 
         <!-- 日志列表（按时间从上往下展示） -->
         <div class="log-list" id="logList"></div>
@@ -480,7 +551,7 @@
         Yzw PUBG 区事件与公告日志
     </footer>
 
-    <!-- ==================== 脚本与示例数据 ==================== -->
+    <!-- ==================== 脚本与日志数据 ==================== -->
     <script>
         // ----- 鼠标跟随网格光晕 -----
         document.addEventListener('mousemove', (e) => {
@@ -515,42 +586,7 @@
 
         // ==================== 日志数据库（离线兜底） ====================
         // type 可选：'notice'（公告）、'event'（事件）、'score'（奖惩）
-        let LOG_LIST = [
-            {
-                id: 3,
-                date: '2026-11-28',
-                type: 'notice',
-                typeLabel: '公告',
-                title: '示例公告：积分规则更新播报',
-                summary: '示例文本：用于展示规则调整或重要通知的摘要排版效果。',
-                content: [
-                    '示例文本：这里是公告详情正文第一段，可填写规则变动说明、生效时间及适用范围。',
-                    '示例文本：这里是公告详情正文第二段，点击“阅读更多”即可弹出完整内容。'
-                ]
-            },
-            {
-                id: 2,
-                date: '2026-11-22',
-                type: 'event',
-                typeLabel: '事件',
-                title: '示例事件：周末四排精彩对局记录',
-                summary: '示例文本：用于展示近期对局中发生的趣味事件或名场面播报排版效果。',
-                content: [
-                    '示例文本：这里记录本次对局的时间、地图与关键经过，方便成员回顾。'
-                ]
-            },
-            {
-                id: 1,
-                date: '2026-11-15',
-                type: 'score',
-                typeLabel: '奖惩',
-                title: '示例奖惩：对局特殊加扣分公示',
-                summary: '示例文本：用于展示特殊加分或扣分记录的排版效果。',
-                content: [
-                    '示例文本：这里可记录对局中触发特殊加分（如晶片复活全队）或扣分的具体情况与分值变动。'
-                ]
-            }
-        ];
+        let LOG_LIST = [];
 
         // 按日期降序排列（最新在前）
         LOG_LIST.sort((a, b) => b.date.localeCompare(a.date));
@@ -578,22 +614,44 @@
         // 渲染列表
         function renderLogList() {
             LOG_LIST.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-            document.getElementById('logList').innerHTML = LOG_LIST.map(buildCard).join('');
+            const listEl = document.getElementById('logList');
+            if (LOG_LIST.length === 0) {
+                listEl.innerHTML = '<article class="log-card"><p class="log-summary" style="margin-bottom: 0;">暂无日志记录</p></article>';
+                return;
+            }
+            listEl.innerHTML = LOG_LIST.map(buildCard).join('');
         }
 
-        renderLogList();
+        const REMOTE_DATA_URLS = [
+            'https://sijjjhvv23.github.io/yzw/data/pubg-data.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/pubg-data.json'
+        ];
 
-        // 优先从服务器 data/pubg-data.json 读取最新日志（本地 file:// 打开失败时保留内置兜底数据）
+        async function loadPubgData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_DATA_URLS
+                : ['data/pubg-data.json', ...REMOTE_DATA_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) return await res.json();
+                } catch (_) {}
+            }
+            return null;
+        }
+
+        document.getElementById('logList').innerHTML = '<article class="log-card"><p class="log-summary" style="margin-bottom: 0;">正在加载日志...</p></article>';
+
+        // 从 data/pubg-data.json（本地双击时自动读取 GitHub 线上 JSON）加载最新日志
         if (typeof fetch === 'function') {
-            fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' })
-                .then(res => (res.ok ? res.json() : null))
-                .then(data => {
-                    if (data && Array.isArray(data.logs)) {
-                        LOG_LIST = data.logs;
-                        renderLogList();
-                    }
-                })
-                .catch(() => {});
+            loadPubgData().then(data => {
+                if (data && Array.isArray(data.logs)) {
+                    LOG_LIST = data.logs;
+                }
+                renderLogList();
+            });
+        } else {
+            renderLogList();
         }
 
         // ----- 日志详情弹窗 -----
@@ -602,6 +660,35 @@
         const dialogTitle = document.getElementById('dialogTitle');
         const dialogContent = document.getElementById('dialogContent');
         const dialogClose = document.getElementById('dialogClose');
+
+        // 校验插图链接安全性并解析地址（支持本地相对路径与 http/https 外链）
+        function normalizeImageSrc(raw) {
+            const src = String(raw || '').trim();
+            if (!src) return '';
+            if (/^https?:\/\//i.test(src)) return src;
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src)) return '';
+            if (src.includes('..')) return '';
+            const clean = src.replace(/^\/+/, '');
+            if (typeof location !== 'undefined' && location.protocol === 'file:') {
+                return 'https://sijjjhvv23.github.io/yzw/' + clean;
+            }
+            return clean;
+        }
+
+        function resolveLogImages(item) {
+            if (!Array.isArray(item.images)) return [];
+            return item.images
+                .map(entry => {
+                    if (typeof entry === 'string') {
+                        return { src: normalizeImageSrc(entry), caption: '' };
+                    }
+                    if (entry && typeof entry === 'object') {
+                        return { src: normalizeImageSrc(entry.src), caption: String(entry.caption || '').trim() };
+                    }
+                    return { src: '', caption: '' };
+                })
+                .filter(img => img.src);
+        }
 
         function openLogDetail(id) {
             const item = LOG_LIST.find(entry => String(entry.id) === String(id));
@@ -612,9 +699,27 @@
                 <span class="type-badge ${TYPE_CLASS[item.type] || 'type-notice'}">${escapeHTML(item.typeLabel)}</span>
             `;
             dialogTitle.textContent = item.title;
-            dialogContent.innerHTML = (item.content || [item.summary])
+
+            const paragraphs = (Array.isArray(item.content) && item.content.length > 0 ? item.content : [item.summary])
+                .filter(text => String(text || '').trim() !== '')
                 .map(text => `<p>${escapeHTML(text)}</p>`)
                 .join('');
+
+            const images = resolveLogImages(item);
+            const galleryHtml = images.length > 0 ? `
+                <div class="dialog-gallery">
+                    ${images.map((img, i) => `
+                        <figure class="dialog-figure">
+                            <a href="${escapeHTML(img.src)}" target="_blank" rel="noopener noreferrer" title="新标签查看原图">
+                                <img src="${escapeHTML(img.src)}" alt="${escapeHTML(img.caption || (item.title + ' 插图 ' + (i + 1)))}" loading="lazy">
+                            </a>
+                            ${img.caption ? `<figcaption class="dialog-caption">${escapeHTML(img.caption)}</figcaption>` : ''}
+                        </figure>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            dialogContent.innerHTML = (paragraphs || '<p>暂无正文内容</p>') + galleryHtml;
 
             if (typeof logDialog.showModal === 'function') {
                 logDialog.showModal();

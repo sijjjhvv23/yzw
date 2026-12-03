@@ -120,6 +120,32 @@
             background: rgba(240, 165, 0, 0.12);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--gold);
+            border-color: var(--gold-border);
+            background: var(--gold-soft);
+        }
+
         /* 汉堡菜单 (移动端) */
         .hamburger {
             display: none;
@@ -328,6 +354,12 @@
                 display: flex;
             }
 
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+
             .page-content {
                 padding: 84px 16px 60px;
             }
@@ -363,12 +395,15 @@
     <nav class="navbar" id="navbar">
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html">得分</a></li>
+            <li><a href="pubg.html">首页</a></li>
+            <li><a href="pubg-score.html">得分</a></li>
             <li><a href="pubg-rules.html">规则</a></li>
             <li><a href="pubg-gallery.html" class="active">图册</a></li>
             <li><a href="pubg-laws.html">蓝洞定律</a></li>
             <li><a href="pubg-log.html">日志</a></li>
         </ul>
+
+        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>

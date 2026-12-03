@@ -20,12 +20,13 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 |------|------|------|
 | index.html | 完成 | 大主页（分区入口）：包含 MC 区（mc.html）与 PUBG 区（pubg.html）选择按钮 |
 | mc.html | 完成 | MC 区单屏主页（原 index.html），html/body overflow:hidden，全屏 Hero |
-| pubg.html | 完成 | PUBG 区得分统计页（总计得分表 + 历史每日得分小表格，含游戏局数与平均得分自动计算） |
+| pubg.html | 完成 | PUBG 区单屏主页（仿照 mc.html，全屏 Hero，大标题“欢迎来到 YzwPUBG”） |
+| pubg-score.html | 完成 | PUBG 区得分统计页（顶部剩余总计得分 + 左侧年月日时间线“得分记录”，支持经典积分记录/自定义得分/积分清算三种机制） |
 | pubg-rules.html | 完成 | PUBG 区积分规则页（经典积分规则 + 职业挑战赛规则） |
 | pubg-gallery.html | 完成 | PUBG 区实用图册页（仿照 map.html，收录艾伦格/泰戈/维寒迪特殊物资点分布图） |
 | pubg-laws.html | 完成 | PUBG 区“蓝洞定律”页面（收录玩家总结的 4 条搞笑游戏定律） |
 | pubg-log.html | 完成 | PUBG 区“日志”页面（纵向纯文字卡片，读取 data/pubg-data.json，支持详情弹窗） |
-| pubg-admin.html | 完成 | PUBG 区独立管理后台（不入公开导航）：管理员密码登录，统一编辑得分/日志/蓝洞定律/规则，支持 GitHub API 在线直推与 JSON 导入导出 |
+| pubg-admin.html | 完成 | PUBG 区独立管理后台（PUBG 各页顶栏右上角提供入口）：管理员密码登录，统一编辑得分/日志/蓝洞定律/规则，支持 GitHub API 在线直推与 JSON 导入导出 |
 | data/pubg-data.json | 数据 | PUBG 区统一数据源（得分、日志、蓝洞定律、规则），供四个 PUBG 前台页面实时读取 |
 | news.html | 完成 | 新闻列表，数据驱动（NEWS_LIST 数组，script 内"新闻数据库"注释处） |
 | news-detail.html | 完成 | 新闻详情，数据驱动（NEWS_DATA 对象，按 URL 的 id 参数渲染） |

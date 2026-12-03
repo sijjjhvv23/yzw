@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>得分统计 - Yzw PUBG 区</title>
+    <title>YzwPUBG - 绝地求生小队专区</title>
     <style>
         /* ========== Reset & Base ========== */
         *, *::before, *::after {
@@ -15,7 +15,6 @@
         :root {
             --bg-dark: #1a1a2e;
             --bg-nav: rgba(15, 15, 30, 0.95);
-            --bg-card: #16213e;
             --accent: #4ecca3;
             --accent-hover: #3db88e;
             --gold: #f0a500;
@@ -26,8 +25,9 @@
             --border: rgba(255, 255, 255, 0.08);
         }
 
-        html {
-            scroll-behavior: smooth;
+        html, body {
+            height: 100%;
+            overflow: hidden;
         }
 
         body {
@@ -35,7 +35,6 @@
             background: var(--bg-dark);
             color: var(--text);
             line-height: 1.7;
-            min-height: 100vh;
             background-image:
                 linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
@@ -49,8 +48,8 @@
             pointer-events: none;
             z-index: 0;
             background-image:
-                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
+                linear-gradient(rgba(240, 165, 0, 0.26) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(240, 165, 0, 0.26) 1px, transparent 1px);
             background-size: 32px 32px;
             -webkit-mask-image: radial-gradient(
                 circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
@@ -69,9 +68,7 @@
             text-decoration: none;
             transition: color 0.2s;
         }
-        a:hover {
-            color: #ffbc2c;
-        }
+        a:hover { color: #ffbc2c; }
 
         /* ========== Navigation Bar (居中) ========== */
         .navbar {
@@ -119,6 +116,32 @@
             background: rgba(240, 165, 0, 0.12);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--gold);
+            border-color: var(--gold-border);
+            background: var(--gold-soft);
+        }
+
         /* 汉堡菜单 (移动端) */
         .hamburger {
             display: none;
@@ -133,7 +156,6 @@
             top: 50%;
             transform: translateY(-50%);
         }
-
         .hamburger span {
             display: block;
             width: 24px;
@@ -143,307 +165,92 @@
             transition: all 0.3s;
         }
 
-        /* ========== Page Container ========== */
-        .page-wrapper {
+        /* ========== Hero Section ========== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 24px;
             position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 96px 24px 72px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, rgba(240, 165, 0, 0.08) 0%, transparent 70%);
         }
 
-        .page-header {
-            margin-bottom: 36px;
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
         }
 
-        .page-badge {
+        .hero-badge {
             display: inline-block;
-            padding: 4px 14px;
-            border: 1px solid var(--gold-border);
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
+            padding: 6px 16px;
+            border: 1px solid rgba(240, 165, 0, 0.32);
+            border-radius: 20px;
+            font-size: 13px;
             color: var(--gold);
             letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 14px;
-            background: rgba(240, 165, 0, 0.08);
+            margin-bottom: 24px;
+            backdrop-filter: blur(4px);
+            position: relative;
+            z-index: 1;
         }
 
-        .page-header h1 {
-            font-size: clamp(28px, 4vw, 38px);
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
             font-weight: 800;
             color: #fff;
-            letter-spacing: 1px;
-            line-height: 1.25;
-            margin-bottom: 8px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
         }
 
-        .page-header .subtitle {
-            font-size: 15px;
+        .hero h1 .highlight {
+            color: var(--gold);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(16px, 2.5vw, 20px);
             color: var(--text-muted);
+            max-width: 680px;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
         }
 
-        /* ========== Section Heading ========== */
-        .score-section {
-            margin-bottom: 44px;
-        }
-
-        .section-head {
+        /* 底部装饰线 */
+        .hero-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .section-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
+            color: var(--text-muted);
+            font-size: 13px;
             letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            white-space: nowrap;
+            z-index: 1;
         }
 
-        .section-title::before {
+        .hero-footer::before,
+        .hero-footer::after {
             content: "";
-            display: inline-block;
-            width: 4px;
-            height: 18px;
-            border-radius: 2px;
-            background: var(--gold);
-        }
-
-        .legend {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .legend-dot {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 48px;
-            height: 24px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 2px solid var(--gold);
-            color: var(--gold);
-            background: var(--gold-soft);
-            font-size: 12px;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        /* ========== Summary Score Card & Table ========== */
-        .score-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-        }
-
-        .table-scroll {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .score-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            text-align: center;
-            min-width: 680px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .score-table th,
-        .score-table td {
-            padding: 15px 8px;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
-
-        .score-table thead th {
-            background: rgba(15, 15, 30, 0.55);
-            color: var(--text-muted);
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        .score-table tbody tr:last-child th,
-        .score-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .score-table .col-label {
-            text-align: left;
-            padding-left: 22px;
-            width: 124px;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .score-table td {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        /* 黄金得分行强调样式 */
-        .score-table tr.row-gold {
-            background: rgba(240, 165, 0, 0.08);
-        }
-
-        .score-table tr.row-gold th,
-        .score-table tr.row-gold td {
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        /* ========== 历史每日得分列表 ========== */
-        .daily-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .daily-item {
-            display: flex;
-            align-items: stretch;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            transition: border-color 0.2s ease;
-        }
-
-        .daily-item:hover {
-            border-color: rgba(240, 165, 0, 0.28);
-        }
-
-        .daily-date {
-            flex: 0 0 148px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 14px;
-            background: rgba(15, 15, 30, 0.55);
-            border-right: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .daily-date-year {
-            font-size: 12px;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            line-height: 1.4;
-        }
-
-        .daily-date-md {
-            font-size: 17px;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-        }
-
-        .daily-table-wrap {
-            flex: 1;
-            min-width: 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .daily-table {
-            width: 100%;
-            height: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            text-align: center;
-            min-width: 660px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .daily-table th,
-        .daily-table td {
-            padding: 11px 8px;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
-
-        .daily-table thead th {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-muted);
-            background: rgba(15, 15, 30, 0.32);
-        }
-
-        .daily-table tbody tr:last-child th,
-        .daily-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .daily-table .col-label {
-            text-align: left;
-            padding-left: 18px;
-            width: 104px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .daily-table tbody td {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .daily-table tr.row-games td {
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .daily-table tr.row-avg {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .daily-table tr.row-avg td {
-            height: 48px;
-            color: #fff;
-        }
-
-        /* 当日黄金得分获得者：黄色圆圈 + 黄色字体（标在平均得分上） */
-        .gold-mark {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 58px;
-            height: 32px;
-            padding: 0 10px;
-            border-radius: 999px;
-            border: 2px solid var(--gold);
-            color: var(--gold);
-            background: var(--gold-soft);
-            font-weight: 700;
-            line-height: 1;
-            box-shadow: 0 0 12px rgba(240, 165, 0, 0.22);
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
         }
 
         /* ========== Responsive ========== */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .navbar {
                 justify-content: flex-start;
                 padding: 0 60px 0 20px;
@@ -478,41 +285,10 @@
                 display: flex;
             }
 
-            .page-wrapper {
-                padding: 84px 16px 56px;
-            }
-
-            .daily-item {
-                flex-direction: column;
-            }
-
-            .daily-date {
-                flex: none;
-                flex-direction: row;
-                justify-content: flex-start;
-                gap: 8px;
-                padding: 10px 16px;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-                text-align: left;
-            }
-
-            .daily-date-md {
-                font-size: 14px;
-                margin-top: 0;
-            }
-
-            .daily-date-year {
-                font-size: 14px;
-                color: #fff;
-                font-weight: 700;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .nav-links,
-            .daily-item {
-                transition: none;
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
             }
         }
     </style>
@@ -526,12 +302,15 @@
     <nav class="navbar" id="navbar">
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html" class="active">得分</a></li>
+            <li><a href="pubg.html" class="active">首页</a></li>
+            <li><a href="pubg-score.html">得分</a></li>
             <li><a href="pubg-rules.html">规则</a></li>
             <li><a href="pubg-gallery.html">图册</a></li>
             <li><a href="pubg-laws.html">蓝洞定律</a></li>
             <li><a href="pubg-log.html">日志</a></li>
         </ul>
+
+        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>
@@ -540,38 +319,18 @@
         </button>
     </nav>
 
-    <!-- ==================== 页面内容 ==================== -->
-    <main class="page-wrapper">
-        <header class="page-header">
-            <div class="page-badge">PUBG · 每周得分统计</div>
-            <h1>玩家得分统计</h1>
-            <p class="subtitle">当前为 7 名玩家、5 个游戏日的示例排版数据</p>
-        </header>
+    <!-- ==================== 主视觉区 ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-badge">Bearshopen 积分制 · 每周四排 · 实用资料</div>
+        <h1>欢迎来到 <span class="highlight">YzwPUBG</span></h1>
+        <p class="subtitle">
+            Yzw 绝地求生小队每周积分统计与信息中心<br>得分统计 · 积分规则 · 特殊物资点图册 · 蓝洞定律 · 事件日志
+        </p>
 
-        <!-- 总计得分 -->
-        <section class="score-section" aria-labelledby="summaryTitle">
-            <div class="section-head">
-                <h2 class="section-title" id="summaryTitle">总计得分</h2>
-            </div>
-            <div class="score-card">
-                <div class="table-scroll" id="summaryTableWrap"></div>
-            </div>
-        </section>
+        <div class="hero-footer">YzwPUBG 绝地求生小队专区</div>
+    </section>
 
-        <!-- 历史每日得分 -->
-        <section class="score-section" aria-labelledby="historyTitle">
-            <div class="section-head">
-                <h2 class="section-title" id="historyTitle">历史每日得分</h2>
-                <div class="legend">
-                    <span class="legend-dot" aria-hidden="true">11.50</span>
-                    <span>黄色圆圈表示当日平均得分最高（获得黄金得分）</span>
-                </div>
-            </div>
-            <div class="daily-list" id="dailyList"></div>
-        </section>
-    </main>
-
-    <!-- ==================== 脚本与示例数据 ==================== -->
+    <!-- ==================== 脚本 ==================== -->
     <script>
         // ----- 鼠标跟随网格光晕 -----
         document.addEventListener('mousemove', (e) => {
@@ -592,214 +351,6 @@
                 navLinks.classList.remove('open');
             });
         });
-
-        // ----- HTML 转义（防止纯文字被解析为 HTML） -----
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // ==================== 示例得分数据库（离线兜底） ====================
-        // 7 名示例玩家
-        let PLAYERS = [
-            '玩家1',
-            '玩家2',
-            '玩家3',
-            '玩家4',
-            '玩家5',
-            '玩家6',
-            '玩家7'
-        ];
-
-        // 5 个游戏日示例数据（每人每日普通得分均在 50 以内，按当日平均得分最高自动判定黄金得分）
-        let DAILY_SCORES = [
-            {
-                date: '2026-11-29',
-                scores: [38, 26, 44, 19, 31, 14, 27],
-                games:  [4,  3,  4,  3,  4,  2,  3]
-            },
-            {
-                date: '2026-11-22',
-                scores: [45, 33, 21, 29, 18, 36, 24],
-                games:  [4,  4,  3,  3,  2,  4,  3]
-            },
-            {
-                date: '2026-11-15',
-                scores: [22, 41, 30, 17, 39, 25, 16],
-                games:  [3,  4,  4,  2,  3,  3,  2]
-            },
-            {
-                date: '2026-11-08',
-                scores: [34, 28, 19, 46, 23, 31, 20],
-                games:  [4,  3,  3,  4,  3,  4,  2]
-            },
-            {
-                date: '2026-11-01',
-                scores: [29, 15, 42, 24, 35, 18, 33],
-                games:  [3,  2,  4,  3,  4,  2,  3]
-            }
-        ];
-
-        // 格式化日期为年 / 月日
-        function splitDate(isoDate) {
-            const parts = String(isoDate).split('-');
-            if (parts.length !== 3) {
-                return { year: '', md: isoDate };
-            }
-            return {
-                year: parts[0] + '年',
-                md: Number(parts[1]) + '月' + Number(parts[2]) + '日'
-            };
-        }
-
-        // 计算单日各位玩家的平均得分，并找出平均得分最高者（获得黄金得分）
-        function analyzeDay(day) {
-            const averages = PLAYERS.map((_, idx) => {
-                const score = Number(day.scores[idx]) || 0;
-                const games = Number(day.games[idx]) || 0;
-                return games > 0 ? score / games : null;
-            });
-
-            let maxAvg = -Infinity;
-            averages.forEach(avg => {
-                if (avg !== null && avg > maxAvg) {
-                    maxAvg = avg;
-                }
-            });
-
-            const goldWinners = new Set();
-            if (maxAvg > -Infinity) {
-                averages.forEach((avg, idx) => {
-                    if (avg !== null && Math.abs(avg - maxAvg) < 1e-9) {
-                        goldWinners.add(idx);
-                    }
-                });
-            }
-
-            return { averages, goldWinners };
-        }
-
-        // 渲染总计得分表格
-        function renderSummary() {
-            const normalTotals = PLAYERS.map(() => 0);
-            const goldTotals = PLAYERS.map(() => 0);
-
-            DAILY_SCORES.forEach(day => {
-                day.scores.forEach((val, idx) => {
-                    normalTotals[idx] += Number(val) || 0;
-                });
-                const { goldWinners } = analyzeDay(day);
-                goldWinners.forEach(idx => {
-                    goldTotals[idx] += 1;
-                });
-            });
-
-            const headCols = PLAYERS.map(name => `<th>${escapeHTML(name)}</th>`).join('');
-            const normalCells = normalTotals.map(v => `<td>${v}</td>`).join('');
-            const goldCells = goldTotals.map(v => `<td>${v}</td>`).join('');
-
-            document.getElementById('summaryTableWrap').innerHTML = `
-                <table class="score-table" aria-label="总计得分表">
-                    <thead>
-                        <tr>
-                            <th class="col-label">项目</th>
-                            ${headCols}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row" class="col-label">普通得分</th>
-                            ${normalCells}
-                        </tr>
-                        <tr class="row-gold">
-                            <th scope="row" class="col-label">黄金得分</th>
-                            ${goldCells}
-                        </tr>
-                    </tbody>
-                </table>
-            `;
-        }
-
-        // 渲染历史每日得分小表格
-        function renderDaily() {
-            const sortedDays = [...DAILY_SCORES].sort((a, b) => b.date.localeCompare(a.date));
-            const headCols = PLAYERS.map(name => `<th>${escapeHTML(name)}</th>`).join('');
-
-            const html = sortedDays.map(day => {
-                const { year, md } = splitDate(day.date);
-                const { averages, goldWinners } = analyzeDay(day);
-
-                const scoreCells = PLAYERS.map((_, idx) => `<td>${Number(day.scores[idx]) || 0}</td>`).join('');
-                const gamesCells = PLAYERS.map((_, idx) => `<td>${Number(day.games[idx]) || 0}</td>`).join('');
-                const avgCells = averages.map((avg, idx) => {
-                    if (avg === null) {
-                        return '<td>-</td>';
-                    }
-                    const text = avg.toFixed(2);
-                    if (goldWinners.has(idx)) {
-                        return `<td><span class="gold-mark" title="当日平均得分最高（获得黄金得分）">${text}</span></td>`;
-                    }
-                    return `<td>${text}</td>`;
-                }).join('');
-
-                return `
-                    <article class="daily-item" aria-label="${escapeHTML(year + md)}得分记录">
-                        <div class="daily-date">
-                            <span class="daily-date-year">${escapeHTML(year)}</span>
-                            <span class="daily-date-md">${escapeHTML(md)}</span>
-                        </div>
-                        <div class="daily-table-wrap">
-                            <table class="daily-table">
-                                <thead>
-                                    <tr>
-                                        <th class="col-label">项目</th>
-                                        ${headCols}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <th scope="row" class="col-label">当日得分</th>
-                                        ${scoreCells}
-                                    </tr>
-                                    <tr class="row-games">
-                                        <th scope="row" class="col-label">游戏局数</th>
-                                        ${gamesCells}
-                                    </tr>
-                                    <tr class="row-avg">
-                                        <th scope="row" class="col-label">平均得分</th>
-                                        ${avgCells}
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            document.getElementById('dailyList').innerHTML = html;
-        }
-
-        renderSummary();
-        renderDaily();
-
-        // 优先从服务器 data/pubg-data.json 读取最新数据（本地 file:// 打开失败时保留内置兜底数据）
-        if (typeof fetch === 'function') {
-            fetch('data/pubg-data.json?t=' + Date.now(), { cache: 'no-store' })
-                .then(res => (res.ok ? res.json() : null))
-                .then(data => {
-                    if (data && data.scores && Array.isArray(data.scores.players) && Array.isArray(data.scores.daily)) {
-                        PLAYERS = data.scores.players;
-                        DAILY_SCORES = data.scores.daily;
-                        renderSummary();
-                        renderDaily();
-                    }
-                })
-                .catch(() => {});
-        }
     </script>
 </body>
 </html>
