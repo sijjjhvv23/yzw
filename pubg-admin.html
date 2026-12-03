@@ -1417,6 +1417,7 @@
 
                 if (kind === 'custom') {
                     const entries = Array.isArray(rec.entries) ? rec.entries : [];
+                    const tagVal = ['reward', 'challenge', 'fix'].includes(rec.tag) ? rec.tag : 'reward';
                     const rowsHtml = entries.map((entry, eIdx) => {
                         const options = state.scores.players.map((pName, pIdx) => `
                             <option value="${pIdx}"${Number(entry.playerIdx) === pIdx ? ' selected' : ''}>${escapeHTML(pName)}</option>
@@ -1438,6 +1439,11 @@
                             <div class="day-head">
                                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                                     <span class="rec-badge rec-badge-custom">自定义得分</span>
+                                    <select data-custom-tag="${rIdx}" aria-label="前台显示标签" style="width: auto; min-width: 112px;">
+                                        <option value="reward"${tagVal === 'reward' ? ' selected' : ''}>奖惩</option>
+                                        <option value="challenge"${tagVal === 'challenge' ? ' selected' : ''}>挑战赛</option>
+                                        <option value="fix"${tagVal === 'fix' ? ' selected' : ''}>修补</option>
+                                    </select>
                                     <input type="date" class="day-date-input" value="${escapeHTML(rec.date || '')}" data-day-date="${rIdx}">
                                 </div>
                                 <div style="display:flex; gap:8px;">
@@ -1445,7 +1451,7 @@
                                     <button type="button" class="btn btn-danger btn-sm" data-del-day="${rIdx}">删除记录</button>
                                 </div>
                             </div>
-                            <p class="panel-hint" style="margin-bottom:10px;">正数表示加分（前台绿字），负数表示扣分（前台红字）。</p>
+                            <p class="panel-hint" style="margin-bottom:10px;">正数表示加分（前台绿字），负数表示扣分（前台红字）；前台将显示上方所选标签（奖惩 / 挑战赛 / 修补）。</p>
                             ${rowsHtml}
                         </div>
                     `;
@@ -1515,6 +1521,7 @@
             const today = new Date().toISOString().slice(0, 10);
             records.unshift({
                 type: 'custom',
+                tag: 'reward',
                 date: today,
                 entries: [{ playerIdx: 0, delta: 0, reason: '' }]
             });
@@ -1593,6 +1600,12 @@
                 if (!Array.isArray(records[recIndex][field])) records[recIndex][field] = state.scores.players.map(() => 0);
                 records[recIndex][field][Number(pIdx)] = Number(e.target.value) || 0;
                 updateDayAverageRow(recIndex);
+                setDirty(true);
+                return;
+            }
+            const customTag = e.target.getAttribute('data-custom-tag');
+            if (customTag !== null) {
+                records[Number(customTag)].tag = e.target.value;
                 setDirty(true);
                 return;
             }

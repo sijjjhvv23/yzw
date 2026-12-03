@@ -507,10 +507,23 @@
             border: 1px solid var(--gold-border);
         }
 
-        .kind-pill-custom {
+        .kind-pill-custom,
+        .kind-pill-reward {
             color: var(--green);
             background: var(--green-soft);
             border: 1px solid var(--green-border);
+        }
+
+        .kind-pill-challenge {
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+        }
+
+        .kind-pill-fix {
+            color: var(--blue);
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-border);
         }
 
         .kind-pill-settlement {
@@ -931,6 +944,11 @@
         ];
 
         const TYPE_ORDER = { classic: 0, custom: 1, settlement: 2 };
+        const CUSTOM_TAG_MAP = {
+            reward:    { label: '奖惩',   cls: 'kind-pill-reward' },
+            challenge: { label: '挑战赛', cls: 'kind-pill-challenge' },
+            fix:       { label: '修补',   cls: 'kind-pill-fix' }
+        };
 
         let PLAYERS = [];
         let SCORE_RECORDS = [];
@@ -1221,6 +1239,7 @@
                 if (rec.type === 'custom') {
                     const entries = rec._entries || [];
                     const allNeg = entries.length > 0 && entries.every(e => (Number(e.delta) || 0) < 0);
+                    const tagInfo = CUSTOM_TAG_MAP[rec.tag] || CUSTOM_TAG_MAP.reward;
                     const linesHtml = entries.length > 0 ? entries.map(entry => {
                         const idx = getPlayerIndex(entry);
                         const playerName = idx >= 0 ? PLAYERS[idx] : (entry.playerName || '未知玩家');
@@ -1238,13 +1257,13 @@
                     }).join('') : '<li class="record-subtitle">暂无明细</li>';
 
                     return `
-                        <article class="timeline-item ${allNeg ? 'kind-custom-neg' : 'kind-custom'}" aria-label="${escapeHTML(year + md)} 自定义得分记录">
+                        <article class="timeline-item ${allNeg ? 'kind-custom-neg' : 'kind-custom'}" aria-label="${escapeHTML(year + md + ' ' + tagInfo.label)}记录">
                             ${dateHtml}
                             <div class="timeline-axis" aria-hidden="true"><span class="timeline-dot"></span></div>
                             <div class="timeline-content">
                                 <div class="record-card text-record-card">
                                     <div class="record-header">
-                                        <span class="kind-pill kind-pill-custom">自定义得分</span>
+                                        <span class="kind-pill ${tagInfo.cls}">${escapeHTML(tagInfo.label)}</span>
                                     </div>
                                     <ul class="custom-list">${linesHtml}</ul>
                                 </div>
