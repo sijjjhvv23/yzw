@@ -257,6 +257,22 @@
             color: var(--text-muted);
         }
 
+        .summary-since {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            border-radius: 999px;
+            padding: 2px 10px;
+            letter-spacing: 0.4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .summary-since:empty {
+            display: none;
+        }
+
         .legend {
             display: inline-flex;
             align-items: center;
@@ -855,7 +871,7 @@
         <!-- 总计得分（当前剩余积分） -->
         <section class="score-section" aria-labelledby="summaryTitle">
             <div class="section-head">
-                <h2 class="section-title" id="summaryTitle">总计得分</h2>
+                <h2 class="section-title" id="summaryTitle">总计得分<span class="summary-since" id="summarySince"></span></h2>
                 <span class="section-note" id="summaryNote">当前各玩家仍剩余的积分</span>
             </div>
             <div class="score-card">
@@ -1078,6 +1094,14 @@
             document.getElementById('recordsTimeline').innerHTML = '';
         }
 
+        // 计算上次积分清算之后一天的日期（UTC 计算避免时区偏移与跨月/跨年误差）
+        function getNextDayText(isoDate) {
+            const parts = String(isoDate || '').split('-').map(Number);
+            if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return '';
+            const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1));
+            return `${dt.getUTCFullYear()}年${dt.getUTCMonth() + 1}月${dt.getUTCDate()}日`;
+        }
+
         function renderAll() {
             if (PLAYERS.length === 0) {
                 renderEmptyState('暂无得分数据');
@@ -1087,10 +1111,16 @@
             const ledger = computeLedger();
 
             // 1. 渲染顶部总计得分（当前剩余积分）
+            const sinceEl = document.getElementById('summarySince');
             const noteEl = document.getElementById('summaryNote');
-            noteEl.textContent = ledger.lastSettlementDate
-                ? `当前剩余积分（自 ${ledger.lastSettlementDate} 积分清算后重新累计）`
-                : '当前各玩家仍剩余的积分';
+            const nextDay = ledger.lastSettlementDate ? getNextDayText(ledger.lastSettlementDate) : '';
+            if (nextDay) {
+                sinceEl.textContent = `${nextDay}起`;
+                noteEl.textContent = `上次清算后自 ${nextDay} 起累计的剩余积分`;
+            } else {
+                sinceEl.textContent = '';
+                noteEl.textContent = '当前各玩家仍剩余的积分';
+            }
 
             const headCols = PLAYERS.map(name => `<th>${escapeHTML(name)}</th>`).join('');
             const normalCells = ledger.remainingNormal.map(v => `<td>${v}</td>`).join('');
