@@ -1102,6 +1102,7 @@
                 remainingNormal: runningNormal,
                 remainingGold: runningGold,
                 lastSettlementDate,
+                firstRecordDate: chronological.length > 0 ? (chronological[0].date || '') : '',
                 displayRecords: enriched.reverse()
             };
         }
@@ -1110,6 +1111,12 @@
             const msgHtml = `<p style="padding: 28px 24px; text-align: center; color: var(--text-muted); font-size: 14px;">${escapeHTML(message)}</p>`;
             document.getElementById('summaryTableWrap').innerHTML = msgHtml;
             document.getElementById('recordsTimeline').innerHTML = '';
+        }
+
+        function formatDateCN(isoDate) {
+            const parts = String(isoDate || '').split('-').map(Number);
+            if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return '';
+            return `${parts[0]}年${parts[1]}月${parts[2]}日`;
         }
 
         // 计算上次积分清算之后一天的日期（UTC 计算避免时区偏移与跨月/跨年误差）
@@ -1131,10 +1138,14 @@
             // 1. 渲染顶部总计得分（当前剩余积分）
             const sinceEl = document.getElementById('summarySince');
             const noteEl = document.getElementById('summaryNote');
-            const nextDay = ledger.lastSettlementDate ? getNextDayText(ledger.lastSettlementDate) : '';
-            if (nextDay) {
-                sinceEl.textContent = `${nextDay}起`;
-                noteEl.textContent = `上次清算后自 ${nextDay} 起累计的剩余积分`;
+            const startDate = ledger.lastSettlementDate
+                ? getNextDayText(ledger.lastSettlementDate)
+                : formatDateCN(ledger.firstRecordDate);
+            if (startDate) {
+                sinceEl.textContent = `${startDate}起`;
+                noteEl.textContent = ledger.lastSettlementDate
+                    ? `上次清算后自 ${startDate} 起累计的剩余积分`
+                    : `自 ${startDate} 起累计的当前剩余积分`;
             } else {
                 sinceEl.textContent = '';
                 noteEl.textContent = '当前各玩家仍剩余的积分';
