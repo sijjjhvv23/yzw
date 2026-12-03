@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T16:02:32.215Z",
+  "updatedAt": "2026-12-03T16:07:44.054Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -99,6 +99,28 @@
     "records": [
       {
         "type": "custom",
+        "date": "2026-10-25",
+        "entries": [
+          {
+            "playerIdx": 4,
+            "delta": -2,
+            "reason": "恶意伤害队友"
+          }
+        ]
+      },
+      {
+        "type": "custom",
+        "date": "2026-11-01",
+        "entries": [
+          {
+            "playerIdx": 2,
+            "delta": 3,
+            "reason": "复活三名队友"
+          }
+        ]
+      },
+      {
+        "type": "custom",
         "date": "2026-12-03",
         "entries": [
           {
@@ -108,7 +130,7 @@
           },
           {
             "playerIdx": 2,
-            "delta": 43,
+            "delta": 40,
             "reason": "补分"
           },
           {
@@ -118,7 +140,7 @@
           },
           {
             "playerIdx": 4,
-            "delta": 66,
+            "delta": 68,
             "reason": "补分"
           },
           {
