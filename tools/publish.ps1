@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $repoRoot
 
-$jsonPath = 'data/pubg-data.json'
+$protectedJsonPaths = @('data/pubg-data.json', 'data/mc-news.json')
 
 function Invoke-Git {
     param([Parameter(Mandatory = $true)][string[]]$ArgsList)
@@ -35,11 +35,24 @@ if (-not (Test-Path -LiteralPath (Join-Path $repoRoot '.git'))) {
 $branch = (& git rev-parse --abbrev-ref HEAD 2>$null).Trim()
 if (-not $branch) { $branch = 'main' }
 
-# 1. 检查本地是否改动了 data/pubg-data.json，防止误覆盖线上后台数据
-$jsonStatus = (& git status --porcelain -- $jsonPath)
-if ($jsonStatus) {
-    Write-Host "检测到本地 $jsonPath 存在未提交改动：" -ForegroundColor Yellow
-    Write-Host "  $jsonStatus" -ForegroundColor Yellow
+# 1. 检查本地是否改动了已跟踪的线上后台 JSON（pubg-data.json / mc-news.json），防止误覆盖线上数据
+$modifiedTrackedJson = @()
+foreach ($jsonPath in $protectedJsonPaths) {
+    $trackedList = (& git ls-files -- $jsonPath)
+    $isTracked = ($null -ne $trackedList -and ($trackedList | Out-String).Trim() -ne '')
+    if ($isTracked) {
+        $st = (& git status --porcelain -- $jsonPath)
+        if ($st) {
+            $modifiedTrackedJson += $jsonPath
+        }
+    }
+}
+
+if ($modifiedTrackedJson.Count -gt 0) {
+    Write-Host '检测到以下已跟踪线上数据文件存在本地未提交改动：' -ForegroundColor Yellow
+    foreach ($p in $modifiedTrackedJson) {
+        Write-Host "  $p" -ForegroundColor Yellow
+    }
 
     $choice = 'Y'
     if ($KeepLocalJson) {
@@ -55,14 +68,16 @@ if ($jsonStatus) {
         Write-Host '已取消发布，未做任何更改。' -ForegroundColor Yellow
         exit 0
     } elseif ($choice -eq 'K') {
-        Write-Host "将保留本地 $jsonPath 的修改参与本次提交。" -ForegroundColor Yellow
+        Write-Host "将保留上述 JSON 修改参与本次提交。" -ForegroundColor Yellow
     } else {
-        if ($DryRun) {
-            Write-Host "[DryRun] 将还原本地 $jsonPath 到 HEAD" -ForegroundColor DarkGray
-        } else {
-            & git reset HEAD -- $jsonPath *> $null
-            Invoke-Git @('checkout', 'HEAD', '--', $jsonPath)
-            Write-Host "已还原本地 $jsonPath，确保不会覆盖线上数据。" -ForegroundColor Green
+        foreach ($p in $modifiedTrackedJson) {
+            if ($DryRun) {
+                Write-Host "[DryRun] 将还原本地 $p 到 HEAD" -ForegroundColor DarkGray
+            } else {
+                & git reset HEAD -- $p *> $null
+                Invoke-Git @('checkout', 'HEAD', '--', $p)
+                Write-Host "已还原本地 $p，确保不会覆盖线上数据。" -ForegroundColor Green
+            }
         }
     }
     Write-Host ''
@@ -122,7 +137,7 @@ if ($DryRun) {
     exit 0
 }
 
-# 3. 拉取 GitHub 最新提交（包含后台在线修改的 pubg-data.json）并将本地网页提交变基到其后
+# 3. 拉取 GitHub 最新提交（包含后台在线修改的 JSON 数据）并将本地网页提交变基到其后
 Write-Host "正在同步 GitHub 远端最新记录 (origin/$branch)..." -ForegroundColor Cyan
 & git pull --rebase origin $branch
 if ($LASTEXITCODE -ne 0) {

@@ -115,6 +115,33 @@
             background: rgba(78, 204, 163, 0.1);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--accent);
+            border-color: rgba(78, 204, 163, 0.42);
+            background: rgba(78, 204, 163, 0.12);
+        }
+
         /* ========== Dropdown Menu ========== */
         .nav-dropdown {
             position: relative;
@@ -311,6 +338,7 @@
 
         .article-body p {
             margin-bottom: 18px;
+            white-space: pre-line;
         }
 
         .article-body h3 {
@@ -344,6 +372,18 @@
         }
 
         /* ========== Responsive ========== */
+        @media (max-width: 960px) and (min-width: 769px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 118px 0 20px;
+            }
+
+            .nav-links a {
+                padding: 8px 11px;
+                font-size: 14px;
+            }
+        }
+
         @media (max-width: 768px) {
             .navbar {
                 justify-content: flex-start;
@@ -381,6 +421,12 @@
 
             .dropdown-menu {
                 display: none !important;
+            }
+
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
             }
 
             .page-content {
@@ -421,6 +467,8 @@
             <li><a href="faq.html">常见问题</a></li>
         </ul>
 
+        <a href="mc-admin.html" class="nav-admin">管理后台</a>
+
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>
             <span></span>
@@ -445,6 +493,16 @@
             document.body.style.setProperty('--mouse-x', e.clientX + 'px');
             document.body.style.setProperty('--mouse-y', e.clientY + 'px');
         });
+
+        // 本地 file:// 预览云端新上传图片时的回退加载
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            const src = img.getAttribute('src') || '';
+            if (img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..') || !src.startsWith('images/')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/' + src;
+        }, true);
 
         // ===== 新闻数据库 =====
         // 每条新闻的正文使用实例文本（非真实服务器信息）
@@ -572,68 +630,115 @@
             const params = new URLSearchParams(window.location.search);
             const newsId = parseInt(params.get('id'), 10);
             const container = document.getElementById('pageContent');
-            const news = NEWS_DATA[newsId];
 
-            // 更新页面标题
-            if (news) {
-                document.title = news.title + ' - YzwCraft';
+            function renderArticle(news, showNotFound = true) {
+                if (news) {
+                    document.title = news.title + ' - YzwCraft';
+                }
+
+                if (!news) {
+                    if (!showNotFound) {
+                        container.innerHTML = `
+                            <div class="not-found">
+                                <div class="nf-desc">正在加载新闻内容...</div>
+                            </div>`;
+                        return;
+                    }
+                    container.innerHTML = `
+                        <div class="not-found">
+                            <div class="nf-title">新闻未找到</div>
+                            <div class="nf-desc">未找到编号为 ${newsId || '未知'} 的新闻，请检查链接是否正确。</div>
+                            <a href="news.html" class="back-link">返回新闻列表</a>
+                        </div>`;
+                    return;
+                }
+
+                const typeClass = {
+                    maintenance: 'type-maintenance',
+                    event: 'type-event',
+                    achievement: 'type-achievement'
+                }[news.type] || '';
+
+                const typeBadge = `
+                    <span class="type-icon ${typeClass}">
+                        <span class="icon-slot"></span> ${escapeHTML(news.typeLabel)}
+                    </span>`;
+
+                const showCover = news.showCoverInDetail !== false && Boolean(news.titleImage);
+
+                const contentHTML = (news.content || []).map(block => {
+                    if (block.tag === 'h3') {
+                        return `<h3>${escapeHTML(block.text)}</h3>`;
+                    }
+                    if (block.tag === 'img') {
+                        return `
+                        <div class="content-image-wrapper">
+                            <img src="${escapeHTML(block.src)}" alt="${escapeHTML(block.caption || '')}" loading="lazy" decoding="async">
+                            ${block.caption ? `<p class="content-image-caption">${escapeHTML(block.caption)}</p>` : ''}
+                        </div>`;
+                    }
+                    return `<p>${escapeHTML(block.text)}</p>`;
+                }).join('\n');
+
+                container.innerHTML = `
+                    <a href="news.html" class="back-link">-- 返回新闻列表</a>
+
+                    <div class="article-header">
+                        <div class="article-meta">
+                            <span class="article-date">${escapeHTML(news.date)}</span>
+                            ${typeBadge}
+                        </div>
+                        <h1 class="article-title">${escapeHTML(news.title)}</h1>
+                        ${news.author ? `<p class="article-author">作者：${escapeHTML(news.author)}</p>` : ''}
+                    </div>
+
+                    ${showCover ? `<img class="article-image" src="${escapeHTML(news.titleImage)}" alt="${escapeHTML(news.title)}" decoding="async">` : ''}
+
+                    <div class="article-body">
+                        ${contentHTML}
+                    </div>`;
             }
 
-            if (!news) {
-                // 新闻不存在
-                container.innerHTML = `
-                    <div class="not-found">
-                        <div class="nf-title">新闻未找到</div>
-                        <div class="nf-desc">未找到编号为 ${newsId || '未知'} 的新闻，请检查链接是否正确。</div>
-                        <a href="news.html" class="back-link">返回新闻列表</a>
-                    </div>`;
+            const canFetchRemote = typeof fetch === 'function'
+                && window.location
+                && ['http:', 'https:', 'file:'].includes(window.location.protocol);
+
+            if (!canFetchRemote) {
+                renderArticle(NEWS_DATA[newsId], true);
                 return;
             }
 
-            // 类型标签 HTML
-            const typeClass = {
-                maintenance: 'type-maintenance',
-                event: 'type-event',
-                achievement: 'type-achievement'
-            }[news.type] || '';
+            if (NEWS_DATA[newsId]) {
+                renderArticle(NEWS_DATA[newsId], true);
+            } else {
+                renderArticle(null, false);
+            }
 
-            const typeBadge = `
-                <span class="type-icon ${typeClass}">
-                    <span class="icon-slot"></span> ${news.typeLabel}
-                </span>`;
+            const remoteUrls = [
+                'https://ojolm.icu/data/mc-news.json',
+                'https://sijjjhvv23.github.io/yzw/data/mc-news.json',
+                'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-news.json'
+            ];
+            const urls = window.location.protocol === 'file:' ? remoteUrls : ['data/mc-news.json', ...remoteUrls];
 
-            // 正文 HTML
-            const contentHTML = news.content.map(block => {
-                if (block.tag === 'h3') {
-                    return `<h3>${escapeHTML(block.text)}</h3>`;
+            (async function syncLiveDetail() {
+                for (const base of urls) {
+                    try {
+                        const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data && Array.isArray(data.articles)) {
+                                const liveNews = data.articles.find(item => Number(item.id) === newsId);
+                                renderArticle(liveNews || NEWS_DATA[newsId], true);
+                                return;
+                            }
+                        }
+                    } catch (_) {}
                 }
-                if (block.tag === 'img') {
-                    return `
-                    <div class="content-image-wrapper">
-                        <img src="${escapeHTML(block.src)}" alt="${escapeHTML(block.caption || '')}" loading="lazy" decoding="async">
-                        ${block.caption ? `<p class="content-image-caption">${escapeHTML(block.caption)}</p>` : ''}
-                    </div>`;
+                if (!NEWS_DATA[newsId]) {
+                    renderArticle(null, true);
                 }
-                return `<p>${escapeHTML(block.text)}</p>`;
-            }).join('\n');
-
-            container.innerHTML = `
-                <a href="news.html" class="back-link">-- 返回新闻列表</a>
-
-                <div class="article-header">
-                    <div class="article-meta">
-                        <span class="article-date">${news.date}</span>
-                        ${typeBadge}
-                    </div>
-                    <h1 class="article-title">${escapeHTML(news.title)}</h1>
-                    ${news.author ? `<p class="article-author">作者：${escapeHTML(news.author)}</p>` : ''}
-                </div>
-
-                ${news.titleImage ? `<img class="article-image" src="${escapeHTML(news.titleImage)}" alt="${escapeHTML(news.title)}" decoding="async">` : ''}
-
-                <div class="article-body">
-                    ${contentHTML}
-                </div>`;
+            })();
         })();
     </script>
 

@@ -115,6 +115,33 @@
             background: rgba(78, 204, 163, 0.1);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--accent);
+            border-color: rgba(78, 204, 163, 0.42);
+            background: rgba(78, 204, 163, 0.12);
+        }
+
         /* ========== Dropdown Menu ========== */
         .nav-dropdown {
             position: relative;
@@ -395,6 +422,18 @@
             }
         }
 
+        @media (max-width: 960px) and (min-width: 769px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 118px 0 20px;
+            }
+
+            .nav-links a {
+                padding: 8px 11px;
+                font-size: 14px;
+            }
+        }
+
         @media (max-width: 768px) {
             .navbar {
                 justify-content: flex-start;
@@ -432,6 +471,12 @@
 
             .dropdown-menu {
                 display: none !important;
+            }
+
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
             }
 
             .page-content {
@@ -485,6 +530,8 @@
             <li><a href="gallery.html">图册</a></li>
             <li><a href="faq.html">常见问题</a></li>
         </ul>
+
+        <a href="mc-admin.html" class="nav-admin">管理后台</a>
 
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>
@@ -546,16 +593,19 @@
             return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         }
         function buildCard(n, lazy = false) {
+            const mediaHTML = n.titleImage
+                ? `<img class="news-image" src="${escapeHTML(n.titleImage)}" alt="${escapeHTML(n.title)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`
+                : `<div class="news-image news-image-placeholder">暂无封面</div>`;
             return `
             <article class="news-card" data-news-id="${n.id}">
                 <a href="news-detail.html?id=${n.id}" class="news-image-link">
-                    <img class="news-image" src="${escapeHTML(n.titleImage)}" alt="${escapeHTML(n.title)}"${lazy ? ' loading="lazy"' : ''} decoding="async">
+                    ${mediaHTML}
                 </a>
                 <div class="news-body">
                     <div class="news-meta">
-                        <span class="news-date">${n.date}</span>
-                        <span class="type-icon ${TYPE_CLASS[n.type]}">
-                            <span class="icon-slot"></span> ${n.typeLabel}
+                        <span class="news-date">${escapeHTML(n.date)}</span>
+                        <span class="type-icon ${TYPE_CLASS[n.type] || 'type-achievement'}">
+                            <span class="icon-slot"></span> ${escapeHTML(n.typeLabel)}
                         </span>
                     </div>
                     <h2 class="news-title">${escapeHTML(n.title)}</h2>
@@ -564,17 +614,54 @@
             </article>`;
         }
 
-        // ===== 渲染 =====
-        (function render() {
-            const featured = NEWS_LIST.slice(0, 2);
-            const rest = NEWS_LIST.slice(2);
+        const REMOTE_NEWS_URLS = [
+            'https://ojolm.icu/data/mc-news.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-news.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-news.json'
+        ];
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG' || !img.classList.contains('news-image')) return;
+            const src = img.getAttribute('src') || '';
+            if (img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = RAW_ASSET_PREFIX + src.replace(/^\/+/, '');
+        }, true);
+
+        function renderNewsList(sourceList) {
+            const list = Array.isArray(sourceList) ? sourceList.slice() : [];
+            list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+            const featured = list.slice(0, 2);
+            const rest = list.slice(2);
 
             document.getElementById('newsFeatured').innerHTML = featured.map(n => buildCard(n, false)).join('');
             document.getElementById('newsGrid').innerHTML = rest.map(n => buildCard(n, true)).join('');
 
             // 无更多新闻时隐藏分割线
-            if (rest.length === 0) {
-                document.getElementById('sectionDivider').style.display = 'none';
+            document.getElementById('sectionDivider').style.display = rest.length === 0 ? 'none' : '';
+        }
+
+        // ===== 渲染 =====
+        renderNewsList(NEWS_LIST);
+
+        (async function syncLiveNews() {
+            if (typeof fetch !== 'function' || !window.location) return;
+            const proto = window.location.protocol;
+            if (!['http:', 'https:', 'file:'].includes(proto)) return;
+            const urls = proto === 'file:' ? REMOTE_NEWS_URLS : ['data/mc-news.json', ...REMOTE_NEWS_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.articles)) {
+                            renderNewsList(data.articles);
+                            return;
+                        }
+                    }
+                } catch (_) {}
             }
         })();
 

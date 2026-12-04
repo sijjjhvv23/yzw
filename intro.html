@@ -112,6 +112,33 @@
             background: rgba(78, 204, 163, 0.1);
         }
 
+        /* 右上角管理员入口按钮 */
+        .nav-admin {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .nav-admin:hover {
+            color: var(--accent);
+            border-color: rgba(78, 204, 163, 0.42);
+            background: rgba(78, 204, 163, 0.12);
+        }
+
         /* ========== Dropdown Menu ========== */
         .nav-dropdown {
             position: relative;
@@ -334,6 +361,18 @@
         }
 
         /* 导航栏移动端 */
+        @media (max-width: 960px) and (min-width: 769px) {
+            .navbar {
+                justify-content: flex-start;
+                padding: 0 118px 0 20px;
+            }
+
+            .nav-links > li > a {
+                padding: 8px 11px;
+                font-size: 14px;
+            }
+        }
+
         @media (max-width: 768px) {
             .navbar {
                 justify-content: flex-start;
@@ -372,6 +411,12 @@
             .dropdown-menu {
                 display: none !important;
             }
+
+            .nav-admin {
+                right: 68px;
+                padding: 5px 10px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -402,6 +447,8 @@
             <li><a href="gallery.html">图册</a></li>
             <li><a href="faq.html">常见问题</a></li>
         </ul>
+
+        <a href="mc-admin.html" class="nav-admin">管理后台</a>
 
         <button class="hamburger" id="hamburger" aria-label="菜单">
             <span></span>

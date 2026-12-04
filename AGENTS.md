@@ -12,7 +12,7 @@
 
 YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部内联在每个 .html 内，无框架、无构建工具、无 npm。浏览器直接打开 .html 即可预览，无需本地服务器。
 
-托管于 GitHub Pages（`sijjjhvv23/yzw`）。本地修改网页后可通过 `tools/publish.cmd`（调用 `tools/publish.ps1`）一键安全发布：脚本会自动保护线上后台提交的 `data/pubg-data.json`（先丢弃本地对该 JSON 的误改并执行 `git pull --rebase` 再推送，绝不使用 `--force`）。
+托管于 GitHub Pages（`sijjjhvv23/yzw`）。本地修改网页后可通过 `tools/publish.cmd`（调用 `tools/publish.ps1`）一键安全发布：脚本会自动保护线上后台提交的 `data/pubg-data.json` 与 `data/mc-news.json`（先丢弃本地对已跟踪 JSON 的误改并执行 `git pull --rebase` 再推送，绝不使用 `--force`）。
 
 ## 文件清单与状态
 
@@ -28,8 +28,10 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | pubg-log.html | 完成 | PUBG 区“日志”页面（纵向纯文字卡片，读取 data/pubg-data.json，支持详情弹窗） |
 | pubg-admin.html | 完成 | PUBG 区独立管理后台（PUBG 各页顶栏右上角提供入口）：管理员密码登录，统一编辑得分/日志/蓝洞定律/规则，支持 GitHub API 在线直推与 JSON 导入导出 |
 | data/pubg-data.json | 数据 | PUBG 区统一数据源（得分、日志、蓝洞定律、规则），供四个 PUBG 前台页面实时读取 |
-| news.html | 完成 | 新闻列表，数据驱动（NEWS_LIST 数组，script 内"新闻数据库"注释处） |
-| news-detail.html | 完成 | 新闻详情，数据驱动（NEWS_DATA 对象，按 URL 的 id 参数渲染） |
+| news.html | 完成 | 新闻列表，内联 NEWS_LIST 兜底并自动读取 `data/mc-news.json` |
+| news-detail.html | 完成 | 新闻详情，内联 NEWS_DATA 兜底并自动读取 `data/mc-news.json` |
+| mc-admin.html | 完成 | MC 区新闻管理后台（MC 各页顶栏右上角提供入口）：管理员密码登录，创建/编辑/排序新闻，支持段落/小标题/多图（含自动压缩与图注）自由混排、原版实时预览、GitHub API 在线直推与 JSON 导入导出 |
+| data/mc-news.json | 数据 | MC 区新闻统一数据源，供 news.html 与 news-detail.html 实时读取 |
 | intro.html | 完成 | 介绍总览，6 张卡片链接到尚未创建的子页 |
 | map.html | 完成 | 地图室：实时地图区块 + 3 张导览图，各带"下载原图"按钮 |
 | faq.html | 完成 | 分类手风琴 FAQ（.faq-category > .faq-item，点击展开） |
@@ -38,7 +40,7 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | news-old.html | 废弃 | 旧版静态新闻页，已被 news.html + news-detail.html 取代，勿修改 |
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
 | docs/news1.md ~ news5.md | 源稿 | 5 条已发布新闻的原始 markdown |
-| tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json` 不被本地覆盖） |
+| tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json` 与 `data/mc-news.json` 不被本地覆盖） |
 | images/ | 资源 | icons/ intro/ maps/ news/ pubg/ 五个子目录 |
 
 **死链**：intro.html 及所有 MC 页面导航下拉菜单指向的 intro-industry.html、intro-build.html、intro-transport.html、intro-region.html、intro-plugin.html、intro-culture.html 六个文件**尚未创建**。
@@ -52,7 +54,7 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 
 ## 导航
 
-MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻·介绍·地图室·历史·图册·常见问题。每个 HTML 各自内联一份完整导航（没有共享组件）。**新增页面时必须同步修改所有文件中 .nav-links 的 href 和 class="active"**。
+MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻·介绍·地图室·历史·图册·常见问题，并在 MC 各页顶栏右上角提供 `.nav-admin` 管理后台入口（指向 `mc-admin.html`）。每个 HTML 各自内联一份完整导航（没有共享组件）。**新增页面时必须同步修改所有文件中 .nav-links 的 href 和 class="active"**。
 
 "介绍"在桌面端有悬停下拉菜单（6 子项，即未创建的 intro-*.html），移动端隐藏（dropdown-menu 设 display:none!important）。
 
@@ -87,7 +89,7 @@ MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻�
 
 ## 新闻体系（高频任务）
 
-新闻采用数据驱动：news.html 的 NEWS_LIST 数组存列表元数据，news-detail.html 的 NEWS_DATA 对象存正文（content 数组，支持 h3 / p / img 三种 tag，img 可带可选 caption）。列表按日期自动降序排列，前 2 条作为 feature 卡展示。
+新闻优先通过 MC 新闻管理后台（`mc-admin.html`）读写 `data/mc-news.json`：支持新增与编辑任意排版的新闻（日期、类型、作者、封面大图与详情页显示开关，以及 `p` 段落 / `h3` 小标题 / `img` 插图与图注的自由混排）。列表页 `news.html` 与详情页 `news-detail.html` 仍保留内联 `NEWS_LIST` / `NEWS_DATA` 作为首屏瞬时兜底与 `tools/news-editor.html` 兼容，加载后会自动从 `data/mc-news.json` 同步最新新闻。列表按日期自动降序排列，前 2 条作为 feature 卡展示。
 
 添加新闻的标准流程见 docs/how-to-add-news.md（若导入未生效请直接阅读该文件），要点：md 源稿存 docs/、图片存 images/news/、两处数据结构的 id 必须一致。
 

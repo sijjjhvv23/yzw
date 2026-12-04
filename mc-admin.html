@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻管理后台 - YzwCraft</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-nav: rgba(15, 15, 30, 0.96);
+            --bg-card: #16213e;
+            --bg-input: #0f172a;
+            --accent: #4ecca3;
+            --accent-hover: #3db88e;
+            --accent-soft: rgba(78, 204, 163, 0.14);
+            --accent-border: rgba(78, 204, 163, 0.42);
+            --gold: #f0a500;
+            --gold-soft: rgba(240, 165, 0, 0.14);
+            --gold-border: rgba(240, 165, 0, 0.42);
+            --danger: #e94560;
+            --danger-soft: rgba(233, 69, 96, 0.14);
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== 鼠标跟随网格光晕 ========== */
+        .grid-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(78, 204, 163, 0.28) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(78, 204, 163, 0.28) 1px, transparent 1px);
+            background-size: 32px 32px;
+            -webkit-mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(
+                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                black 0%,
+                transparent 70%
+            );
+        }
+
+        /* ========== Login Gate ========== */
+        .login-screen {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 1px solid var(--accent-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: rgba(78, 204, 163, 0.08);
+        }
+
+        .login-card h1 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .login-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+            line-height: 1.65;
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: 13px;
+            min-height: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* ========== Buttons ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0e1824;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #141422;
+        }
+
+        .btn-gold:hover {
+            background: #ffbc2c;
+            border-color: #ffbc2c;
+        }
+
+        .btn-danger {
+            color: #ff7b91;
+            border-color: rgba(233, 69, 96, 0.35);
+            background: var(--danger-soft);
+        }
+
+        .btn-danger:hover {
+            background: rgba(233, 69, 96, 0.24);
+            border-color: var(--danger);
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 13px;
+        }
+
+        .btn-xs {
+            padding: 4px 9px;
+            font-size: 12px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .login-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .link-subtle {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .link-subtle:hover {
+            color: #fff;
+            border-bottom-color: var(--accent);
+        }
+
+        /* ========== Admin Header & Toolbar ========== */
+        .admin-app {
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+
+        .topbar-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar-brand h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .status-pill {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+        }
+
+        .status-pill.dirty {
+            background: var(--gold-soft);
+            color: var(--gold);
+            border-color: var(--gold-border);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* ========== Main Admin Layout ========== */
+        .admin-main {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 24px 24px 80px;
+        }
+
+        .toast {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid var(--accent-border);
+            background: rgba(78, 204, 163, 0.12);
+            color: #d8fff2;
+        }
+
+        .toast.error {
+            background: var(--danger-soft);
+            border-color: rgba(233, 69, 96, 0.45);
+            color: #ffd0d8;
+        }
+
+        .toast a {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* ========== Tabs ========== */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-color: var(--accent-border);
+        }
+
+        /* ========== Cards & Panels ========== */
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .panel-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        /* ========== News Article List ========== */
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .article-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.65);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .article-row.active {
+            border-color: var(--accent-border);
+            background: rgba(78, 204, 163, 0.08);
+        }
+
+        .article-row-thumb {
+            width: 84px;
+            height: 50px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: #101728;
+        }
+
+        .article-row-thumb-empty {
+            width: 84px;
+            height: 50px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .article-row-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .article-row-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+
+        .article-row-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .slot-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .slot-featured {
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.14);
+        }
+
+        .slot-regular {
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .article-row-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* ========== News Type Badge (Matches news.html & news-detail.html) ========== */
+        .type-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 2px 9px;
+            border-radius: 4px;
+        }
+
+        .type-icon .icon-slot {
+            width: 15px;
+            height: 15px;
+            display: inline-block;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .type-maintenance .icon-slot { background-image: url(images/icons/type-maintenance.ico); }
+        .type-event       .icon-slot { background-image: url(images/icons/type-event.ico); }
+        .type-achievement .icon-slot { background-image: url(images/icons/type-achievement.ico); }
+        .type-maintenance { color: #f0a500; background: rgba(240, 165, 0, 0.12); }
+        .type-event       { color: #5b9cf5; background: rgba(91, 156, 245, 0.12); }
+        .type-achievement { color: #4ecca3; background: rgba(78, 204, 163, 0.12); }
+
+        /* ========== Workspace: Editor + Sticky Live Preview ========== */
+        .editor-workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .editor-col {
+            min-width: 0;
+        }
+
+        .preview-col {
+            min-width: 0;
+            position: sticky;
+            top: 84px;
+        }
+
+        /* ========== Cover Box ========== */
+        .cover-editor-box {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.55);
+            margin-bottom: 12px;
+        }
+
+        .cover-thumb {
+            width: 160px;
+            aspect-ratio: 16 / 9;
+            flex-shrink: 0;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: #101728;
+        }
+
+        .cover-thumb-empty {
+            width: 160px;
+            aspect-ratio: 16 / 9;
+            flex-shrink: 0;
+            border-radius: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            background: rgba(10, 14, 24, 0.5);
+        }
+
+        .cover-controls {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .inline-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .check-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* ========== Block Editor ========== */
+        .blocks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .block-card {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.65);
+        }
+
+        .block-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .block-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .block-tag-p {
+            color: #d6e4ff;
+            background: rgba(91, 156, 245, 0.16);
+            border: 1px solid rgba(91, 156, 245, 0.35);
+        }
+
+        .block-tag-h3 {
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+        }
+
+        .block-tag-img {
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+        }
+
+        .block-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .img-block-grid {
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
+        }
+
+        .img-block-thumb {
+            width: 140px;
+            height: 88px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: #101728;
+        }
+
+        .img-block-empty {
+            width: 140px;
+            height: 88px;
+            border-radius: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .img-block-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .blocks-footer-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .bulk-box {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.72);
+        }
+
+        /* ========== Live Preview Panel (Matches news-detail.html & news.html) ========== */
+        .preview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 108px);
+        }
+
+        .preview-scroll {
+            overflow-y: auto;
+            padding: 18px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .preview-mode-switch {
+            display: flex;
+            gap: 6px;
+        }
+
+        .preview-mode-btn.active {
+            color: var(--accent);
+            border-color: var(--accent-border);
+            background: var(--accent-soft);
+        }
+
+        /* Detail Preview Styles */
+        .pv-article-header {
+            margin-bottom: 22px;
+        }
+
+        .pv-article-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pv-article-date {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .pv-article-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.35;
+        }
+
+        .pv-article-author {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .pv-article-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            display: block;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+        }
+
+        .pv-article-body {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .pv-article-body p {
+            margin-bottom: 14px;
+            white-space: pre-wrap;
+        }
+
+        .pv-article-body h3 {
+            color: #fff;
+            font-size: 16px;
+            margin: 22px 0 10px;
+        }
+
+        .pv-content-img-wrap {
+            margin: 20px 0;
+        }
+
+        .pv-content-img-wrap img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+        }
+
+        .pv-content-img-cap {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        /* Card Preview Styles */
+        .pv-card-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0 0 8px;
+        }
+
+        .pv-news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .pv-news-card.grid-sample {
+            max-width: 280px;
+            margin-bottom: 0;
+        }
+
+        .pv-news-img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+        }
+
+        .pv-news-card.featured-sample .pv-news-img {
+            aspect-ratio: 16 / 9;
+        }
+
+        .pv-news-card.grid-sample .pv-news-img {
+            aspect-ratio: 16 / 10;
+        }
+
+        .pv-news-img-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+        }
+
+        .pv-news-body {
+            padding: 16px 18px 18px;
+        }
+
+        .pv-news-title {
+            color: #fff;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 8px 0 12px;
+            font-size: 18px;
+        }
+
+        .pv-news-card.grid-sample .pv-news-title {
+            font-size: 15px;
+        }
+
+        .pv-btn-read {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .code-out {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #0b1120;
+            border: 1px solid var(--border);
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: var(--accent);
+            word-break: break-all;
+        }
+
+        @media (max-width: 1050px) {
+            .editor-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-col {
+                position: static;
+            }
+
+            .preview-card {
+                max-height: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-main {
+                padding: 16px 14px 64px;
+            }
+
+            .panel-card {
+                padding: 16px;
+            }
+
+            .grid-2,
+            .grid-3,
+            .img-block-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cover-editor-box {
+                flex-direction: column;
+            }
+
+            .cover-thumb,
+            .cover-thumb-empty {
+                width: 100%;
+                max-width: 240px;
+            }
+
+            .article-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-glow"></div>
+
+    <!-- ==================== 管理员登录门禁 ==================== -->
+    <section class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="badge">YzwCraft · Admin</div>
+            <h1>MC 新闻管理后台</h1>
+            <p class="login-desc">请输入管理员密码，验证后即可创建与编辑服务器新闻并直接发布到网站。</p>
+            <form id="loginForm">
+                <div class="field">
+                    <label for="adminPassword">管理员密码</label>
+                    <input type="password" id="adminPassword" placeholder="请输入密码" autocomplete="current-password" required>
+                </div>
+                <div class="error-text" id="loginError"></div>
+                <button type="submit" class="btn btn-accent btn-full">进入新闻管理后台</button>
+            </form>
+            <div class="login-links">
+                <a href="news.html" class="link-subtle">返回新闻列表</a>
+                <a href="mc.html" class="link-subtle">返回 MC 首页</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 管理后台主界面 ==================== -->
+    <div id="adminApp" class="admin-app hidden">
+        <header class="admin-topbar">
+            <div class="topbar-inner">
+                <div class="topbar-brand">
+                    <h1>YzwCraft · MC 新闻管理后台</h1>
+                    <span class="status-pill" id="dirtyPill">已同步</span>
+                    <a href="news.html" class="btn btn-sm">查看新闻页</a>
+                    <a href="mc.html" class="btn btn-sm">MC 首页</a>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-accent btn-sm" id="btnPublish">保存到服务器 (GitHub)</button>
+                    <button type="button" class="btn btn-sm" id="btnReload">从服务器重新加载</button>
+                    <button type="button" class="btn btn-sm" id="btnExport">导出 mc-news.json</button>
+                    <button type="button" class="btn btn-sm" id="btnImport">导入 JSON</button>
+                    <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
+                    <button type="button" class="btn btn-danger btn-sm" id="btnLogout">退出登录</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="toast hidden" id="toastBox" role="status" aria-live="polite"></div>
+
+            <nav class="tabs" aria-label="后台功能区">
+                <button type="button" class="tab-btn active" data-tab="news">新闻创建与编辑</button>
+                <button type="button" class="tab-btn" data-tab="settings">服务器与密码设置</button>
+            </nav>
+
+            <!-- Tab 1: 新闻创建与编辑 -->
+            <section id="tab-news" class="tab-panel">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">已发布新闻列表</h2>
+                        <div class="inline-actions">
+                            <button type="button" class="btn btn-accent btn-sm" id="btnAddArticle">+ 创建新新闻</button>
+                            <button type="button" class="btn btn-sm" id="btnSortByDate">按日期降序重排</button>
+                        </div>
+                    </div>
+                    <p class="panel-hint">
+                        新闻列表页面按日期自动由新到旧展示；排在最前 2 篇自动以双列置顶大卡展示，其余归入四列“更多新闻”。同日期新闻可通过上移/下移调整先后顺序。
+                    </p>
+                    <div class="article-list" id="articleList"></div>
+                </div>
+
+                <div id="editorWorkspace" class="editor-workspace">
+                    <!-- 左侧编辑区 -->
+                    <div class="editor-col" id="editorColumn"></div>
+
+                    <!-- 右侧实时预览区 -->
+                    <aside class="preview-col">
+                        <div class="preview-card">
+                            <div class="panel-head" style="margin-bottom: 12px;">
+                                <h2 class="panel-title">原版页面实时预览</h2>
+                                <div class="preview-mode-switch">
+                                    <button type="button" class="btn btn-xs preview-mode-btn active" data-preview-mode="detail">详情页排版</button>
+                                    <button type="button" class="btn btn-xs preview-mode-btn" data-preview-mode="card">列表卡片</button>
+                                </div>
+                            </div>
+                            <div class="preview-scroll" id="livePreview"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Tab 2: 服务器与密码设置 -->
+            <section id="tab-settings" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">GitHub Pages 在线直推设置</h2>
+                    </div>
+                    <p class="panel-hint">
+                        配置 GitHub 仓库与 Fine-Grained Personal Access Token（需对当前仓库开启 Contents: Read and write 权限）后，可直接在线上传图片与发布 data/mc-news.json。凭据仅保存在当前浏览器的 localStorage 中；若已在同浏览器的 PUBG 管理后台配置过仓库与 Token，首次进入本后台会自动沿用连接凭据。
+                    </p>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="ghRepo">GitHub 仓库（格式：用户名/仓库名）</label>
+                            <input type="text" id="ghRepo" placeholder="例如：sijjjhvv23/yzw">
+                        </div>
+                        <div class="field">
+                            <label for="ghBranch">分支名</label>
+                            <input type="text" id="ghBranch" placeholder="main">
+                        </div>
+                        <div class="field">
+                            <label for="ghPath">数据文件路径</label>
+                            <input type="text" id="ghPath" placeholder="data/mc-news.json">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="ghToken">GitHub Personal Access Token</label>
+                        <input type="password" id="ghToken" placeholder="github_pat_...">
+                    </div>
+                    <div class="inline-actions">
+                        <button type="button" class="btn btn-accent btn-sm" id="btnSaveGh">保存连接配置</button>
+                        <button type="button" class="btn btn-sm" id="btnTestGh">测试仓库连接</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btnClearGh">清除本地凭据</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">本地直接编辑与安全发布说明</h2>
+                    </div>
+                    <p class="panel-hint" style="margin-bottom: 0;">
+                        如在无 Token 的环境下使用，可点击顶栏“导出 mc-news.json”，覆盖保存到网站根目录的 data/mc-news.json 并随图片一同提交推送。使用仓库自带的 tools/publish.cmd 一键发布工具时，脚本会自动保护 GitHub 上已在线发布的新闻 JSON 不被本地旧版本覆盖。
+                    </p>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">修改管理员登录密码</h2>
+                    </div>
+                    <p class="panel-hint">
+                        默认支持密码 yzwmc2026（同时兼容 PUBG 后台密码）。输入新密码生成 SHA-256 哈希后，替换 mc-admin.html 脚本顶部的 ADMIN_PASSWORD_HASHES 即可完成改密。
+                    </p>
+                    <div class="inline-actions">
+                        <input type="password" id="newPasswordInput" placeholder="输入新的管理员密码" style="max-width: 320px;">
+                        <button type="button" class="btn btn-sm" id="btnGenHash">生成密码哈希</button>
+                    </div>
+                    <div class="code-out hidden" id="hashOutput"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // ==================== 管理员密码与存储键配置 ====================
+        // 默认密码：yzwmc2026（同时兼容 yzwpubg2026），可在设置页生成新密码哈希替换
+        const ADMIN_PASSWORD_HASHES = [
+            '022ebada496599f1d6cc24d22f981fd2b9243424bb17d3271bc7e1f1c1205597',
+            'a4194ab29b0ec5ed2473fb18a9bac3705bb387a38c9374607b651f0cc163764d'
+        ];
+        const SESSION_KEY = 'yzw_mc_admin_auth_v1';
+        const GH_CONFIG_KEY = 'yzw_mc_gh_config_v1';
+        const PUBG_GH_CONFIG_KEY = 'yzw_pubg_gh_config_v1';
+        const DRAFT_KEY = 'yzw_mc_admin_draft_v1';
+
+        const TYPE_LABELS = {
+            achievement: '成就',
+            event: '活动',
+            maintenance: '维护'
+        };
+
+        const TYPE_CLASSES = {
+            achievement: 'type-achievement',
+            event: 'type-event',
+            maintenance: 'type-maintenance'
+        };
+
+        const REMOTE_DATA_URLS = [
+            'https://ojolm.icu/data/mc-news.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-news.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-news.json'
+        ];
+
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+        const EMOJI_REGEX = /[\p{Extended_Pictographic}\uFE0F\u20E3]/u;
+
+        // 鼠标跟随网格光晕
+        document.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
+            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+
+        // 纯 JS SHA-256（兼容 file://、http:// 与 https://）
+        function sha256Hex(str) {
+            const bytes = new TextEncoder().encode(str);
+            const K = [
+                0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+                0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+                0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+                0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+                0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+            ];
+            let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+            let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+            const bitLen = bytes.length * 8;
+            const totalLen = Math.ceil((bytes.length + 9) / 64) * 64;
+            const buf = new Uint8Array(totalLen);
+            buf.set(bytes);
+            buf[bytes.length] = 0x80;
+            const view = new DataView(buf.buffer);
+            view.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
+            view.setUint32(totalLen - 4, bitLen >>> 0, false);
+            const w = new Uint32Array(64);
+            const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+            for (let i = 0; i < totalLen; i += 64) {
+                for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+                for (let j = 16; j < 64; j++) {
+                    const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+                    const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+                    w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+                }
+                let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+                for (let j = 0; j < 64; j++) {
+                    const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                    const ch = (e & f) ^ (~e & g);
+                    const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+                    const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const t2 = (S0 + maj) >>> 0;
+                    h = g; g = f; f = e; e = (d + t1) >>> 0;
+                    d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+                }
+                h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+                h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+            }
+            return [h0, h1, h2, h3, h4, h5, h6, h7].map(n => n.toString(16).padStart(8, '0')).join('');
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function todayString() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function normalizeImageSrc(raw) {
+            const src = String(raw || '').trim();
+            if (!src) return '';
+            if (/^(?:https?:|blob:)/i.test(src)) return src;
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src)) return '';
+            if (src.includes('..')) return '';
+            return src.replace(/^\/+/, '');
+        }
+
+        // ==================== 应用状态 ====================
+        const DEFAULT_DATA = {
+            updatedAt: '',
+            articles: []
+        };
+
+        let state = structuredClone(DEFAULT_DATA);
+        let selectedArticleIdx = 0;
+        let previewMode = 'detail';
+        let compressOnUpload = true;
+        let bulkPanelOpen = false;
+        let isDirty = false;
+        const mediaPreviewMap = new Map();
+
+        function resolveAdminImagePreview(rawSrc) {
+            const clean = normalizeImageSrc(rawSrc);
+            if (!clean) return '';
+            if (mediaPreviewMap.has(clean)) return mediaPreviewMap.get(clean);
+            return clean;
+        }
+
+        // 当本地 file:// 预览中遇到刚在远端上传但本地未 pull 的图片时，自动回退到 GitHub Raw
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            const orig = img.getAttribute('data-orig-src');
+            if (!orig || img.dataset.fallbackApplied === '1') return;
+            if (!/^https?:/i.test(orig) && !/^blob:/i.test(orig)) {
+                img.dataset.fallbackApplied = '1';
+                img.src = RAW_ASSET_PREFIX + orig.replace(/^\/+/, '');
+            }
+        }, true);
+
+        function normalizeArticle(raw, fallbackId) {
+            const type = TYPE_LABELS[raw?.type] ? raw.type : 'achievement';
+            const content = Array.isArray(raw?.content)
+                ? raw.content.map(block => {
+                    if (!block || typeof block !== 'object') return { tag: 'p', text: String(block ?? '') };
+                    if (block.tag === 'h3') return { tag: 'h3', text: String(block.text ?? '') };
+                    if (block.tag === 'img') {
+                        const imgBlock = { tag: 'img', src: String(block.src ?? '').trim() };
+                        const cap = String(block.caption ?? '').trim();
+                        if (cap) imgBlock.caption = cap;
+                        return imgBlock;
+                    }
+                    return { tag: 'p', text: String(block.text ?? '') };
+                })
+                : [];
+            const idNum = Number(raw?.id);
+            return {
+                id: Number.isSafeInteger(idNum) && idNum > 0 ? idNum : fallbackId,
+                date: String(raw?.date || todayString()),
+                title: String(raw?.title ?? ''),
+                type,
+                typeLabel: TYPE_LABELS[type],
+                author: String(raw?.author ?? ''),
+                titleImage: String(raw?.titleImage ?? '').trim(),
+                showCoverInDetail: raw?.showCoverInDetail !== false,
+                content
+            };
+        }
+
+        function normalizeState(rawData) {
+            const list = Array.isArray(rawData?.articles) ? rawData.articles : [];
+            const usedIds = new Set();
+            let maxId = 0;
+            list.forEach(item => {
+                const n = Number(item?.id);
+                if (Number.isSafeInteger(n) && n > maxId) maxId = n;
+            });
+            const normalized = list.map(item => {
+                let candidate = Number(item?.id);
+                if (!Number.isSafeInteger(candidate) || candidate < 1 || usedIds.has(candidate)) {
+                    maxId += 1;
+                    candidate = maxId;
+                }
+                usedIds.add(candidate);
+                return normalizeArticle(item, candidate);
+            });
+            state = {
+                updatedAt: String(rawData?.updatedAt || ''),
+                articles: normalized
+            };
+            if (state.articles.length === 0) {
+                selectedArticleIdx = -1;
+            } else if (selectedArticleIdx < 0 || selectedArticleIdx >= state.articles.length) {
+                selectedArticleIdx = 0;
+            }
+        }
+
+        function setDirty(flag) {
+            isDirty = flag;
+            const pill = document.getElementById('dirtyPill');
+            if (flag) {
+                pill.textContent = '有未保存修改';
+                pill.classList.add('dirty');
+                try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (_) {}
+            } else {
+                pill.textContent = '已同步';
+                pill.classList.remove('dirty');
+            }
+        }
+
+        function showToast(htmlMsg, isError = false) {
+            const box = document.getElementById('toastBox');
+            box.innerHTML = htmlMsg;
+            box.classList.toggle('error', isError);
+            box.classList.remove('hidden');
+        }
+
+        // ==================== 登录逻辑 ====================
+        const loginScreen = document.getElementById('loginScreen');
+        const adminApp = document.getElementById('adminApp');
+
+        function unlockAdmin() {
+            loginScreen.classList.add('hidden');
+            adminApp.classList.remove('hidden');
+            loadGhConfig();
+            initData();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById('adminPassword').value;
+            const hash = sha256Hex(pwd);
+            const err = document.getElementById('loginError');
+            if (ADMIN_PASSWORD_HASHES.includes(hash)) {
+                err.textContent = '';
+                sessionStorage.setItem(SESSION_KEY, hash);
+                unlockAdmin();
+            } else {
+                err.textContent = '密码错误，请重试。';
+            }
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            adminApp.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            document.getElementById('adminPassword').value = '';
+        });
+
+        // ==================== Tab 切换 ====================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+            });
+        });
+
+        // ==================== 数据加载 ====================
+        async function fetchServerData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_DATA_URLS
+                : ['data/mc-news.json', ...REMOTE_DATA_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.articles)) {
+                            normalizeState(data);
+                            renderAll();
+                            setDirty(false);
+                            showToast('已从服务器加载最新 data/mc-news.json（共 ' + state.articles.length + ' 篇新闻）。');
+                            return true;
+                        }
+                    }
+                } catch (_) {}
+            }
+            return false;
+        }
+
+        async function initData() {
+            const loaded = await fetchServerData();
+            if (!loaded) {
+                try {
+                    const draft = localStorage.getItem(DRAFT_KEY);
+                    if (draft) {
+                        const parsed = JSON.parse(draft);
+                        if (parsed && Array.isArray(parsed.articles)) {
+                            normalizeState(parsed);
+                            renderAll();
+                            setDirty(true);
+                            showToast('当前为本地离线模式，已恢复上次未发布的本地草稿。');
+                            return;
+                        }
+                    }
+                } catch (_) {}
+                normalizeState(DEFAULT_DATA);
+                renderAll();
+                setDirty(false);
+                showToast('未能自动读取远程 data/mc-news.json（可点击“导入 JSON”载入 data/mc-news.json，或直接创建新新闻）。', true);
+            }
+        }
+
+        document.getElementById('btnReload').addEventListener('click', async () => {
+            const ok = await fetchServerData();
+            if (!ok) {
+                showToast('未能拉取服务器 data/mc-news.json（本地离线预览时请使用“导入 JSON”选择 data/mc-news.json）。', true);
+            }
+        });
+
+        // ==================== 列表渲染与定位更新 ====================
+        function getCurrentArticle() {
+            if (selectedArticleIdx < 0 || selectedArticleIdx >= state.articles.length) return null;
+            return state.articles[selectedArticleIdx];
+        }
+
+        function renderArticleList() {
+            const wrap = document.getElementById('articleList');
+            if (state.articles.length === 0) {
+                wrap.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">暂无新闻，请点击右上角“+ 创建新新闻”开始编写。</p>';
+                return;
+            }
+            wrap.innerHTML = state.articles.map((art, idx) => {
+                const isSelected = idx === selectedArticleIdx;
+                const slotText = idx < 2 ? `置顶大卡 #${idx + 1}` : '常规列表';
+                const slotClass = idx < 2 ? 'slot-featured' : 'slot-regular';
+                const typeClass = TYPE_CLASSES[art.type] || 'type-achievement';
+                const coverSrc = resolveAdminImagePreview(art.titleImage);
+                const origAttr = art.titleImage ? ` data-orig-src="${escapeHTML(normalizeImageSrc(art.titleImage))}"` : '';
+                const thumbHtml = coverSrc
+                    ? `<img class="article-row-thumb" src="${escapeHTML(coverSrc)}"${origAttr} alt="">`
+                    : `<div class="article-row-thumb-empty">无封面</div>`;
+
+                return `
+                    <div class="article-row${isSelected ? ' active' : ''}" data-article-row="${idx}">
+                        ${thumbHtml}
+                        <div class="article-row-info">
+                            <div class="article-row-title" data-row-title="${idx}">${escapeHTML(art.title || '（未命名新闻）')}</div>
+                            <div class="article-row-meta">
+                                <span>#${art.id}</span>
+                                <span data-row-date="${idx}">${escapeHTML(art.date || '未设日期')}</span>
+                                <span class="type-icon ${typeClass}" data-row-type="${idx}">
+                                    <span class="icon-slot"></span> ${escapeHTML(TYPE_LABELS[art.type] || art.typeLabel || '成就')}
+                                </span>
+                                <span class="slot-badge ${slotClass}">${slotText}</span>
+                                <span data-row-blocks="${idx}">${(art.content || []).length} 个区块</span>
+                            </div>
+                        </div>
+                        <div class="article-row-actions">
+                            <button type="button" class="btn btn-xs${isSelected ? ' btn-accent' : ''}" data-select-article="${idx}">${isSelected ? '编辑中' : '编辑'}</button>
+                            <button type="button" class="btn btn-xs" data-move-article="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>上移</button>
+                            <button type="button" class="btn btn-xs" data-move-article="${idx}:1" ${idx === state.articles.length - 1 ? 'disabled' : ''}>下移</button>
+                            <button type="button" class="btn btn-danger btn-xs" data-del-article="${idx}">删除</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateActiveRowSummary() {
+            const art = getCurrentArticle();
+            if (!art) return;
+            const titleEl = document.querySelector(`[data-row-title="${selectedArticleIdx}"]`);
+            if (titleEl) titleEl.textContent = art.title || '（未命名新闻）';
+            const dateEl = document.querySelector(`[data-row-date="${selectedArticleIdx}"]`);
+            if (dateEl) dateEl.textContent = art.date || '未设日期';
+            const typeEl = document.querySelector(`[data-row-type="${selectedArticleIdx}"]`);
+            if (typeEl) {
+                typeEl.className = `type-icon ${TYPE_CLASSES[art.type] || 'type-achievement'}`;
+                typeEl.innerHTML = `<span class="icon-slot"></span> ${escapeHTML(TYPE_LABELS[art.type] || '成就')}`;
+            }
+            const blocksEl = document.querySelector(`[data-row-blocks="${selectedArticleIdx}"]`);
+            if (blocksEl) blocksEl.textContent = `${(art.content || []).length} 个区块`;
+        }
+
+        // ==================== 正文区块 HTML 构建 ====================
+        function renderBlockCard(block, bIdx, total) {
+            const tagLabel = block.tag === 'h3' ? '小标题' : (block.tag === 'img' ? '正文插图' : '段落');
+            const tagClass = block.tag === 'h3' ? 'block-tag-h3' : (block.tag === 'img' ? 'block-tag-img' : 'block-tag-p');
+            const toggleBtn = block.tag === 'p'
+                ? `<button type="button" class="btn btn-xs" data-toggle-block="${bIdx}">转为小标题</button>`
+                : (block.tag === 'h3' ? `<button type="button" class="btn btn-xs" data-toggle-block="${bIdx}">转为段落</button>` : '');
+
+            let bodyHtml = '';
+            if (block.tag === 'p') {
+                bodyHtml = `<textarea data-block-idx="${bIdx}" data-block-field="text" placeholder="输入正文段落纯文本（无需填写 HTML 标签，禁止 emoji）">${escapeHTML(block.text || '')}</textarea>`;
+            } else if (block.tag === 'h3') {
+                bodyHtml = `<input type="text" value="${escapeHTML(block.text || '')}" data-block-idx="${bIdx}" data-block-field="text" placeholder="输入章节小标题（禁止 emoji）">`;
+            } else {
+                const previewSrc = resolveAdminImagePreview(block.src);
+                const origAttr = block.src ? ` data-orig-src="${escapeHTML(normalizeImageSrc(block.src))}"` : '';
+                const imgPreview = previewSrc
+                    ? `<img class="img-block-thumb" src="${escapeHTML(previewSrc)}"${origAttr} alt="">`
+                    : `<div class="img-block-empty">未设图片</div>`;
+                bodyHtml = `
+                    <div class="img-block-grid">
+                        ${imgPreview}
+                        <div class="img-block-fields">
+                            <div class="inline-actions">
+                                <button type="button" class="btn btn-accent btn-xs" data-upload-block-img="${bIdx}">上传图片</button>
+                                <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" class="hidden" data-block-img-input="${bIdx}">
+                                <span style="font-size:12px; color:var(--text-muted);">支持上传到仓库 images/news/ 或手动填入路径</span>
+                            </div>
+                            <input type="text" value="${escapeHTML(block.src || '')}" data-block-idx="${bIdx}" data-block-field="src" placeholder="图片路径（如 images/news/content-6-1.jpg 或 https://...）">
+                            <input type="text" value="${escapeHTML(block.caption || '')}" data-block-idx="${bIdx}" data-block-field="caption" placeholder="图片注释（可留空，留空时不显示底部图注）">
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="block-card" data-block-card="${bIdx}">
+                    <div class="block-card-head">
+                        <span class="block-tag-pill ${tagClass}">#${bIdx + 1} · ${tagLabel}</span>
+                        <div class="block-actions">
+                            ${toggleBtn}
+                            <button type="button" class="btn btn-xs" data-move-block="${bIdx}:-1" ${bIdx === 0 ? 'disabled' : ''}>上移</button>
+                            <button type="button" class="btn btn-xs" data-move-block="${bIdx}:1" ${bIdx === total - 1 ? 'disabled' : ''}>下移</button>
+                            <button type="button" class="btn btn-xs" data-insert-after="${bIdx}:p">+ 段落</button>
+                            <button type="button" class="btn btn-xs" data-insert-after="${bIdx}:h3">+ 小标题</button>
+                            <button type="button" class="btn btn-xs" data-insert-after="${bIdx}:img">+ 图片</button>
+                            <button type="button" class="btn btn-danger btn-xs" data-del-block="${bIdx}">删</button>
+                        </div>
+                    </div>
+                    ${bodyHtml}
+                </div>
+            `;
+        }
+
+        function renderEditorColumn() {
+            const col = document.getElementById('editorColumn');
+            const art = getCurrentArticle();
+            if (!art) {
+                col.innerHTML = '<div class="panel-card"><p class="panel-hint" style="margin-bottom:0;">请先在上方新建或选择一篇新闻进行编辑。</p></div>';
+                return;
+            }
+
+            const coverPreview = resolveAdminImagePreview(art.titleImage);
+            const coverOrigAttr = art.titleImage ? ` data-orig-src="${escapeHTML(normalizeImageSrc(art.titleImage))}"` : '';
+            const coverHtml = coverPreview
+                ? `<img id="coverThumb" class="cover-thumb" src="${escapeHTML(coverPreview)}"${coverOrigAttr} alt="封面预览">`
+                : `<div id="coverThumb" class="cover-thumb-empty">暂无封面图</div>`;
+
+            const blocks = Array.isArray(art.content) ? art.content : [];
+            const blocksHtml = blocks.length > 0
+                ? blocks.map((block, bIdx) => renderBlockCard(block, bIdx, blocks.length)).join('')
+                : '<p class="panel-hint" style="margin-bottom:0;">正文暂无区块，请使用下方按钮添加段落、小标题或插图。</p>';
+
+            col.innerHTML = `
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">基本信息与封面（编辑中：#${art.id}）</h2>
+                    </div>
+                    <div class="field">
+                        <label for="artTitleInput">新闻标题</label>
+                        <input type="text" id="artTitleInput" value="${escapeHTML(art.title)}" data-art-field="title" placeholder="输入新闻标题（禁止 emoji）">
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="artDateInput">发布日期</label>
+                            <input type="date" id="artDateInput" value="${escapeHTML(art.date)}" data-art-field="date">
+                        </div>
+                        <div class="field">
+                            <label for="artTypeSelect">新闻类型</label>
+                            <select id="artTypeSelect" data-art-field="type">
+                                <option value="achievement"${art.type === 'achievement' ? ' selected' : ''}>成就</option>
+                                <option value="event"${art.type === 'event' ? ' selected' : ''}>活动</option>
+                                <option value="maintenance"${art.type === 'maintenance' ? ' selected' : ''}>维护</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="artAuthorInput">作者署名（可留空）</label>
+                            <input type="text" id="artAuthorInput" value="${escapeHTML(art.author)}" data-art-field="author" placeholder="多位作者用逗号分隔">
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-bottom: 6px;">
+                        <label>封面图片（用于列表页缩略图，以及可选详情页顶部 16:9 头图）</label>
+                    </div>
+                    <div class="cover-editor-box">
+                        ${coverHtml}
+                        <div class="cover-controls">
+                            <input type="text" id="artCoverInput" value="${escapeHTML(art.titleImage)}" data-art-field="titleImage" placeholder="封面图片路径（如 images/news/title-6.jpg 或 https://...）">
+                            <div class="inline-actions">
+                                <button type="button" class="btn btn-accent btn-xs" id="btnUploadCover">上传封面图</button>
+                                <input type="file" id="coverFileInput" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" class="hidden">
+                                <button type="button" class="btn btn-xs" id="btnClearCover">清空封面</button>
+                            </div>
+                            <label class="check-row">
+                                <input type="checkbox" id="chkShowCoverInDetail"${art.showCoverInDetail !== false ? ' checked' : ''}>
+                                <span>在详情页顶部显示该封面大图（取消勾选则仅作列表缩略图）</span>
+                            </label>
+                            <label class="check-row">
+                                <input type="checkbox" id="chkAutoCompress"${compressOnUpload ? ' checked' : ''}>
+                                <span>上传图片时自动压缩优化（宽度上限 1472px，提升浏览流畅度）</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">正文排版区块（共 ${blocks.length} 块）</h2>
+                    </div>
+                    <p class="panel-hint">
+                        支持“段落（p）”、“小标题（h3）”、“正文插图（img，可附带图注）”任意混排或连续插图，效果与原版详情页完全一致。文本会自动按纯文字转义显示，无需编写 HTML。
+                    </p>
+                    <div class="blocks-container" id="blocksContainer">
+                        ${blocksHtml}
+                    </div>
+                    <div class="blocks-footer-bar">
+                        <button type="button" class="btn btn-sm" id="btnAddPara">+ 添加段落</button>
+                        <button type="button" class="btn btn-sm" id="btnAddHeading">+ 添加小标题</button>
+                        <button type="button" class="btn btn-accent btn-sm" id="btnUploadBatchImgs">+ 上传并插入图片（支持多选）</button>
+                        <input type="file" id="batchImgInput" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" multiple class="hidden">
+                        <button type="button" class="btn btn-sm" id="btnAddImgSlot">+ 插入图片路径框</button>
+                        <button type="button" class="btn btn-sm" id="btnToggleBulk">${bulkPanelOpen ? '收起批量文本拆分' : '批量文本拆分追加'}</button>
+                    </div>
+                    <div class="bulk-box${bulkPanelOpen ? '' : ' hidden'}" id="bulkPasteBox">
+                        <div class="field">
+                            <label for="bulkTextInput">粘贴长文自动拆段（以 # 开头视为小标题，其余每个非空行追加为一个正文段落）</label>
+                            <textarea id="bulkTextInput" placeholder="# 章节小标题&#10;第一段正文内容...&#10;第二段正文内容..."></textarea>
+                        </div>
+                        <div class="inline-actions">
+                            <button type="button" class="btn btn-accent btn-sm" id="btnApplyBulkText">追加到正文末尾</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 右侧实时原版预览 ====================
+        function renderLivePreview() {
+            const wrap = document.getElementById('livePreview');
+            const art = getCurrentArticle();
+            if (!art) {
+                wrap.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">暂无可预览的新闻内容。</p>';
+                return;
+            }
+
+            const typeClass = TYPE_CLASSES[art.type] || 'type-achievement';
+            const typeLabel = TYPE_LABELS[art.type] || art.typeLabel || '成就';
+            const typeBadge = `
+                <span class="type-icon ${typeClass}">
+                    <span class="icon-slot"></span> ${escapeHTML(typeLabel)}
+                </span>`;
+
+            if (previewMode === 'card') {
+                const coverSrc = resolveAdminImagePreview(art.titleImage);
+                const origAttr = art.titleImage ? ` data-orig-src="${escapeHTML(normalizeImageSrc(art.titleImage))}"` : '';
+                const imgHtml = coverSrc
+                    ? `<img class="pv-news-img" src="${escapeHTML(coverSrc)}"${origAttr} alt="${escapeHTML(art.title)}">`
+                    : `<div class="pv-news-img pv-news-img-empty">暂无封面图片</div>`;
+
+                wrap.innerHTML = `
+                    <p class="pv-card-label">置顶大卡样式（前 2 篇 · 16:9）</p>
+                    <article class="pv-news-card featured-sample">
+                        ${imgHtml}
+                        <div class="pv-news-body">
+                            <div class="pv-article-meta">
+                                <span class="pv-article-date">${escapeHTML(art.date || '未设日期')}</span>
+                                ${typeBadge}
+                            </div>
+                            <div class="pv-news-title">${escapeHTML(art.title || '（未命名新闻）')}</div>
+                            <span class="pv-btn-read">阅读更多</span>
+                        </div>
+                    </article>
+
+                    <p class="pv-card-label">常规新闻网格样式（第 3 篇起 · 16:10）</p>
+                    <article class="pv-news-card grid-sample">
+                        ${imgHtml}
+                        <div class="pv-news-body">
+                            <div class="pv-article-meta">
+                                <span class="pv-article-date">${escapeHTML(art.date || '未设日期')}</span>
+                                ${typeBadge}
+                            </div>
+                            <div class="pv-news-title">${escapeHTML(art.title || '（未命名新闻）')}</div>
+                            <span class="pv-btn-read">阅读更多</span>
+                        </div>
+                    </article>
+                `;
+                return;
+            }
+
+            const coverSrc = resolveAdminImagePreview(art.titleImage);
+            const coverOrigAttr = art.titleImage ? ` data-orig-src="${escapeHTML(normalizeImageSrc(art.titleImage))}"` : '';
+            const showCover = art.showCoverInDetail !== false && Boolean(coverSrc);
+
+            const contentHTML = (art.content || []).map(block => {
+                if (block.tag === 'h3') {
+                    return `<h3>${escapeHTML(block.text || '（空小标题）')}</h3>`;
+                }
+                if (block.tag === 'img') {
+                    const bSrc = resolveAdminImagePreview(block.src);
+                    const bOrigAttr = block.src ? ` data-orig-src="${escapeHTML(normalizeImageSrc(block.src))}"` : '';
+                    const imgTag = bSrc
+                        ? `<img src="${escapeHTML(bSrc)}"${bOrigAttr} alt="${escapeHTML(block.caption || '')}">`
+                        : `<div style="padding:32px 16px;text-align:center;border:1px dashed rgba(255,255,255,0.2);border-radius:8px;color:var(--text-muted);font-size:13px;">图片尚未设置路径</div>`;
+                    return `
+                        <div class="pv-content-img-wrap">
+                            ${imgTag}
+                            ${block.caption ? `<p class="pv-content-img-cap">${escapeHTML(block.caption)}</p>` : ''}
+                        </div>
+                    `;
+                }
+                return `<p>${escapeHTML(block.text || '')}</p>`;
+            }).join('');
+
+            wrap.innerHTML = `
+                <div class="pv-article-header">
+                    <div class="pv-article-meta">
+                        <span class="pv-article-date">${escapeHTML(art.date || '未设日期')}</span>
+                        ${typeBadge}
+                    </div>
+                    <h2 class="pv-article-title">${escapeHTML(art.title || '（未命名新闻）')}</h2>
+                    ${art.author ? `<p class="pv-article-author">作者：${escapeHTML(art.author)}</p>` : ''}
+                </div>
+                ${showCover ? `<img class="pv-article-image" src="${escapeHTML(coverSrc)}"${coverOrigAttr} alt="${escapeHTML(art.title)}">` : ''}
+                <div class="pv-article-body">
+                    ${contentHTML || '<p style="color:var(--text-muted);">正文为空，请从左侧添加段落、小标题或插图。</p>'}
+                </div>
+            `;
+        }
+
+        function renderAll() {
+            renderArticleList();
+            renderEditorColumn();
+            renderLivePreview();
+        }
+
+        // ==================== 图片智能压缩与 GitHub 上传 ====================
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            const chunkSize = 0x8000;
+            let binary = '';
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary);
+        }
+
+        function getSafeImageExt(file) {
+            const nameMatch = String(file.name || '').match(/\.([a-zA-Z0-9]+)$/);
+            const ext = nameMatch ? nameMatch[1].toLowerCase() : '';
+            if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'].includes(ext)) return ext;
+            if (file.type === 'image/gif') return 'gif';
+            if (file.type === 'image/png') return 'png';
+            if (file.type === 'image/webp') return 'webp';
+            return 'jpg';
+        }
+
+        function loadImageFromFile(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('无法解码图片 ' + file.name)); };
+                img.src = url;
+            });
+        }
+
+        function canvasToBlob(canvas, type, quality) {
+            return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+        }
+
+        async function prepareImageForUpload(file) {
+            const origExt = getSafeImageExt(file);
+            if (!compressOnUpload || file.type === 'image/gif' || origExt === 'gif') {
+                return { blob: file, ext: origExt, compressed: false };
+            }
+            let img;
+            try {
+                img = await loadImageFromFile(file);
+            } catch (_) {
+                return { blob: file, ext: origExt, compressed: false };
+            }
+
+            const maxW = 1472;
+            const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
+            const targetW = Math.max(1, Math.round(img.naturalWidth * scale));
+            const targetH = Math.max(1, Math.round(img.naturalHeight * scale));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return { blob: file, ext: origExt, compressed: false };
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            // 检查是否含透明像素
+            let hasAlpha = false;
+            if (file.type === 'image/png' || origExt === 'png' || file.type === 'image/webp' || origExt === 'webp') {
+                try {
+                    const data = ctx.getImageData(0, 0, targetW, targetH).data;
+                    const step = Math.max(4, Math.floor(data.length / 8000) * 4);
+                    for (let i = 3; i < data.length; i += step) {
+                        if (data[i] < 252) { hasAlpha = true; break; }
+                    }
+                } catch (_) {}
+            }
+
+            if (hasAlpha) {
+                const pngBlob = await canvasToBlob(canvas, 'image/png');
+                if (pngBlob && (scale < 1 || pngBlob.size < file.size)) {
+                    return { blob: pngBlob, ext: 'png', compressed: true };
+                }
+                return { blob: file, ext: origExt, compressed: false };
+            }
+
+            // 不透明图片且需要缩放或原体积超过 140KB 时转为 JPEG Q=0.82
+            if (scale < 1 || file.size > 140 * 1024 || origExt === 'png') {
+                const jpgBlob = await canvasToBlob(canvas, 'image/jpeg', 0.82);
+                if (jpgBlob && (scale < 1 || jpgBlob.size < file.size)) {
+                    return { blob: jpgBlob, ext: 'jpg', compressed: true };
+                }
+            }
+            return { blob: file, ext: origExt, compressed: false };
+        }
+
+        async function uploadNewsImages(files, prefixTag) {
+            const art = getCurrentArticle();
+            if (!art || !files || files.length === 0) return [];
+            const cfg = getGhConfig();
+            if (!cfg.repo || !cfg.token) {
+                document.querySelector('[data-tab="settings"]').click();
+                showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，然后再直接上传图片；若手动维护图片，可直接在输入框填写路径。', true);
+                return [];
+            }
+
+            const headers = {
+                Authorization: 'Bearer ' + cfg.token,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            const uploaded = [];
+            showToast('正在处理并上传 ' + files.length + ' 张图片到 GitHub，请稍候...');
+
+            for (let i = 0; i < files.length; i++) {
+                const rawFile = files[i];
+                if (rawFile.size > 25 * 1024 * 1024) {
+                    showToast('跳过超大文件 ' + escapeHTML(rawFile.name) + '（单张原图请控制在 25MB 以内）。', true);
+                    continue;
+                }
+                const prepared = await prepareImageForUpload(rawFile);
+                const stamp = Date.now().toString(36) + '-' + (i + 1);
+                const repoPath = `images/news/news-${art.id}-${prefixTag}-${stamp}.${prepared.ext}`;
+                const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${repoPath}`;
+                const buf = await prepared.blob.arrayBuffer();
+                const res = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                        message: `Upload MC news image: ${repoPath}`,
+                        content: arrayBufferToBase64(buf),
+                        branch: cfg.branch
+                    })
+                });
+                if (!res.ok) {
+                    const errBody = await res.json().catch(() => ({}));
+                    throw new Error(`上传 ${rawFile.name} 失败：${errBody.message || ('HTTP ' + res.status)}`);
+                }
+                const localUrl = URL.createObjectURL(prepared.blob);
+                mediaPreviewMap.set(repoPath, localUrl);
+                uploaded.push({
+                    repoPath,
+                    origKB: Math.round(rawFile.size / 1024),
+                    newKB: Math.round(prepared.blob.size / 1024),
+                    compressed: prepared.compressed
+                });
+            }
+            return uploaded;
+        }
+
+        // ==================== 事件委托（保持焦点稳定） ====================
+        document.getElementById('btnAddArticle').addEventListener('click', () => {
+            const maxId = state.articles.reduce((m, item) => Math.max(m, Number(item.id) || 0), 0);
+            state.articles.unshift({
+                id: maxId + 1,
+                date: todayString(),
+                title: '新建新闻标题',
+                type: 'achievement',
+                typeLabel: '成就',
+                author: '',
+                titleImage: '',
+                showCoverInDetail: true,
+                content: [{ tag: 'p', text: '' }]
+            });
+            selectedArticleIdx = 0;
+            renderAll();
+            setDirty(true);
+            showToast('已创建新闻 #' + (maxId + 1) + '，请在下方完善内容与配图。');
+        });
+
+        document.getElementById('btnSortByDate').addEventListener('click', () => {
+            const activeId = getCurrentArticle()?.id;
+            const indexed = state.articles.map((art, i) => ({ art, i }));
+            indexed.sort((a, b) => {
+                const cmp = String(b.art.date || '').localeCompare(String(a.art.date || ''));
+                return cmp !== 0 ? cmp : (a.i - b.i);
+            });
+            state.articles = indexed.map(x => x.art);
+            if (activeId !== undefined) {
+                const nextIdx = state.articles.findIndex(a => a.id === activeId);
+                selectedArticleIdx = nextIdx >= 0 ? nextIdx : 0;
+            }
+            renderAll();
+            setDirty(true);
+            showToast('已按发布日期从新到旧重排。');
+        });
+
+        document.getElementById('articleList').addEventListener('click', (e) => {
+            const selBtn = e.target.closest('[data-select-article]');
+            if (selBtn) {
+                selectedArticleIdx = Number(selBtn.getAttribute('data-select-article'));
+                renderAll();
+                return;
+            }
+            const moveBtn = e.target.closest('[data-move-article]');
+            if (moveBtn) {
+                const [idxStr, deltaStr] = moveBtn.getAttribute('data-move-article').split(':');
+                const idx = Number(idxStr), delta = Number(deltaStr);
+                const nextIdx = idx + delta;
+                if (nextIdx >= 0 && nextIdx < state.articles.length) {
+                    const activeId = getCurrentArticle()?.id;
+                    [state.articles[idx], state.articles[nextIdx]] = [state.articles[nextIdx], state.articles[idx]];
+                    if (activeId !== undefined) {
+                        selectedArticleIdx = state.articles.findIndex(a => a.id === activeId);
+                    }
+                    renderAll();
+                    setDirty(true);
+                }
+                return;
+            }
+            const delBtn = e.target.closest('[data-del-article]');
+            if (delBtn) {
+                const idx = Number(delBtn.getAttribute('data-del-article'));
+                const target = state.articles[idx];
+                if (!target) return;
+                if (!confirm(`确定删除新闻 #${target.id}「${target.title || '未命名'}」？`)) return;
+                const activeId = getCurrentArticle()?.id;
+                state.articles.splice(idx, 1);
+                if (state.articles.length === 0) {
+                    selectedArticleIdx = -1;
+                } else if (activeId === target.id) {
+                    selectedArticleIdx = Math.min(idx, state.articles.length - 1);
+                } else {
+                    const nextIdx = state.articles.findIndex(a => a.id === activeId);
+                    selectedArticleIdx = nextIdx >= 0 ? nextIdx : 0;
+                }
+                renderAll();
+                setDirty(true);
+            }
+        });
+
+        // 预览模式切换
+        document.querySelectorAll('.preview-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                previewMode = btn.getAttribute('data-preview-mode') || 'detail';
+                document.querySelectorAll('.preview-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+                renderLivePreview();
+            });
+        });
+
+        const editorCol = document.getElementById('editorColumn');
+
+        // 焦点安全输入处理：绝不重渲染 editorColumn 里的文本输入框
+        editorCol.addEventListener('input', (e) => {
+            const art = getCurrentArticle();
+            if (!art) return;
+
+            const artField = e.target.getAttribute('data-art-field');
+            if (artField) {
+                art[artField] = e.target.value;
+                if (artField === 'titleImage') {
+                    // 仅更新缩略图与列表行缩略图，保留输入框焦点
+                    const coverThumb = document.getElementById('coverThumb');
+                    const nextSrc = resolveAdminImagePreview(art.titleImage);
+                    if (coverThumb) {
+                        if (nextSrc && coverThumb.tagName === 'IMG') {
+                            coverThumb.dataset.fallbackApplied = '';
+                            coverThumb.setAttribute('data-orig-src', normalizeImageSrc(art.titleImage));
+                            coverThumb.src = nextSrc;
+                        } else if (nextSrc) {
+                            const img = document.createElement('img');
+                            img.id = 'coverThumb';
+                            img.className = 'cover-thumb';
+                            img.alt = '封面预览';
+                            img.setAttribute('data-orig-src', normalizeImageSrc(art.titleImage));
+                            img.src = nextSrc;
+                            coverThumb.replaceWith(img);
+                        }
+                    }
+                    renderArticleList();
+                } else {
+                    updateActiveRowSummary();
+                }
+                renderLivePreview();
+                setDirty(true);
+                return;
+            }
+
+            const bIdxAttr = e.target.getAttribute('data-block-idx');
+            const bField = e.target.getAttribute('data-block-field');
+            if (bIdxAttr !== null && bField) {
+                const bIdx = Number(bIdxAttr);
+                const block = art.content && art.content[bIdx];
+                if (!block) return;
+                if (bField === 'caption') {
+                    const v = e.target.value;
+                    if (v) block.caption = v;
+                    else delete block.caption;
+                } else {
+                    block[bField] = e.target.value;
+                }
+                if (bField === 'src') {
+                    const card = document.querySelector(`[data-block-card="${bIdx}"]`);
+                    const thumb = card ? card.querySelector('.img-block-thumb, .img-block-empty') : null;
+                    const nextSrc = resolveAdminImagePreview(block.src);
+                    if (thumb && nextSrc) {
+                        if (thumb.tagName === 'IMG') {
+                            thumb.dataset.fallbackApplied = '';
+                            thumb.setAttribute('data-orig-src', normalizeImageSrc(block.src));
+                            thumb.src = nextSrc;
+                        } else {
+                            const img = document.createElement('img');
+                            img.className = 'img-block-thumb';
+                            img.alt = '';
+                            img.setAttribute('data-orig-src', normalizeImageSrc(block.src));
+                            img.src = nextSrc;
+                            thumb.replaceWith(img);
+                        }
+                    }
+                }
+                renderLivePreview();
+                setDirty(true);
+            }
+        });
+
+        editorCol.addEventListener('change', async (e) => {
+            const art = getCurrentArticle();
+            if (!art) return;
+
+            if (e.target.id === 'artTypeSelect') {
+                const t = TYPE_LABELS[e.target.value] ? e.target.value : 'achievement';
+                art.type = t;
+                art.typeLabel = TYPE_LABELS[t];
+                updateActiveRowSummary();
+                renderLivePreview();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'artDateInput') {
+                art.date = e.target.value;
+                updateActiveRowSummary();
+                renderLivePreview();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'chkShowCoverInDetail') {
+                art.showCoverInDetail = e.target.checked;
+                renderLivePreview();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'chkAutoCompress') {
+                compressOnUpload = e.target.checked;
+                return;
+            }
+
+            if (e.target.id === 'coverFileInput') {
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0) return;
+                try {
+                    const res = await uploadNewsImages([files[0]], 'cover');
+                    if (res.length > 0) {
+                        art.titleImage = res[0].repoPath;
+                        renderAll();
+                        setDirty(true);
+                        const item = res[0];
+                        showToast(`封面图已上传至 ${escapeHTML(item.repoPath)}（${item.origKB}KB -> ${item.newKB}KB），请点击“保存到服务器 (GitHub)”发布。`);
+                    }
+                } catch (err) {
+                    showToast('封面图上传失败：' + escapeHTML(err.message), true);
+                }
+                return;
+            }
+
+            if (e.target.id === 'batchImgInput') {
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0) return;
+                try {
+                    const res = await uploadNewsImages(files, 'img');
+                    if (res.length > 0) {
+                        art.content = art.content || [];
+                        res.forEach(item => art.content.push({ tag: 'img', src: item.repoPath }));
+                        renderAll();
+                        setDirty(true);
+                        const totalOld = res.reduce((s, r) => s + r.origKB, 0);
+                        const totalNew = res.reduce((s, r) => s + r.newKB, 0);
+                        showToast(`已上传并插入 ${res.length} 张插图（${totalOld}KB -> ${totalNew}KB），请点击“保存到服务器 (GitHub)”发布。`);
+                    }
+                } catch (err) {
+                    showToast('插图上传失败：' + escapeHTML(err.message), true);
+                }
+                return;
+            }
+
+            const blockImgInputIdx = e.target.getAttribute('data-block-img-input');
+            if (blockImgInputIdx !== null) {
+                const bIdx = Number(blockImgInputIdx);
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0 || !art.content || !art.content[bIdx]) return;
+                try {
+                    const res = await uploadNewsImages([files[0]], 'img');
+                    if (res.length > 0) {
+                        art.content[bIdx].src = res[0].repoPath;
+                        renderAll();
+                        setDirty(true);
+                        showToast(`第 ${bIdx + 1} 区块图片已上传至 ${escapeHTML(res[0].repoPath)}（${res[0].origKB}KB -> ${res[0].newKB}KB）。`);
+                    }
+                } catch (err) {
+                    showToast('图片上传失败：' + escapeHTML(err.message), true);
+                }
+            }
+        });
+
+        editorCol.addEventListener('click', (e) => {
+            const art = getCurrentArticle();
+            if (!art) return;
+            art.content = art.content || [];
+
+            if (e.target.id === 'btnUploadCover') {
+                document.getElementById('coverFileInput')?.click();
+                return;
+            }
+            if (e.target.id === 'btnClearCover') {
+                art.titleImage = '';
+                renderAll();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'btnAddPara') {
+                art.content.push({ tag: 'p', text: '' });
+                renderAll();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'btnAddHeading') {
+                art.content.push({ tag: 'h3', text: '' });
+                renderAll();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'btnUploadBatchImgs') {
+                document.getElementById('batchImgInput')?.click();
+                return;
+            }
+            if (e.target.id === 'btnAddImgSlot') {
+                art.content.push({ tag: 'img', src: '' });
+                renderAll();
+                setDirty(true);
+                return;
+            }
+            if (e.target.id === 'btnToggleBulk') {
+                bulkPanelOpen = !bulkPanelOpen;
+                const box = document.getElementById('bulkPasteBox');
+                if (box) box.classList.toggle('hidden', !bulkPanelOpen);
+                e.target.textContent = bulkPanelOpen ? '收起批量文本拆分' : '批量文本拆分追加';
+                return;
+            }
+            if (e.target.id === 'btnApplyBulkText') {
+                const ta = document.getElementById('bulkTextInput');
+                const lines = String(ta?.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                if (lines.length === 0) return;
+                lines.forEach(line => {
+                    if (/^#+\s*/.test(line)) {
+                        art.content.push({ tag: 'h3', text: line.replace(/^#+\s*/, '').trim() });
+                    } else {
+                        art.content.push({ tag: 'p', text: line });
+                    }
+                });
+                bulkPanelOpen = false;
+                renderAll();
+                setDirty(true);
+                showToast(`已从粘贴文本自动拆分追加 ${lines.length} 个排版区块。`);
+                return;
+            }
+
+            const uploadBlockBtn = e.target.closest('[data-upload-block-img]');
+            if (uploadBlockBtn) {
+                const bIdx = uploadBlockBtn.getAttribute('data-upload-block-img');
+                document.querySelector(`[data-block-img-input="${bIdx}"]`)?.click();
+                return;
+            }
+
+            const toggleBlockBtn = e.target.closest('[data-toggle-block]');
+            if (toggleBlockBtn) {
+                const bIdx = Number(toggleBlockBtn.getAttribute('data-toggle-block'));
+                const b = art.content[bIdx];
+                if (b && (b.tag === 'p' || b.tag === 'h3')) {
+                    b.tag = b.tag === 'p' ? 'h3' : 'p';
+                    renderAll();
+                    setDirty(true);
+                }
+                return;
+            }
+
+            const moveBlockBtn = e.target.closest('[data-move-block]');
+            if (moveBlockBtn) {
+                const [idxStr, deltaStr] = moveBlockBtn.getAttribute('data-move-block').split(':');
+                const bIdx = Number(idxStr), delta = Number(deltaStr);
+                const nextIdx = bIdx + delta;
+                if (nextIdx >= 0 && nextIdx < art.content.length) {
+                    [art.content[bIdx], art.content[nextIdx]] = [art.content[nextIdx], art.content[bIdx]];
+                    renderAll();
+                    setDirty(true);
+                }
+                return;
+            }
+
+            const insertBtn = e.target.closest('[data-insert-after]');
+            if (insertBtn) {
+                const [idxStr, tag] = insertBtn.getAttribute('data-insert-after').split(':');
+                const bIdx = Number(idxStr);
+                const newBlock = tag === 'img' ? { tag: 'img', src: '' } : { tag: tag === 'h3' ? 'h3' : 'p', text: '' };
+                art.content.splice(bIdx + 1, 0, newBlock);
+                renderAll();
+                setDirty(true);
+                return;
+            }
+
+            const delBlockBtn = e.target.closest('[data-del-block]');
+            if (delBlockBtn) {
+                const bIdx = Number(delBlockBtn.getAttribute('data-del-block'));
+                art.content.splice(bIdx, 1);
+                renderAll();
+                setDirty(true);
+            }
+        });
+
+        // ==================== 数据校验与 JSON 构建 ====================
+        function validateAndPrepareArticles() {
+            const errors = [];
+            const activeId = getCurrentArticle()?.id;
+
+            const prepared = state.articles.map((raw, idx) => {
+                const type = TYPE_LABELS[raw.type] ? raw.type : 'achievement';
+                const title = String(raw.title || '').trim();
+                const date = String(raw.date || '').trim();
+                const author = String(raw.author || '').trim();
+                const titleImage = String(raw.titleImage || '').trim();
+                const showCoverInDetail = raw.showCoverInDetail !== false;
+
+                if (!title) errors.push(`第 ${idx + 1} 篇新闻（#${raw.id}）标题不能为空`);
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.push(`新闻 #${raw.id} 日期格式无效`);
+                if (EMOJI_REGEX.test(title) || EMOJI_REGEX.test(author)) {
+                    errors.push(`新闻 #${raw.id} 的标题或作者包含 emoji，请删除（全站规范禁止 emoji）`);
+                }
+
+                const cleanContent = [];
+                (raw.content || []).forEach((b, bIdx) => {
+                    if (b.tag === 'img') {
+                        const src = normalizeImageSrc(b.src);
+                        const caption = String(b.caption || '').trim();
+                        if (!src) {
+                            errors.push(`新闻 #${raw.id} 第 ${bIdx + 1} 个图片区块缺少图片路径`);
+                            return;
+                        }
+                        if (EMOJI_REGEX.test(caption)) {
+                            errors.push(`新闻 #${raw.id} 第 ${bIdx + 1} 个图片说明包含 emoji，请删除`);
+                        }
+                        const out = { tag: 'img', src };
+                        if (caption) out.caption = caption;
+                        cleanContent.push(out);
+                    } else {
+                        const text = String(b.text || '').trim();
+                        if (!text) return;
+                        if (EMOJI_REGEX.test(text)) {
+                            errors.push(`新闻 #${raw.id} 第 ${bIdx + 1} 个文本区块包含 emoji，请删除`);
+                        }
+                        cleanContent.push({ tag: b.tag === 'h3' ? 'h3' : 'p', text });
+                    }
+                });
+
+                if (cleanContent.length === 0) {
+                    errors.push(`新闻 #${raw.id} 至少需要一个非空正文区块`);
+                }
+
+                return {
+                    origIdx: idx,
+                    item: {
+                        id: raw.id,
+                        date,
+                        title,
+                        type,
+                        typeLabel: TYPE_LABELS[type],
+                        author,
+                        titleImage: normalizeImageSrc(titleImage),
+                        showCoverInDetail,
+                        content: cleanContent
+                    }
+                };
+            });
+
+            if (errors.length > 0) {
+                throw new Error(errors.join('；'));
+            }
+
+            // 按日期降序稳定排序（同日期保留用户排定的相对顺序）
+            prepared.sort((a, b) => {
+                const cmp = b.item.date.localeCompare(a.item.date);
+                return cmp !== 0 ? cmp : (a.origIdx - b.origIdx);
+            });
+
+            state.articles = prepared.map(x => x.item);
+            if (activeId !== undefined) {
+                const nextIdx = state.articles.findIndex(a => a.id === activeId);
+                selectedArticleIdx = nextIdx >= 0 ? nextIdx : 0;
+            }
+            renderAll();
+        }
+
+        function buildOutputJSON() {
+            validateAndPrepareArticles();
+            state.updatedAt = new Date().toISOString();
+            return JSON.stringify(state, null, 2) + '\n';
+        }
+
+        // ==================== 导入 / 导出 JSON ====================
+        document.getElementById('btnExport').addEventListener('click', () => {
+            try {
+                const jsonText = buildOutputJSON();
+                const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'mc-news.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                setDirty(false);
+                showToast('已导出 mc-news.json，覆盖保存到网站根目录 data/mc-news.json 即可生效。');
+            } catch (err) {
+                showToast('校验未通过：' + escapeHTML(err.message), true);
+            }
+        });
+
+        const importInput = document.getElementById('importFileInput');
+        document.getElementById('btnImport').addEventListener('click', () => importInput.click());
+        importInput.addEventListener('change', async () => {
+            const file = importInput.files && importInput.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!parsed || !Array.isArray(parsed.articles)) {
+                    throw new Error('JSON 缺少 articles 数组');
+                }
+                normalizeState(parsed);
+                renderAll();
+                setDirty(true);
+                showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + state.articles.length + ' 篇新闻）。');
+            } catch (err) {
+                showToast('导入失败：' + escapeHTML(err.message), true);
+            }
+            importInput.value = '';
+        });
+
+        // ==================== GitHub API 实时保存 ====================
+        function getGhConfig() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        repo: parsed.repo || '',
+                        branch: parsed.branch || 'main',
+                        path: parsed.path || 'data/mc-news.json',
+                        token: parsed.token || ''
+                    };
+                }
+                // 若同浏览器已有 PUBG 后台连接凭据，自动沿用仓库/分支/Token，path 固定指向 data/mc-news.json
+                const pubgRaw = localStorage.getItem(PUBG_GH_CONFIG_KEY);
+                if (pubgRaw) {
+                    const p = JSON.parse(pubgRaw);
+                    return {
+                        repo: p.repo || '',
+                        branch: p.branch || 'main',
+                        path: 'data/mc-news.json',
+                        token: p.token || ''
+                    };
+                }
+            } catch (_) {}
+            return { repo: '', branch: 'main', path: 'data/mc-news.json', token: '' };
+        }
+
+        function loadGhConfig() {
+            const cfg = getGhConfig();
+            document.getElementById('ghRepo').value = cfg.repo || '';
+            document.getElementById('ghBranch').value = cfg.branch || 'main';
+            document.getElementById('ghPath').value = cfg.path || 'data/mc-news.json';
+            document.getElementById('ghToken').value = cfg.token || '';
+        }
+
+        function saveGhConfigFromInputs() {
+            const cfg = {
+                repo: document.getElementById('ghRepo').value.trim(),
+                branch: document.getElementById('ghBranch').value.trim() || 'main',
+                path: document.getElementById('ghPath').value.trim() || 'data/mc-news.json',
+                token: document.getElementById('ghToken').value.trim()
+            };
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+            return cfg;
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            const chunkSize = 0x8000;
+            let binary = '';
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary);
+        }
+
+        document.getElementById('btnSaveGh').addEventListener('click', () => {
+            saveGhConfigFromInputs();
+            showToast('GitHub 连接配置已保存在当前浏览器本地。');
+        });
+
+        document.getElementById('btnClearGh').addEventListener('click', () => {
+            localStorage.removeItem(GH_CONFIG_KEY);
+            loadGhConfig();
+            showToast('已清除当前浏览器中 MC 后台保存的 GitHub 凭据。');
+        });
+
+        document.getElementById('btnTestGh').addEventListener('click', async () => {
+            const cfg = saveGhConfigFromInputs();
+            if (!cfg.repo || !cfg.token) {
+                showToast('请先填写 GitHub 仓库与 Personal Access Token。', true);
+                return;
+            }
+            try {
+                const res = await fetch(`https://api.github.com/repos/${cfg.repo}`, {
+                    headers: {
+                        Authorization: 'Bearer ' + cfg.token,
+                        Accept: 'application/vnd.github+json'
+                    }
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const info = await res.json();
+                showToast('连接成功：仓库 ' + escapeHTML(info.full_name) + '（默认分支 ' + escapeHTML(info.default_branch) + '）。');
+            } catch (err) {
+                showToast('连接失败：' + escapeHTML(err.message) + '，请检查仓库名与 Token 权限。', true);
+            }
+        });
+
+        document.getElementById('btnPublish').addEventListener('click', async () => {
+            const cfg = getGhConfig();
+            if (!cfg.repo || !cfg.token) {
+                document.querySelector('[data-tab="settings"]').click();
+                showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，或点击“导出 mc-news.json”手动更新。', true);
+                return;
+            }
+            const btn = document.getElementById('btnPublish');
+            btn.disabled = true;
+            btn.textContent = '正在发布...';
+            try {
+                const jsonContent = buildOutputJSON();
+                const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+                const headers = {
+                    Authorization: 'Bearer ' + cfg.token,
+                    Accept: 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                };
+                let sha = undefined;
+                const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                } else if (getRes.status !== 404) {
+                    throw new Error('读取原文件失败（HTTP ' + getRes.status + '）');
+                }
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                        message: 'Update MC news via admin console (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')',
+                        content: utf8ToBase64(jsonContent),
+                        branch: cfg.branch,
+                        sha
+                    })
+                });
+                if (!putRes.ok) {
+                    const errBody = await putRes.json().catch(() => ({}));
+                    throw new Error(errBody.message || ('HTTP ' + putRes.status));
+                }
+                const result = await putRes.json();
+                localStorage.removeItem(DRAFT_KEY);
+                setDirty(false);
+                const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : '';
+                showToast(
+                    '已成功发布到服务器！GitHub Pages 通常在 1 分钟内生效。' +
+                    (commitUrl ? ` <a href="${escapeHTML(commitUrl)}" target="_blank" rel="noopener noreferrer">查看提交记录</a>` : '')
+                );
+            } catch (err) {
+                showToast('发布失败：' + escapeHTML(err.message), true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '保存到服务器 (GitHub)';
+            }
+        });
+
+        // ==================== 密码哈希生成器 ====================
+        document.getElementById('btnGenHash').addEventListener('click', () => {
+            const pwd = document.getElementById('newPasswordInput').value;
+            if (!pwd) return;
+            const out = document.getElementById('hashOutput');
+            out.textContent = sha256Hex(pwd);
+            out.classList.remove('hidden');
+        });
+
+        // 自动恢复当前标签页登录态
+        if (ADMIN_PASSWORD_HASHES.includes(sessionStorage.getItem(SESSION_KEY))) {
+            unlockAdmin();
+        }
+    </script>
+</body>
+</html>
