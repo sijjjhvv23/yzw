@@ -449,6 +449,11 @@
             box-shadow: 0 0 12px rgba(233, 69, 96, 0.45);
         }
 
+        .timeline-item.kind-custom-gold .timeline-dot {
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(240, 165, 0, 0.45);
+        }
+
         .timeline-item.kind-settlement .timeline-dot {
             border-color: var(--blue);
             box-shadow: 0 0 12px rgba(91, 156, 245, 0.5);
@@ -673,6 +678,24 @@
             background: var(--red-soft);
             border: 1px solid var(--red-border);
             color: var(--red);
+        }
+
+        .custom-entry.is-gold-positive {
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+        }
+
+        .custom-gold-badge {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            line-height: 1.5;
         }
 
         .custom-player {
@@ -1022,6 +1045,7 @@
                 return [{
                     playerIdx: record.playerIdx,
                     playerName: record.playerName,
+                    scoreType: record.scoreType,
                     delta: record.delta,
                     reason: record.reason
                 }];
@@ -1072,7 +1096,11 @@
                     entries.forEach(entry => {
                         const idx = getPlayerIndex(entry);
                         if (idx >= 0) {
-                            runningNormal[idx] += Number(entry.delta) || 0;
+                            if (entry.scoreType === 'gold') {
+                                runningGold[idx] += Number(entry.delta) || 0;
+                            } else {
+                                runningNormal[idx] += Number(entry.delta) || 0;
+                            }
                         }
                     });
                     return { ...rec, _entries: entries };
@@ -1250,17 +1278,21 @@
                 if (rec.type === 'custom') {
                     const entries = rec._entries || [];
                     const allNeg = entries.length > 0 && entries.every(e => (Number(e.delta) || 0) < 0);
+                    const allGoldPos = entries.length > 0 && entries.every(e => e.scoreType === 'gold' && (Number(e.delta) || 0) >= 0);
                     const tagInfo = CUSTOM_TAG_MAP[rec.tag] || CUSTOM_TAG_MAP.reward;
                     const linesHtml = entries.length > 0 ? entries.map(entry => {
                         const idx = getPlayerIndex(entry);
                         const playerName = idx >= 0 ? PLAYERS[idx] : (entry.playerName || '未知玩家');
                         const delta = Number(entry.delta) || 0;
                         const isNeg = delta < 0;
+                        const isGold = entry.scoreType === 'gold';
+                        const rowCls = isNeg ? 'is-negative' : (isGold ? 'is-gold-positive' : 'is-positive');
                         const deltaText = (delta >= 0 ? '+' : '') + delta + ' 分';
                         const reasonText = String(entry.reason || '').trim();
                         return `
-                            <li class="custom-entry ${isNeg ? 'is-negative' : 'is-positive'}">
+                            <li class="custom-entry ${rowCls}">
                                 <span class="custom-player">${escapeHTML(playerName)}</span>
+                                ${isGold ? '<span class="custom-gold-badge">黄金积分</span>' : ''}
                                 <span class="custom-delta">${escapeHTML(deltaText)}</span>
                                 ${reasonText ? `<span class="custom-reason">${escapeHTML(reasonText)}</span>` : ''}
                             </li>
@@ -1268,7 +1300,7 @@
                     }).join('') : '<li class="record-subtitle">暂无明细</li>';
 
                     return `
-                        <article class="timeline-item ${allNeg ? 'kind-custom-neg' : 'kind-custom'}" aria-label="${escapeHTML(year + md + ' ' + tagInfo.label)}记录">
+                        <article class="timeline-item ${allNeg ? 'kind-custom-neg' : (allGoldPos ? 'kind-custom-gold' : 'kind-custom')}" aria-label="${escapeHTML(year + md + ' ' + tagInfo.label)}记录">
                             ${dateHtml}
                             <div class="timeline-axis" aria-hidden="true"><span class="timeline-dot"></span></div>
                             <div class="timeline-content">
@@ -1292,7 +1324,7 @@
 
                     const linesHtml = settledItems.length > 0
                         ? settledItems.map(item => {
-                            const goldPart = rec._clearGold && item.gold > 0
+                            const goldPart = rec._clearGold && item.gold !== 0
                                 ? `（黄金得分 <span class="settlement-pts">${item.gold}</span> 分）`
                                 : '';
                             return `

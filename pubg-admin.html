@@ -532,7 +532,7 @@
 
         .custom-entry-row {
             display: grid;
-            grid-template-columns: 180px 110px 1fr auto;
+            grid-template-columns: 170px 120px 104px 1fr auto;
             gap: 10px;
             align-items: center;
             margin-bottom: 10px;
@@ -695,7 +695,7 @@
                 grid-template-columns: 1fr 90px;
             }
             .custom-entry-row {
-                grid-template-columns: 1fr 96px;
+                grid-template-columns: 1fr 1fr;
             }
             .log-img-row {
                 grid-template-columns: 64px 1fr;
@@ -1290,7 +1290,11 @@
                     (rec.entries || []).forEach(entry => {
                         const idx = Number(entry.playerIdx);
                         if (idx >= 0 && idx < state.scores.players.length) {
-                            normal[idx] += Number(entry.delta) || 0;
+                            if (entry.scoreType === 'gold') {
+                                gold[idx] += Number(entry.delta) || 0;
+                            } else {
+                                normal[idx] += Number(entry.delta) || 0;
+                            }
                         }
                     });
                 } else if (kind === 'settlement') {
@@ -1322,7 +1326,7 @@
                 return '预览：本次清算日期前暂无待结算的剩余积分。';
             }
             return '预览结算明细：<br>' + lines.map(item => {
-                const goldPart = snap.clearGold && item.gold > 0
+                const goldPart = snap.clearGold && item.gold !== 0
                     ? `（黄金得分 <span class="pts">${item.gold}</span> 分）`
                     : '';
                 return `<strong>${escapeHTML(item.name)}</strong> 积分结算 <span class="pts">${item.normal}</span> 分${goldPart}`;
@@ -1419,6 +1423,7 @@
                     const entries = Array.isArray(rec.entries) ? rec.entries : [];
                     const tagVal = ['reward', 'challenge', 'fix'].includes(rec.tag) ? rec.tag : 'reward';
                     const rowsHtml = entries.map((entry, eIdx) => {
+                        const sType = entry.scoreType === 'gold' ? 'gold' : 'normal';
                         const options = state.scores.players.map((pName, pIdx) => `
                             <option value="${pIdx}"${Number(entry.playerIdx) === pIdx ? ' selected' : ''}>${escapeHTML(pName)}</option>
                         `).join('');
@@ -1426,6 +1431,10 @@
                             <div class="custom-entry-row">
                                 <select data-custom-edit="${rIdx}:${eIdx}:playerIdx" aria-label="选择玩家">
                                     ${options}
+                                </select>
+                                <select data-custom-edit="${rIdx}:${eIdx}:scoreType" aria-label="积分类型">
+                                    <option value="normal"${sType === 'normal' ? ' selected' : ''}>普通积分</option>
+                                    <option value="gold"${sType === 'gold' ? ' selected' : ''}>黄金积分</option>
                                 </select>
                                 <input type="number" step="1" value="${Number(entry.delta) || 0}" placeholder="+/-分数" data-custom-edit="${rIdx}:${eIdx}:delta" aria-label="加减分数">
                                 <input type="text" value="${escapeHTML(entry.reason || '')}" placeholder="原因（如：打挑战赛成功 / 违规扣分）" data-custom-edit="${rIdx}:${eIdx}:reason" aria-label="加减分原因">
@@ -1451,7 +1460,7 @@
                                     <button type="button" class="btn btn-danger btn-sm" data-del-day="${rIdx}">删除记录</button>
                                 </div>
                             </div>
-                            <p class="panel-hint" style="margin-bottom:10px;">正数表示加分（前台绿字），负数表示扣分（前台红字）；前台将显示上方所选标签（奖惩 / 挑战赛 / 修补）。</p>
+                            <p class="panel-hint" style="margin-bottom:10px;">支持选择普通积分或黄金积分；正数表示加分，负数表示扣分；前台将显示上方所选标签（奖惩 / 挑战赛 / 修补）。</p>
                             ${rowsHtml}
                         </div>
                     `;
@@ -1523,7 +1532,7 @@
                 type: 'custom',
                 tag: 'reward',
                 date: today,
-                entries: [{ playerIdx: 0, delta: 0, reason: '' }]
+                entries: [{ playerIdx: 0, scoreType: 'normal', delta: 0, reason: '' }]
             });
             renderScoresEditor();
             setDirty(true);
@@ -1550,7 +1559,7 @@
                 document.querySelectorAll(`#daysEditor th[data-player-header="${idx}"]`).forEach(th => {
                     th.textContent = name;
                 });
-                document.querySelectorAll(`#daysEditor select[data-custom-edit] option[value="${idx}"]`).forEach(opt => {
+                document.querySelectorAll(`#daysEditor select[data-custom-edit$=":playerIdx"] option[value="${idx}"]`).forEach(opt => {
                     opt.textContent = name;
                 });
                 updateAllSettlementPreviews();
@@ -1645,7 +1654,7 @@
             if (addEntry !== null) {
                 const rec = records[Number(addEntry)];
                 if (!Array.isArray(rec.entries)) rec.entries = [];
-                rec.entries.push({ playerIdx: 0, delta: 0, reason: '' });
+                rec.entries.push({ playerIdx: 0, scoreType: 'normal', delta: 0, reason: '' });
                 renderScoresEditor();
                 setDirty(true);
                 return;
