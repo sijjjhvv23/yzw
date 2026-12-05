@@ -1056,7 +1056,7 @@
 
         const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
-        const ERAS = [
+        let ERAS = [
             { id: 'era-5', span: '2026.09 — 2026.11', title: '地标落成与细节完善期' },
             { id: 'era-4', span: '2026.08',           title: '三周年暑期建设高潮期' },
             { id: 'era-3', span: '2026.06 — 2026.07', title: '大信标时代与城区焕新期' },
@@ -1064,8 +1064,8 @@
             { id: 'era-1', span: '2025.12 — 2026.02', title: '樱花庄园与工业奠基期' }
         ];
 
-        // 依据《mc服务器2026史书.txt》按日期完整整理（保持正序原始结构，渲染按状态排正/倒序）
-        const HISTORY_ENTRIES = [
+        // 依据《mc服务器2026史书.txt》按日期完整整理（保持正序原始结构，渲染按状态排正/倒序；同步作为首屏兜底数据）
+        let HISTORY_ENTRIES = [
             // ---------- 第一阶段（2025.12 — 2026.02） ----------
             {
                 date: '2025-12-15',
@@ -1879,6 +1879,88 @@
             }
         ];
 
+        // ==================== 远端数据同步与工具函数 ====================
+        const REMOTE_HISTORY_URLS = [
+            'https://ojolm.icu/data/mc-history.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-history.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-history.json'
+        ];
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+
+        function normalizeImageSrc(raw) {
+            const src = String(raw || '').trim();
+            if (!src) return '';
+            if (/^https?:\/\//i.test(src)) return src;
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src)) return '';
+            if (src.includes('..')) return '';
+            return src.replace(/^\/+/, '');
+        }
+
+        function deriveDisplayDate(dateStr) {
+            const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return { displayYear: '', displayDate: String(dateStr || '') };
+            return {
+                displayYear: m[1] + '年',
+                displayDate: Number(m[2]) + '月' + Number(m[3]) + '日'
+            };
+        }
+
+        function normalizeHistoryEntries(rawEntries, validEras) {
+            const list = Array.isArray(rawEntries) ? rawEntries : [];
+            const validEraIds = new Set((Array.isArray(validEras) ? validEras : []).map(e => e.id));
+            return list
+                .filter(item => item && typeof item === 'object')
+                .map((item, idx) => {
+                    const date = String(item.date || '').trim();
+                    const derived = deriveDisplayDate(date);
+                    const displayYear = String(item.displayYear || derived.displayYear || '');
+                    const displayDate = String(item.displayDate || derived.displayDate || date);
+                    const eraId = String(item.era || '').trim();
+                    const era = validEraIds.has(eraId) ? eraId : (eraId || '__other__');
+                    const events = (Array.isArray(item.events) ? item.events : [])
+                        .filter(ev => ev && String(ev.text || '').trim() !== '')
+                        .map(ev => ({
+                            cat: CATEGORY_MAP[ev.cat] && ev.cat !== 'all' ? ev.cat : 'event',
+                            text: String(ev.text || '').trim()
+                        }));
+                    const images = (Array.isArray(item.images) ? item.images : [])
+                        .map(img => {
+                            if (!img || typeof img !== 'object') return null;
+                            const src = normalizeImageSrc(img.src);
+                            if (!src) return null;
+                            return {
+                                src,
+                                caption: String(img.caption || '').trim(),
+                                width: Number(img.width) > 0 ? Number(img.width) : 1280,
+                                height: Number(img.height) > 0 ? Number(img.height) : 720
+                            };
+                        })
+                        .filter(Boolean);
+                    const out = {
+                        id: Number(item.id) || (idx + 1),
+                        date,
+                        displayYear,
+                        displayDate,
+                        era,
+                        events
+                    };
+                    if (item.milestone) out.milestone = true;
+                    if (images.length > 0) out.images = images;
+                    return out;
+                })
+                .filter(entry => entry.events.length > 0);
+        }
+
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            if (!img.matches('.history-img-btn img') && img.id !== 'dialogImg') return;
+            const src = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+            if (!src || img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = RAW_ASSET_PREFIX + src.replace(/^\/+/, '');
+        }, true);
+
         // ==================== 交互状态与渲染 ====================
         let activeCategory = 'all';
         let sortOrder = 'desc'; // 默认倒序查看（最新在前）
@@ -1897,12 +1979,25 @@
             return matchedEvents;
         }
 
+        function computeDateSpanLabel() {
+            const months = HISTORY_ENTRIES
+                .map(e => String(e.date || '').match(/^(\d{4})-(\d{2})/))
+                .filter(Boolean)
+                .map(m => m[1] + '.' + m[2])
+                .sort();
+            if (months.length === 0) return '暂无记录';
+            const minSpan = months[0];
+            const maxSpan = months[months.length - 1];
+            return minSpan === maxSpan ? minSpan : `${minSpan} — ${maxSpan}`;
+        }
+
         function renderStats() {
             const totalImages = HISTORY_ENTRIES.reduce((sum, e) => sum + ((e.images || []).length), 0);
+            const spanLabel = computeDateSpanLabel();
             document.getElementById('statsBar').innerHTML = `
                 <div class="stat-card">
                     <div class="stat-label">记录跨度</div>
-                    <div class="stat-value accent">2025.12 — 2026.11</div>
+                    <div class="stat-value accent">${escapeHTML(spanLabel)}</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">历史日期节点</div>
@@ -1938,12 +2033,21 @@
         }
 
         function renderTimeline() {
+            const knownEraIds = new Set(ERAS.map(e => e.id));
+            const hasOtherEra = HISTORY_ENTRIES.some(e => !knownEraIds.has(e.era));
             const orderedEras = sortOrder === 'desc' ? ERAS.slice() : ERAS.slice().reverse();
+            if (hasOtherEra) {
+                const otherEra = { id: '__other__', span: '其他时期', title: '未归类历史记录' };
+                if (sortOrder === 'desc') orderedEras.unshift(otherEra);
+                else orderedEras.push(otherEra);
+            }
             const jumpLinks = [];
             const sectionsHtml = [];
 
             orderedEras.forEach(era => {
-                const rawEntries = HISTORY_ENTRIES.filter(e => e.era === era.id);
+                const rawEntries = era.id === '__other__'
+                    ? HISTORY_ENTRIES.filter(e => !knownEraIds.has(e.era))
+                    : HISTORY_ENTRIES.filter(e => e.era === era.id);
                 rawEntries.sort((a, b) => sortOrder === 'desc'
                     ? b.date.localeCompare(a.date)
                     : a.date.localeCompare(b.date)
@@ -1955,7 +2059,7 @@
                     if (matchedEvents.length === 0) return;
 
                     const eventsHtml = matchedEvents.map(ev => {
-                        const catMeta = CATEGORY_MAP[ev.cat];
+                        const catMeta = CATEGORY_MAP[ev.cat] || CATEGORY_MAP.event;
                         return `
                             <li class="event-item">
                                 <span class="event-item-tag ${catMeta.className}">${escapeHTML(catMeta.label)}</span>
@@ -1964,15 +2068,18 @@
                         `;
                     }).join('');
 
-                    const images = Array.isArray(entry.images) ? entry.images : [];
+                    const images = (Array.isArray(entry.images) ? entry.images : [])
+                        .map(img => ({ ...img, cleanSrc: normalizeImageSrc(img?.src) }))
+                        .filter(img => img.cleanSrc);
                     const galleryHtml = images.length > 0 ? `
                         <div class="history-gallery">
                             ${images.map(img => `
                                 <figure class="history-figure">
                                     <button type="button" class="history-img-btn"
-                                            data-open-src="${escapeHTML(img.src)}"
+                                            data-open-src="${escapeHTML(img.cleanSrc)}"
                                             data-open-caption="${escapeHTML(img.caption || '')}">
-                                        <img src="${escapeHTML(img.src)}"
+                                        <img src="${escapeHTML(img.cleanSrc)}"
+                                             data-orig-src="${escapeHTML(img.cleanSrc)}"
                                              alt="${escapeHTML(img.caption || '历史附录图片')}"
                                              width="${Number(img.width) || 1280}"
                                              height="${Number(img.height) || 720}"
@@ -2082,9 +2189,12 @@
         document.getElementById('timelineRoot').addEventListener('click', (e) => {
             const btn = e.target.closest('[data-open-src]');
             if (!btn) return;
-            const src = btn.getAttribute('data-open-src') || '';
+            const src = normalizeImageSrc(btn.getAttribute('data-open-src') || '');
+            if (!src) return;
             const caption = btn.getAttribute('data-open-caption') || '历史附录图片';
             dialogCaption.textContent = caption;
+            dialogImg.dataset.fallbackApplied = '';
+            dialogImg.setAttribute('data-orig-src', src);
             dialogImg.src = src;
             dialogImg.alt = caption;
             dialogRawLink.href = src;
@@ -2100,10 +2210,42 @@
             if (e.target === imgDialog) imgDialog.close();
         });
 
-        // 初次渲染
+        // 初次渲染（使用内联兜底数据瞬时渲染）
         renderStats();
         renderFilterButtons();
         renderTimeline();
+
+        // 后台异步从 data/mc-history.json 同步最新编年史记录
+        (async function syncLiveHistory() {
+            if (typeof fetch !== 'function' || !window.location) return;
+            const proto = window.location.protocol;
+            if (!['http:', 'https:', 'file:'].includes(proto)) return;
+            const urls = proto === 'file:' ? REMOTE_HISTORY_URLS : ['data/mc-history.json', ...REMOTE_HISTORY_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.entries)) {
+                            if (Array.isArray(data.eras) && data.eras.length > 0) {
+                                ERAS = data.eras
+                                    .filter(era => era && typeof era === 'object' && String(era.id || '').trim() !== '')
+                                    .map(era => ({
+                                        id: String(era.id).trim(),
+                                        span: String(era.span || '').trim(),
+                                        title: String(era.title || '').trim()
+                                    }));
+                            }
+                            HISTORY_ENTRIES = normalizeHistoryEntries(data.entries, ERAS);
+                            renderStats();
+                            renderFilterButtons();
+                            renderTimeline();
+                            return;
+                        }
+                    }
+                } catch (_) {}
+            }
+        })();
     </script>
 </body>
 </html>

@@ -1,0 +1,1277 @@
+{
+  "updatedAt": "2026-12-05T13:20:20.049Z",
+  "eras": [
+    {
+      "id": "era-5",
+      "span": "2026.09 — 2026.11",
+      "title": "地标落成与细节完善期"
+    },
+    {
+      "id": "era-4",
+      "span": "2026.08",
+      "title": "三周年暑期建设高潮期"
+    },
+    {
+      "id": "era-3",
+      "span": "2026.06 — 2026.07",
+      "title": "大信标时代与城区焕新期"
+    },
+    {
+      "id": "era-2",
+      "span": "2026.03 — 2026.05",
+      "title": "五周计划与交通革新期"
+    },
+    {
+      "id": "era-1",
+      "span": "2025.12 — 2026.02",
+      "title": "樱花庄园与工业奠基期"
+    }
+  ],
+  "entries": [
+    {
+      "id": 1,
+      "date": "2025-12-15",
+      "displayYear": "2025年",
+      "displayDate": "12月中旬",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "启动竹林沙樱花庄园项目，举全服之力修建；fbw 修建 miku 雕塑，1c39f49769 修建万民堂，lxy 修建西湖印象。"
+        },
+        {
+          "cat": "transport",
+          "text": "1c39f49769 改道 2 号线教堂前一段路线至地下；lxy 顺势修建三号桥。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 启修凋零骷髅塔、海龟场。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2026-01-01",
+      "displayYear": "2026年",
+      "displayDate": "1月元旦",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "元旦期间凋零骷髅塔竣工，并欲改建。"
+        },
+        {
+          "cat": "build",
+          "text": "jizai 重启监狱项目，开始炸山工程。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "date": "2026-01-14",
+      "displayYear": "2026年",
+      "displayDate": "1月14日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "jizai 因故退出研制丸服务器，监狱与炸山计划流产。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "date": "2026-01-18",
+      "displayYear": "2026年",
+      "displayDate": "1月18日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "樱花庄园本体修建完毕，剩余外围工程始建。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2026-01-19",
+      "displayYear": "2026年",
+      "displayDate": "1月19日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 修正樱花庄园四周地形；1c39f49769 拆除 The Cube 附近的村民小房。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 于市集南修建二号村民交易所及刷铁一体机。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 重启服务器插件计划。"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2026-01-20",
+      "displayYear": "2026年",
+      "displayDate": "1月20日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "市集南村民设施修建完毕，划入工业地图。"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2026-01-23",
+      "displayYear": "2026年",
+      "displayDate": "1月23日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 建成樱花庄园连接桥；xyb 修建樱花庄园段水下铁路。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修建新工业区仙人掌机、改建新工业区布局、修建骨粉机打包机，拆除蛰式骨粉机并修建旧工业区仙人掌机，同时建成海龟场。"
+        },
+        {
+          "cat": "build",
+          "text": "恢复旧工业区蛰式骨粉机沿岸景观。"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "date": "2026-01-24",
+      "displayYear": "2026年",
+      "displayDate": "1月24日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修建墨鱼塔。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 同 xyb 建成樱花庄园段水下铁路。"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2026-01-25",
+      "displayYear": "2026年",
+      "displayDate": "1月25日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "lxy 开启市集南村民交易所封装工程。"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "date": "2026-01-26",
+      "displayYear": "2026年",
+      "displayDate": "1月26日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "fish 回归服务器，开展“回收运动”，并重做世界地图。"
+        },
+        {
+          "cat": "transport",
+          "text": "xyb 建设市集南光速船站。"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "date": "2026-01-28",
+      "displayYear": "2026年",
+      "displayDate": "1月28日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "xyb 修成市集南光速船站台。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修建新猪灵交易所。"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "date": "2026-01-29",
+      "displayYear": "2026年",
+      "displayDate": "1月29日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "瓜哥和 fish 启动“竞技场——监狱改造工程”。"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "date": "2026-01-30",
+      "displayYear": "2026年",
+      "displayDate": "1月30日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "树场主体完成，但与村民交易机冲突。"
+        },
+        {
+          "cat": "build",
+          "text": "竞技场内部完成填平。"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "date": "2026-01-31",
+      "displayYear": "2026年",
+      "displayDate": "1月31日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 同 fish 挖空竞技场外部待建设用地。"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "date": "2026-02-01",
+      "displayYear": "2026年",
+      "displayDate": "2月1日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "瓜哥同 fish 建设竞技场内部设施。"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "date": "2026-02-07",
+      "displayYear": "2026年",
+      "displayDate": "2月7日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "市集南村民交易所封装工程完成。"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "date": "2026-02-09",
+      "displayYear": "2026年",
+      "displayDate": "2月9日前后",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "樱花庄园外部樱花小建筑主体完工。"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "date": "2026-02-16",
+      "displayYear": "2026年",
+      "displayDate": "2月16日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb、lxy、1c39f49769 共同建成烟花广场。"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "date": "2026-02-18",
+      "displayYear": "2026年",
+      "displayDate": "2月18日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "樱花小建筑内饰完工；lxy 开凿烟花广场下部；瓜哥同学（以下称 xr）于主城河道沿岸修建别墅。"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "date": "2026-02-19",
+      "displayYear": "2026年",
+      "displayDate": "2月19日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修补新交易所。"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "date": "2026-02-21",
+      "displayYear": "2026年",
+      "displayDate": "2月21日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "深色橡木农场建成；但由于不可抗力树场无法正常使用，此后不再有新树场，原树场计划全部取消。"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "date": "2026-02-22",
+      "displayYear": "2026年",
+      "displayDate": "2月22日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "1c39f49769 在刷沙机刷取过多混凝土引发炸服，反作弊插件发力清空 1c39f49769 背包；lxy 借此改进自动备份插件。"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "date": "2026-02-23",
+      "displayYear": "2026年",
+      "displayDate": "2月23日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修复凋零骷髅塔分类系统并划入工业版图，并在旧工业区修建烟花机。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 启动建设四合院工程并完工。"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "date": "2026-02-25",
+      "displayYear": "2026年",
+      "displayDate": "2月25日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 修补 2 号线装修。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 找到无伤过凋零点位。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 绘制工业地图。"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "date": "2026-03-02",
+      "displayYear": "2026年",
+      "displayDate": "3月2日",
+      "era": "era-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 启动第一和第二个五周计划（附计划剪影照片）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/five-week-plan-1-2.jpg",
+          "caption": "第一、二个五周计划剪影",
+          "width": 1707,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "date": "2026-03-08",
+      "displayYear": "2026年",
+      "displayDate": "3月8日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 启动蛙鸣灯农场项目。"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "date": "2026-03-15",
+      "displayYear": "2026年",
+      "displayDate": "3月15日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy、xyb 启动图书馆项目。"
+        },
+        {
+          "cat": "transport",
+          "text": "1c39f49769 改造地狱猪灵交易所段步行道。"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "date": "2026-03-20",
+      "displayYear": "2026年",
+      "displayDate": "3月20日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 启动市集南光速船线路改造计划，拆除原光速船站。"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "date": "2026-04-12",
+      "displayYear": "2026年",
+      "displayDate": "4月12日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 开始设计光速船站。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修成蛙鸣灯农场。"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "date": "2026-04-26",
+      "displayYear": "2026年",
+      "displayDate": "4月26日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 更新牧场顶端照明设施，修建深色橡木树场。"
+        },
+        {
+          "cat": "transport",
+          "text": "光速船站点进入建设阶段。"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "date": "2026-05-01",
+      "displayYear": "2026年",
+      "displayDate": "5月1日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 完成新市集南光速船站外壳建造工程，设计光速船地下站台大厅。"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "date": "2026-05-02",
+      "displayYear": "2026年",
+      "displayDate": "5月2日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 改道一号线并进行装潢。"
+        },
+        {
+          "cat": "industry",
+          "text": "lxy 增加竹子机充电宝模式。"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "date": "2026-05-10",
+      "displayYear": "2026年",
+      "displayDate": "5月10日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 交付城区道路系统改造设计图（附改造工程计划图；并未直接照搬实践，实际改造有所出入）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/city-road-plan.jpg",
+          "caption": "城区道路改造工程计划图",
+          "width": 1600,
+          "height": 1199
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "date": "2026-05-16",
+      "displayYear": "2026年",
+      "displayDate": "5月16日",
+      "era": "era-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 对于两个五周计划进行述职：“五周计划锚定了服务器中期内的建设活动，尽管完成情况美中不足，但是这对于服务器的发展起到了促进作用。”随后再次起草第三、第四个五周计划（附计划剪影照片）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/five-week-plan-3-4.jpg",
+          "caption": "第三、四个五周计划剪影",
+          "width": 1280,
+          "height": 1707
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "date": "2026-05-17",
+      "displayYear": "2026年",
+      "displayDate": "5月17日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 拆除旧竹林沙站，完成樱花庄园周围路段的建设。"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "date": "2026-05-24",
+      "displayYear": "2026年",
+      "displayDate": "5月24日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 完成樱花庄园站至丛林海岸站的重修。"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "date": "2026-05-31",
+      "displayYear": "2026年",
+      "displayDate": "5月31日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "fish 完成樱花庄园站建设。"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "date": "2026-06-07",
+      "displayYear": "2026年",
+      "displayDate": "6月7日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 于 ojolm 处修建中式小建筑。"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "date": "2026-06-19",
+      "displayYear": "2026年",
+      "displayDate": "6月19日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 改道三号线家至樱花庄园路段，修葺木栈道。"
+        },
+        {
+          "cat": "build",
+          "text": "恢复烟花广场南侧、樱花庄园沿湖生态。"
+        },
+        {
+          "cat": "industry",
+          "text": "修建伪和平设施。"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "date": "2026-06-20",
+      "displayYear": "2026年",
+      "displayDate": "6月20日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 开始修建主城新道路系统。"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "date": "2026-06-21",
+      "displayYear": "2026年",
+      "displayDate": "6月21日",
+      "era": "era-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 建成新凋零骷髅塔。"
+        },
+        {
+          "cat": "event",
+          "text": "服务器迈进大信标时代。"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "date": "2026-06-27",
+      "displayYear": "2026年",
+      "displayDate": "6月27日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "lxy 铲除紫颂果农场。"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "date": "2026-06-28",
+      "displayYear": "2026年",
+      "displayDate": "6月28日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修成 gudman 樱花晶塔与主城丛林晶塔。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 修成 ojolm 广场；xyb 修成古曼寺。"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "date": "2026-07-12",
+      "displayYear": "2026年",
+      "displayDate": "7月12日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 启动农业中枢建设。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 进行 ojolm 区域的道路杂化及装潢工程。"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "date": "2026-07-18",
+      "displayYear": "2026年",
+      "displayDate": "7月18日",
+      "era": "era-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 完成农业中枢建设工程，并与 lxy 一同完成周边地形修正。"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "date": "2026-07-19",
+      "displayYear": "2026年",
+      "displayDate": "7月19日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 开启 11 号线红沙南至合欢村一段观光线路，拆除 11 号线支线。"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "date": "2026-07-21",
+      "displayYear": "2026年",
+      "displayDate": "7月21日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 完成观光线路建设。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 完成旧光速船拆除痕迹覆盖，修缮站前广场风貌。"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "date": "2026-07-23",
+      "displayYear": "2026年",
+      "displayDate": "7月23日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修建烈焰人塔。"
+        },
+        {
+          "cat": "build",
+          "text": "xyb 开建怿劾园。"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "date": "2026-07-24",
+      "displayYear": "2026年",
+      "displayDate": "7月24日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 修建附魔台。"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "date": "2026-07-25",
+      "displayYear": "2026年",
+      "displayDate": "7月25日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修建自动云杉树场。"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "date": "2026-07-27",
+      "displayYear": "2026年",
+      "displayDate": "7月27日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修建平原晶塔。"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "date": "2026-07-28",
+      "displayYear": "2026年",
+      "displayDate": "7月28日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 建成怿劾园。"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "date": "2026-08-01",
+      "displayYear": "2026年",
+      "displayDate": "8月1日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 开建五号桥，连接园林区与 ojolm 区。"
+        },
+        {
+          "cat": "build",
+          "text": "开发金沙滩区域，icu 开建滨海酒店，fbw 修建 svv 小屋；fish 主持监狱项目迈入新阶段。"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "date": "2026-08-02",
+      "displayYear": "2026年",
+      "displayDate": "8月2日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 起建逊嘉苑。"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "date": "2026-08-03",
+      "displayYear": "2026年",
+      "displayDate": "8月3日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 修成五号桥；1c39f49769 完成改造地狱门。"
+        },
+        {
+          "cat": "build",
+          "text": "fbw 修成 svv 小屋。"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "date": "2026-08-04",
+      "displayYear": "2026年",
+      "displayDate": "8月4日",
+      "era": "era-4",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 注册新域名 ojolm.dog。"
+        },
+        {
+          "cat": "transport",
+          "text": "1c39f49769 拆除烟花广场站站台，拆除 8 号线家至沙湖站线路；lxy 与 1c39f49769 联合完成主城区道路铺设。"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "date": "2026-08-05",
+      "displayYear": "2026年",
+      "displayDate": "8月5日",
+      "era": "era-4",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 修成彩虹信标；竞技场更名潘多拉区。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy、1c39f49769 联合修建光速船至烟花广场，拆除 6 号线家至沙湖村站线路。"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "date": "2026-08-06",
+      "displayYear": "2026年",
+      "displayDate": "8月6日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "光速船 S2 段拆除，并延长至烟花广场。"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "date": "2026-08-07",
+      "displayYear": "2026年",
+      "displayDate": "8月7日",
+      "era": "era-4",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "服务器三周年庆典，各部欣赏了烟花，并举办找宝藏大赛，海蜇摘得桂冠。"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "date": "2026-08-09",
+      "displayYear": "2026年",
+      "displayDate": "8月9日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 于主城北修建音乐盒。"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "date": "2026-08-13",
+      "displayYear": "2026年",
+      "displayDate": "8月13日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 设计并于 ojolm 起建瞭望塔；1c39f49769 于晨曦酒庄区开建 warm 信标塔。"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "date": "2026-08-14",
+      "displayYear": "2026年",
+      "displayDate": "8月14日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 完成建设 warm 信标塔；lxy 完成建设瞭望塔。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 于主城北开建石英交易所。"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "date": "2026-08-16",
+      "displayYear": "2026年",
+      "displayDate": "8月16日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修成石英交易所。"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "date": "2026-08-18",
+      "displayYear": "2026年",
+      "displayDate": "8月18日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 开始建设铁路文化展览馆。"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "date": "2026-08-19",
+      "displayYear": "2026年",
+      "displayDate": "8月19日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 拆除刷雪机。"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "date": "2026-08-20",
+      "displayYear": "2026年",
+      "displayDate": "8月20日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 于主城河开建潮涌核心信标塔。"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "date": "2026-08-22",
+      "displayYear": "2026年",
+      "displayDate": "8月22日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 完成潮涌核心信标塔。"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "date": "2026-08-23",
+      "displayYear": "2026年",
+      "displayDate": "8月23日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 于园林区开建小仓库。"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "date": "2026-08-24",
+      "displayYear": "2026年",
+      "displayDate": "8月24日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 完成建设小仓库。"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "date": "2026-08-25",
+      "displayYear": "2026年",
+      "displayDate": "8月25日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 开始建设盘龙哨塔。"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "date": "2026-08-26",
+      "displayYear": "2026年",
+      "displayDate": "8月26日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 完成铁路展览馆历史厅建造，并开始进行市集南杂化工程。"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "date": "2026-08-29",
+      "displayYear": "2026年",
+      "displayDate": "8月29日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 开始建设微软广场。"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "date": "2026-08-30",
+      "displayYear": "2026年",
+      "displayDate": "8月30日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 完成建设盘龙哨塔。"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "date": "2026-09-06",
+      "displayYear": "2026年",
+      "displayDate": "9月6日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 修建承影塔。"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "date": "2026-10-01",
+      "displayYear": "2026年",
+      "displayDate": "10月1日",
+      "era": "era-5",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 更新 MC 服务器版本。"
+        },
+        {
+          "cat": "build",
+          "text": "拆卸全图部分地区地图画。"
+        },
+        {
+          "cat": "transport",
+          "text": "修成光速船站地下部分。"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "date": "2026-10-02",
+      "displayYear": "2026年",
+      "displayDate": "10月2日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 修成微软广场。"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "date": "2026-10-24",
+      "displayYear": "2026年",
+      "displayDate": "10月24日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 修成逊嘉苑。"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "date": "2026-11-01",
+      "displayYear": "2026年",
+      "displayDate": "11月1日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 起建绯烟楼。"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "date": "2026-11-02",
+      "displayYear": "2026年",
+      "displayDate": "11月2日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "fish 于市集南村民交易所旁修建灯火工坊。"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "date": "2026-11-03",
+      "displayYear": "2026年",
+      "displayDate": "11月3日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 修成图书馆前的音乐盒装修。"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "date": "2026-11-11",
+      "displayYear": "2026年",
+      "displayDate": "11月11日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "fish 修成红石工坊。"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "date": "2026-11-15",
+      "displayYear": "2026年",
+      "displayDate": "11月15日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "icu 完工酒店。"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "date": "2026-11-19",
+      "displayYear": "2026年",
+      "displayDate": "11月19日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 修成市集南道路系统。"
+        }
+      ]
+    }
+  ]
+}

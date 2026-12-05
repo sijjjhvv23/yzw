@@ -8,7 +8,7 @@
 
 YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部内联在每个 .html 内，无框架、无构建工具、无 npm。浏览器直接打开 .html 即可预览，无需本地服务器。
 
-托管于 GitHub Pages（`sijjjhvv23/yzw`）。本地修改网页后可通过 `tools/publish.cmd`（调用 `tools/publish.ps1`）一键安全发布：脚本会自动保护线上后台提交的 `data/pubg-data.json` 与 `data/mc-news.json`（先丢弃本地对已跟踪 JSON 的误改并执行 `git pull --rebase` 再推送，绝不使用 `--force`）。
+托管于 GitHub Pages（`sijjjhvv23/yzw`）。本地修改网页后可通过 `tools/publish.cmd`（调用 `tools/publish.ps1`）一键安全发布：脚本会自动保护线上后台提交的 `data/pubg-data.json`、`data/mc-news.json` 与 `data/mc-history.json`（先丢弃本地对已跟踪 JSON 的误改并执行 `git pull --rebase` 再推送，绝不使用 `--force`）。
 
 ## 文件清单与状态
 
@@ -26,16 +26,17 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | data/pubg-data.json | 数据 | PUBG 区统一数据源（得分、日志、蓝洞定律、规则），供四个 PUBG 前台页面实时读取 |
 | news.html | 完成 | 新闻列表，内联 NEWS_LIST 兜底并自动读取 `data/mc-news.json` |
 | news-detail.html | 完成 | 新闻详情，内联 NEWS_DATA 兜底并自动读取 `data/mc-news.json` |
-| mc-admin.html | 完成 | MC 区新闻管理后台（MC 各页顶栏右上角提供入口）：管理员密码登录，创建/编辑/排序新闻，支持段落/小标题/多图（含自动压缩与图注）自由混排、原版实时预览、GitHub API 在线直推与 JSON 导入导出 |
+| mc-admin.html | 完成 | MC 区统一管理后台（MC 各页顶栏右上角提供入口）：管理员密码登录，支持“新闻管理”与“历史编年史”双标签页，覆盖新闻排版与历史日期节点/时期/事件/附录图增删改、自动图片压缩、原版实时预览、GitHub API 在线直推与 JSON 导入导出 |
 | data/mc-news.json | 数据 | MC 区新闻统一数据源，供 news.html 与 news-detail.html 实时读取 |
+| data/mc-history.json | 数据 | MC 区历史编年史统一数据源，供 history.html 实时读取 |
 | intro.html | 完成 | 介绍总览，6 张卡片链接到尚未创建的子页 |
 | map.html | 完成 | 地图室：实时地图区块 + 3 张导览图，各带"下载原图"按钮 |
 | faq.html | 完成 | 分类手风琴 FAQ（.faq-category > .faq-item，点击展开） |
-| history.html | 完成 | MC 历史编年史（2025.12–2026.11，83 个日期节点）：5 阶段横幅 + 4 领域筛选（建筑景观/生电工业/交通基建/大事运维）+ 默认倒序时间线 + 3 张史料附录图弹窗查看 |
+| history.html | 完成 | MC 历史编年史，内联 HISTORY_ENTRIES 兜底并自动读取 `data/mc-history.json`：5 阶段横幅 + 4 领域筛选 + 默认倒序时间线 + 史料附录图弹窗查看 |
 | gallery.html | 占位符 | 仅"此页面尚未完成"，待建 |
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
 | docs/news1.md ~ news6.md | 源稿 | 已发布新闻的原始 markdown |
-| tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json` 与 `data/mc-news.json` 不被本地覆盖） |
+| tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json`、`data/mc-news.json` 与 `data/mc-history.json` 不被本地覆盖） |
 | images/ | 资源 | icons/ intro/ maps/ news/ history/ pubg/ 六个子目录 |
 
 **死链**：intro.html 及所有 MC 页面导航下拉菜单指向的 intro-industry.html、intro-build.html、intro-transport.html、intro-region.html、intro-plugin.html、intro-culture.html 六个文件**尚未创建**。
@@ -95,7 +96,7 @@ MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻�
 
 ## 工程约束与高频避坑
 
-- **线上 JSON 保护**：禁止在做纯界面/代码修改时顺带改动本地 `data/pubg-data.json` 或 `data/mc-news.json`；若本次确实从本地修改了 `data/mc-news.json`（如新增/编辑新闻），须提醒用户运行 `tools/publish.cmd` 时在交互提示处输入 `K` 保留该 JSON 改动。
+- **线上 JSON 保护**：禁止在做纯界面/代码修改时顺带改动本地 `data/pubg-data.json`、`data/mc-news.json` 或 `data/mc-history.json`；若本次确实从本地修改了上述 JSON（如初始化/新增数据），须提醒用户运行 `tools/publish.cmd` 时在交互提示处输入 `K` 保留该 JSON 改动。
 - **新闻安全与环境兼容**：列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML；`news-detail.html` 异步拉取 `data/mc-news.json` 须守卫 `typeof fetch === 'function'` 与协议 `['http:', 'https:', 'file:']`，并为本地 `file://` 预览提供 GitHub Raw 图片回退监听（置于 `const NEWS_DATA` 之前）。
 - **Windows PowerShell 5.1 规范**：包含中文的 `.ps1` 文件（如 `tools/publish.ps1`）必须带 UTF-8 BOM（`EF BB BF`）保存；检测 Git 跟踪状态避免在 `$ErrorActionPreference = 'Stop'` 下使用会输出 stderr 的 `--error-unmatch`；Node 多行内联脚本用 here-string 通过标准输入 `| node -` 执行。
 - **UI 与图片性能护栏**：管理后台禁止在 `input` 事件中重渲染当前输入框 DOM（防止丢焦点）；宽表格用 `table-layout: auto` 配横向滚动容器；MC 顶栏 8 项导航在 `769px–960px` 须避让右上角 `.nav-admin`；卡片信息优先精简展示，不重复堆叠标签；非原图下载场景按展示尺寸封顶压缩图片（不透明截图优先转 `.jpg`），超大导览图保留原图作下载，页面内联轻量 `*-preview.jpg`。

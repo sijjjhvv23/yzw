@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>新闻管理后台 - YzwCraft</title>
+    <title>MC 管理后台 - YzwCraft</title>
     <style>
         /* ========== Reset & Base ========== */
         *, *::before, *::after {
@@ -24,6 +24,10 @@
             --gold: #f0a500;
             --gold-soft: rgba(240, 165, 0, 0.14);
             --gold-border: rgba(240, 165, 0, 0.42);
+            --blue: #5b9cf5;
+            --blue-soft: rgba(91, 156, 245, 0.14);
+            --purple: #b088f9;
+            --purple-soft: rgba(176, 136, 249, 0.14);
             --danger: #e94560;
             --danger-soft: rgba(233, 69, 96, 0.14);
             --text: #e0e0e0;
@@ -940,6 +944,306 @@
             word-break: break-all;
         }
 
+        /* ========== History Editor & Preview ========== */
+        .hist-summary-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .hist-filter-bar {
+            display: grid;
+            grid-template-columns: minmax(170px, 0.9fr) minmax(130px, 0.7fr) minmax(0, 1.4fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .hist-list-scroll {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .hist-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.65);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .hist-row.active {
+            border-color: var(--accent-border);
+            background: rgba(78, 204, 163, 0.08);
+        }
+
+        .hist-row-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hist-row-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .hist-row-date {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hist-row-subdate {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .hist-row-era {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 1px 7px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .hist-milestone-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 8px;
+            border-radius: 999px;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+        }
+
+        .hist-row-summary {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hist-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .cat-build { color: var(--accent); background: var(--accent-soft); }
+        .cat-industry { color: var(--gold); background: var(--gold-soft); }
+        .cat-transport { color: var(--blue); background: var(--blue-soft); }
+        .cat-event { color: var(--purple); background: var(--purple-soft); }
+
+        .hist-eras-box {
+            margin-bottom: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.72);
+        }
+
+        .hist-era-row {
+            display: grid;
+            grid-template-columns: 110px 170px minmax(0, 1fr) auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .hist-event-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .hist-event-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .hist-event-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hist-event-head select {
+            width: auto;
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+
+        /* History Live Preview (Matches history.html) */
+        .pv-hist-era-tag {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        .pv-hist-timeline {
+            position: relative;
+            padding-left: 112px;
+        }
+
+        .pv-hist-timeline::before {
+            content: '';
+            position: absolute;
+            left: 100px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: rgba(78, 204, 163, 0.25);
+        }
+
+        .pv-hist-item {
+            position: relative;
+        }
+
+        .pv-hist-date {
+            position: absolute;
+            left: -112px;
+            top: 2px;
+            width: 86px;
+            text-align: right;
+            line-height: 1.3;
+        }
+
+        .pv-hist-date-year {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .pv-hist-date-md {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .pv-hist-dot {
+            position: absolute;
+            left: -16px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 0 0 2px rgba(78, 204, 163, 0.35);
+        }
+
+        .pv-hist-dot.is-milestone {
+            background: var(--gold);
+            box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.35);
+        }
+
+        .pv-hist-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .pv-hist-card.is-milestone {
+            border-color: rgba(240, 165, 0, 0.32);
+            background: linear-gradient(135deg, rgba(240, 165, 0, 0.06) 0%, var(--bg-card) 45%);
+        }
+
+        .pv-hist-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .pv-hist-event-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pv-hist-event-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .pv-hist-event-tag {
+            flex-shrink: 0;
+            margin-top: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        .pv-hist-event-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pv-hist-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .pv-hist-figure {
+            margin: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: rgba(12, 16, 30, 0.72);
+        }
+
+        .pv-hist-figure img {
+            display: block;
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+        }
+
+        .pv-hist-caption {
+            padding: 6px 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
         @media (max-width: 1050px) {
             .editor-workspace {
                 grid-template-columns: 1fr;
@@ -983,6 +1287,26 @@
                 flex-direction: column;
                 align-items: stretch;
             }
+
+            .hist-filter-bar,
+            .hist-era-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hist-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .pv-hist-timeline {
+                padding-left: 0;
+            }
+
+            .pv-hist-timeline::before,
+            .pv-hist-date,
+            .pv-hist-dot {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -993,18 +1317,19 @@
     <section class="login-screen" id="loginScreen">
         <div class="login-card">
             <div class="badge">YzwCraft · Admin</div>
-            <h1>MC 新闻管理后台</h1>
-            <p class="login-desc">请输入管理员密码，验证后即可创建与编辑服务器新闻并直接发布到网站。</p>
+            <h1>MC 管理后台</h1>
+            <p class="login-desc">请输入管理员密码，验证后即可统一管理服务器新闻与历史编年史并直接发布到网站。</p>
             <form id="loginForm">
                 <div class="field">
                     <label for="adminPassword">管理员密码</label>
                     <input type="password" id="adminPassword" placeholder="请输入密码" autocomplete="current-password" required>
                 </div>
                 <div class="error-text" id="loginError"></div>
-                <button type="submit" class="btn btn-accent btn-full">进入新闻管理后台</button>
+                <button type="submit" class="btn btn-accent btn-full">进入管理后台</button>
             </form>
             <div class="login-links">
                 <a href="news.html" class="link-subtle">返回新闻列表</a>
+                <a href="history.html" class="link-subtle">返回历史页</a>
                 <a href="mc.html" class="link-subtle">返回 MC 首页</a>
             </div>
         </div>
@@ -1015,9 +1340,10 @@
         <header class="admin-topbar">
             <div class="topbar-inner">
                 <div class="topbar-brand">
-                    <h1>YzwCraft · MC 新闻管理后台</h1>
+                    <h1>YzwCraft · MC 管理后台</h1>
                     <span class="status-pill" id="dirtyPill">已同步</span>
                     <a href="news.html" class="btn btn-sm">查看新闻页</a>
+                    <a href="history.html" class="btn btn-sm">查看历史页</a>
                     <a href="mc.html" class="btn btn-sm">MC 首页</a>
                 </div>
                 <div class="topbar-actions">
@@ -1034,9 +1360,10 @@
         <main class="admin-main">
             <div class="toast hidden" id="toastBox" role="status" aria-live="polite"></div>
 
-            <nav class="tabs" aria-label="后台功能区">
-                <button type="button" class="tab-btn active" data-tab="news">新闻创建与编辑</button>
-                <button type="button" class="tab-btn" data-tab="settings">服务器与密码设置</button>
+            <nav class="tabs" aria-label="后台功能区" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="news" role="tab" aria-selected="true">新闻管理</button>
+                <button type="button" class="tab-btn" data-tab="history" role="tab" aria-selected="false">历史编年史</button>
+                <button type="button" class="tab-btn" data-tab="settings" role="tab" aria-selected="false">服务器与密码设置</button>
             </nav>
 
             <!-- Tab 1: 新闻创建与编辑 -->
@@ -1075,16 +1402,74 @@
                 </div>
             </section>
 
-            <!-- Tab 2: 服务器与密码设置 -->
+            <!-- Tab 2: 历史编年史编辑 -->
+            <section id="tab-history" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <div class="inline-actions">
+                            <h2 class="panel-title">历史日期节点列表</h2>
+                            <span class="hist-summary-pill" id="historySummaryBadge">0 个节点</span>
+                        </div>
+                        <div class="inline-actions">
+                            <button type="button" class="btn btn-accent btn-sm" id="btnAddHistoryEntry">+ 新增历史节点</button>
+                            <button type="button" class="btn btn-sm" id="btnToggleHistSort">排序：最新在前</button>
+                            <button type="button" class="btn btn-sm" id="btnToggleErasPanel">管理发展时期</button>
+                        </div>
+                    </div>
+                    <p class="panel-hint">
+                        编辑或新增 MC 历史编年史节点（同步写入 data/mc-history.json，history.html 打开后会自动拉取最新内容）。每个日期节点可包含多条分类事件及史料附录图片；前台默认按时间倒序展示，并仅在每条文字左侧显示分类标签。
+                    </p>
+
+                    <div class="hist-eras-box hidden" id="erasManagerPanel">
+                        <div class="panel-head" style="margin-bottom: 10px;">
+                            <strong style="font-size: 14px; color: #fff;">发展时期划分设置</strong>
+                            <button type="button" class="btn btn-accent btn-xs" id="btnAddEra">+ 添加发展时期</button>
+                        </div>
+                        <p class="panel-hint" style="margin-bottom: 10px;">
+                            建议按倒序排列（最新时期在最上方，对应前台默认倒序渲染顺序）；已被节点引用的时期无法直接删除。
+                        </p>
+                        <div id="erasManagerList"></div>
+                    </div>
+
+                    <div class="hist-filter-bar">
+                        <select id="histFilterEra" aria-label="按发展时期筛选"></select>
+                        <select id="histFilterCat" aria-label="按事件分类筛选">
+                            <option value="all">全部分类</option>
+                            <option value="build">建筑景观</option>
+                            <option value="industry">生电工业</option>
+                            <option value="transport">交通基建</option>
+                            <option value="event">大事运维</option>
+                        </select>
+                        <input type="search" id="histSearchInput" placeholder="搜索日期、玩家或事件关键词...">
+                    </div>
+
+                    <div class="hist-list-scroll" id="historyEntryList"></div>
+                </div>
+
+                <div id="historyWorkspace" class="editor-workspace">
+                    <div class="editor-col" id="historyEditorColumn"></div>
+
+                    <aside class="preview-col">
+                        <div class="preview-card">
+                            <div class="panel-head" style="margin-bottom: 12px;">
+                                <h2 class="panel-title">历史页卡片实时预览</h2>
+                            </div>
+                            <div class="preview-scroll" id="historyLivePreview"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Tab 3: 服务器与密码设置 -->
             <section id="tab-settings" class="tab-panel hidden">
                 <div class="panel-card">
                     <div class="panel-head">
                         <h2 class="panel-title">GitHub Pages 在线直推设置</h2>
                     </div>
                     <p class="panel-hint">
-                        配置 GitHub 仓库与 Fine-Grained Personal Access Token（需对当前仓库开启 Contents: Read and write 权限）后，可直接在线上传图片与发布 data/mc-news.json。凭据仅保存在当前浏览器的 localStorage 中；若已在同浏览器的 PUBG 管理后台配置过仓库与 Token，首次进入本后台会自动沿用连接凭据。
+                        配置 GitHub 仓库与 Fine-Grained Personal Access Token（需对当前仓库开启 Contents: Read and write 权限）后，可直接在线上传图片并发布 data/mc-news.json 与 data/mc-history.json。凭据仅保存在当前浏览器的 localStorage 中；若已在同浏览器的 PUBG 管理后台配置过仓库与 Token，首次进入本后台会自动沿用连接凭据。
                     </p>
-                    <div class="grid-3">
+                    <div class="grid-2">
                         <div class="field">
                             <label for="ghRepo">GitHub 仓库（格式：用户名/仓库名）</label>
                             <input type="text" id="ghRepo" placeholder="例如：sijjjhvv23/yzw">
@@ -1093,9 +1478,15 @@
                             <label for="ghBranch">分支名</label>
                             <input type="text" id="ghBranch" placeholder="main">
                         </div>
+                    </div>
+                    <div class="grid-2">
                         <div class="field">
-                            <label for="ghPath">数据文件路径</label>
+                            <label for="ghPath">新闻数据文件路径</label>
                             <input type="text" id="ghPath" placeholder="data/mc-news.json">
+                        </div>
+                        <div class="field">
+                            <label for="ghHistoryPath">历史数据文件路径</label>
+                            <input type="text" id="ghHistoryPath" placeholder="data/mc-history.json">
                         </div>
                     </div>
                     <div class="field">
@@ -1114,7 +1505,7 @@
                         <h2 class="panel-title">本地直接编辑与安全发布说明</h2>
                     </div>
                     <p class="panel-hint" style="margin-bottom: 0;">
-                        如在无 Token 的环境下使用，可点击顶栏“导出 mc-news.json”，覆盖保存到网站根目录的 data/mc-news.json 并随图片一同提交推送。使用仓库自带的 tools/publish.cmd 一键发布工具时，脚本会自动保护 GitHub 上已在线发布的新闻 JSON 不被本地旧版本覆盖。
+                        如在无 Token 的环境下使用，可在对应标签页点击顶栏“导出 JSON”下载 mc-news.json 或 mc-history.json，覆盖保存到网站根目录 data/ 下并随图片一同提交推送。使用仓库自带的 tools/publish.cmd 一键发布工具时，脚本会自动保护 GitHub 上已在线发布的新闻与历史 JSON 不被本地旧版本覆盖。
                     </p>
                 </div>
 
@@ -1146,6 +1537,7 @@
         const GH_CONFIG_KEY = 'yzw_mc_gh_config_v1';
         const PUBG_GH_CONFIG_KEY = 'yzw_pubg_gh_config_v1';
         const DRAFT_KEY = 'yzw_mc_admin_draft_v1';
+        const HISTORY_DRAFT_KEY = 'yzw_mc_history_draft_v1';
 
         const TYPE_LABELS = {
             achievement: '成就',
@@ -1163,6 +1555,28 @@
             'https://ojolm.icu/data/mc-news.json',
             'https://sijjjhvv23.github.io/yzw/data/mc-news.json',
             'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-news.json'
+        ];
+
+        const REMOTE_HISTORY_URLS = [
+            'https://ojolm.icu/data/mc-history.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-history.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-history.json'
+        ];
+
+        const HISTORY_CATEGORIES = [
+            { id: 'build', label: '建筑景观', className: 'cat-build' },
+            { id: 'industry', label: '生电工业', className: 'cat-industry' },
+            { id: 'transport', label: '交通基建', className: 'cat-transport' },
+            { id: 'event', label: '大事运维', className: 'cat-event' }
+        ];
+        const HISTORY_CAT_MAP = Object.fromEntries(HISTORY_CATEGORIES.map(c => [c.id, c]));
+
+        const DEFAULT_ERAS = [
+            { id: 'era-5', span: '2026.09 — 2026.11', title: '地标落成与细节完善期' },
+            { id: 'era-4', span: '2026.08',           title: '三周年暑期建设高潮期' },
+            { id: 'era-3', span: '2026.06 — 2026.07', title: '大信标时代与城区焕新期' },
+            { id: 'era-2', span: '2026.03 — 2026.05', title: '五周计划与交通革新期' },
+            { id: 'era-1', span: '2025.12 — 2026.02', title: '樱花庄园与工业奠基期' }
         ];
 
         const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
@@ -1250,18 +1664,65 @@
             return src.replace(/^\/+/, '');
         }
 
+        function deriveDisplayDate(dateStr) {
+            const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return { displayYear: '', displayDate: String(dateStr || '') };
+            return {
+                displayYear: m[1] + '年',
+                displayDate: Number(m[2]) + '月' + Number(m[3]) + '日'
+            };
+        }
+
+        function syncThumbElement(thumbEl, rawSrc, thumbClass, altText) {
+            if (!thumbEl) return;
+            const cleanOrig = normalizeImageSrc(rawSrc);
+            const nextSrc = resolveAdminImagePreview(rawSrc);
+            if (!nextSrc) return;
+            if (thumbEl.tagName === 'IMG') {
+                thumbEl.dataset.fallbackApplied = '';
+                thumbEl.setAttribute('data-orig-src', cleanOrig);
+                thumbEl.src = nextSrc;
+            } else {
+                const img = document.createElement('img');
+                if (thumbEl.id) img.id = thumbEl.id;
+                img.className = thumbClass;
+                img.alt = altText || '';
+                img.setAttribute('data-orig-src', cleanOrig);
+                img.src = nextSrc;
+                thumbEl.replaceWith(img);
+            }
+        }
+
         // ==================== 应用状态 ====================
         const DEFAULT_DATA = {
             updatedAt: '',
             articles: []
         };
 
+        const DEFAULT_HISTORY_DATA = {
+            updatedAt: '',
+            eras: structuredClone(DEFAULT_ERAS),
+            entries: []
+        };
+
+        let activeTab = 'news';
         let state = structuredClone(DEFAULT_DATA);
         let selectedArticleIdx = 0;
         let previewMode = 'detail';
         let compressOnUpload = true;
         let bulkPanelOpen = false;
+        let isNewsDirty = false;
+        let isHistoryDirty = false;
         let isDirty = false;
+
+        let historyState = structuredClone(DEFAULT_HISTORY_DATA);
+        let selectedHistoryId = null;
+        let historyFilterEra = 'all';
+        let historyFilterCat = 'all';
+        let historySearchQuery = '';
+        let historySortOrder = 'desc';
+        let erasPanelOpen = false;
+
         const mediaPreviewMap = new Map();
 
         function resolveAdminImagePreview(rawSrc) {
@@ -1340,17 +1801,40 @@
             }
         }
 
-        function setDirty(flag) {
-            isDirty = flag;
+        function updateDirtyPill() {
             const pill = document.getElementById('dirtyPill');
-            if (flag) {
-                pill.textContent = '有未保存修改';
-                pill.classList.add('dirty');
-                try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (_) {}
+            const anyDirty = isNewsDirty || isHistoryDirty;
+            pill.classList.toggle('dirty', anyDirty);
+            if (isNewsDirty && isHistoryDirty) {
+                pill.textContent = '新闻与历史有未保存修改';
+            } else if (isNewsDirty) {
+                pill.textContent = '新闻有未保存修改';
+            } else if (isHistoryDirty) {
+                pill.textContent = '历史有未保存修改';
             } else {
                 pill.textContent = '已同步';
-                pill.classList.remove('dirty');
             }
+        }
+
+        function setNewsDirty(flag) {
+            isNewsDirty = Boolean(flag);
+            isDirty = isNewsDirty;
+            if (isNewsDirty) {
+                try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (_) {}
+            }
+            updateDirtyPill();
+        }
+
+        function setDirty(flag) {
+            setNewsDirty(flag);
+        }
+
+        function setHistoryDirty(flag) {
+            isHistoryDirty = Boolean(flag);
+            if (isHistoryDirty) {
+                try { localStorage.setItem(HISTORY_DRAFT_KEY, JSON.stringify(historyState)); } catch (_) {}
+            }
+            updateDirtyPill();
         }
 
         function showToast(htmlMsg, isError = false) {
@@ -1393,40 +1877,79 @@
         });
 
         // ==================== Tab 切换 ====================
+        function switchTab(target) {
+            activeTab = target || 'news';
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const isAct = b.getAttribute('data-tab') === activeTab;
+                b.classList.toggle('active', isAct);
+                b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            });
+            document.querySelectorAll('.tab-panel').forEach(p => {
+                p.classList.toggle('hidden', p.id !== 'tab-' + activeTab);
+            });
+            const exportBtn = document.getElementById('btnExport');
+            if (exportBtn) {
+                exportBtn.textContent = activeTab === 'history' ? '导出 mc-history.json' : '导出 mc-news.json';
+            }
+        }
+
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const target = btn.getAttribute('data-tab');
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-                document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+                switchTab(btn.getAttribute('data-tab'));
             });
         });
 
         // ==================== 数据加载 ====================
-        async function fetchServerData() {
-            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
-                ? REMOTE_DATA_URLS
-                : ['data/mc-news.json', ...REMOTE_DATA_URLS];
+        async function fetchJsonFromUrls(urls, validator) {
             for (const base of urls) {
                 try {
                     const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
                     if (res.ok) {
                         const data = await res.json();
-                        if (data && Array.isArray(data.articles)) {
-                            normalizeState(data);
-                            renderAll();
-                            setDirty(false);
-                            showToast('已从服务器加载最新 data/mc-news.json（共 ' + state.articles.length + ' 篇新闻）。');
-                            return true;
-                        }
+                        if (validator(data)) return data;
                     }
                 } catch (_) {}
+            }
+            return null;
+        }
+
+        async function fetchServerData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_DATA_URLS
+                : ['data/mc-news.json', ...REMOTE_DATA_URLS];
+            const data = await fetchJsonFromUrls(urls, d => d && Array.isArray(d.articles));
+            if (data) {
+                normalizeState(data);
+                renderAll();
+                setNewsDirty(false);
+                return true;
+            }
+            return false;
+        }
+
+        async function fetchHistoryServerData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_HISTORY_URLS
+                : ['data/mc-history.json', ...REMOTE_HISTORY_URLS];
+            const data = await fetchJsonFromUrls(urls, d => d && Array.isArray(d.entries));
+            if (data) {
+                normalizeHistoryState(data);
+                renderHistoryAll();
+                setHistoryDirty(false);
+                return true;
             }
             return false;
         }
 
         async function initData() {
-            const loaded = await fetchServerData();
-            if (!loaded) {
+            const [newsLoaded, histLoaded] = await Promise.all([
+                fetchServerData(),
+                fetchHistoryServerData()
+            ]);
+
+            let restoredDrafts = 0;
+            if (!newsLoaded) {
+                let recovered = false;
                 try {
                     const draft = localStorage.getItem(DRAFT_KEY);
                     if (draft) {
@@ -1434,23 +1957,67 @@
                         if (parsed && Array.isArray(parsed.articles)) {
                             normalizeState(parsed);
                             renderAll();
-                            setDirty(true);
-                            showToast('当前为本地离线模式，已恢复上次未发布的本地草稿。');
-                            return;
+                            setNewsDirty(true);
+                            recovered = true;
+                            restoredDrafts += 1;
                         }
                     }
                 } catch (_) {}
-                normalizeState(DEFAULT_DATA);
-                renderAll();
-                setDirty(false);
-                showToast('未能自动读取远程 data/mc-news.json（可点击“导入 JSON”载入 data/mc-news.json，或直接创建新新闻）。', true);
+                if (!recovered) {
+                    normalizeState(DEFAULT_DATA);
+                    renderAll();
+                    setNewsDirty(false);
+                }
+            }
+
+            if (!histLoaded) {
+                let recovered = false;
+                try {
+                    const draft = localStorage.getItem(HISTORY_DRAFT_KEY);
+                    if (draft) {
+                        const parsed = JSON.parse(draft);
+                        if (parsed && Array.isArray(parsed.entries)) {
+                            normalizeHistoryState(parsed);
+                            renderHistoryAll();
+                            setHistoryDirty(true);
+                            recovered = true;
+                            restoredDrafts += 1;
+                        }
+                    }
+                } catch (_) {}
+                if (!recovered) {
+                    normalizeHistoryState(DEFAULT_HISTORY_DATA);
+                    renderHistoryAll();
+                    setHistoryDirty(false);
+                }
+            }
+
+            if (newsLoaded && histLoaded) {
+                showToast(`已从服务器加载最新数据（新闻 ${state.articles.length} 篇 · 历史 ${historyState.entries.length} 个节点）。`);
+            } else if (restoredDrafts > 0 && !newsLoaded && !histLoaded) {
+                showToast('当前为本地离线模式，已恢复上次未发布的本地草稿。');
+            } else if (newsLoaded || histLoaded) {
+                const okParts = [];
+                const missParts = [];
+                if (newsLoaded) okParts.push(`新闻 ${state.articles.length} 篇`); else missParts.push('data/mc-news.json');
+                if (histLoaded) okParts.push(`历史 ${historyState.entries.length} 个节点`); else missParts.push('data/mc-history.json');
+                showToast(`已加载 ${okParts.join('、')}；${missParts.join('、')} 未能自动读取（可点击“导入 JSON”载入）。`, true);
+            } else {
+                showToast('未能自动读取远程 data/mc-news.json 与 data/mc-history.json（可点击“导入 JSON”载入，或直接新建内容）。', true);
             }
         }
 
         document.getElementById('btnReload').addEventListener('click', async () => {
-            const ok = await fetchServerData();
-            if (!ok) {
-                showToast('未能拉取服务器 data/mc-news.json（本地离线预览时请使用“导入 JSON”选择 data/mc-news.json）。', true);
+            const [newsOk, histOk] = await Promise.all([
+                fetchServerData(),
+                fetchHistoryServerData()
+            ]);
+            if (newsOk && histOk) {
+                showToast(`已从服务器重新加载最新数据（新闻 ${state.articles.length} 篇 · 历史 ${historyState.entries.length} 个节点）。`);
+            } else if (newsOk || histOk) {
+                showToast(`已重新加载部分数据（新闻：${newsOk ? state.articles.length + ' 篇' : '失败'}；历史：${histOk ? historyState.entries.length + ' 个节点' : '失败'}）。`, true);
+            } else {
+                showToast('未能拉取服务器 JSON 数据（本地离线预览时请使用“导入 JSON”选择对应文件）。', true);
             }
         });
 
@@ -1811,14 +2378,15 @@
 
         async function prepareImageForUpload(file) {
             const origExt = getSafeImageExt(file);
-            if (!compressOnUpload || file.type === 'image/gif' || origExt === 'gif') {
-                return { blob: file, ext: origExt, compressed: false };
-            }
-            let img;
+            let img = null;
             try {
                 img = await loadImageFromFile(file);
-            } catch (_) {
-                return { blob: file, ext: origExt, compressed: false };
+            } catch (_) {}
+            const origW = img ? img.naturalWidth : undefined;
+            const origH = img ? img.naturalHeight : undefined;
+
+            if (!compressOnUpload || file.type === 'image/gif' || origExt === 'gif' || !img) {
+                return { blob: file, ext: origExt, compressed: false, width: origW, height: origH };
             }
 
             const maxW = 1472;
@@ -1830,7 +2398,7 @@
             canvas.width = targetW;
             canvas.height = targetH;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return { blob: file, ext: origExt, compressed: false };
+            if (!ctx) return { blob: file, ext: origExt, compressed: false, width: origW, height: origH };
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, targetW, targetH);
@@ -1850,27 +2418,26 @@
             if (hasAlpha) {
                 const pngBlob = await canvasToBlob(canvas, 'image/png');
                 if (pngBlob && (scale < 1 || pngBlob.size < file.size)) {
-                    return { blob: pngBlob, ext: 'png', compressed: true };
+                    return { blob: pngBlob, ext: 'png', compressed: true, width: targetW, height: targetH };
                 }
-                return { blob: file, ext: origExt, compressed: false };
+                return { blob: file, ext: origExt, compressed: false, width: origW, height: origH };
             }
 
             // 不透明图片且需要缩放或原体积超过 140KB 时转为 JPEG Q=0.82
             if (scale < 1 || file.size > 140 * 1024 || origExt === 'png') {
                 const jpgBlob = await canvasToBlob(canvas, 'image/jpeg', 0.82);
                 if (jpgBlob && (scale < 1 || jpgBlob.size < file.size)) {
-                    return { blob: jpgBlob, ext: 'jpg', compressed: true };
+                    return { blob: jpgBlob, ext: 'jpg', compressed: true, width: targetW, height: targetH };
                 }
             }
-            return { blob: file, ext: origExt, compressed: false };
+            return { blob: file, ext: origExt, compressed: false, width: origW, height: origH };
         }
 
-        async function uploadNewsImages(files, prefixTag) {
-            const art = getCurrentArticle();
-            if (!art || !files || files.length === 0) return [];
+        async function uploadImagesToGitHub(files, buildRepoPath, commitPrefix) {
+            if (!files || files.length === 0) return [];
             const cfg = getGhConfig();
             if (!cfg.repo || !cfg.token) {
-                document.querySelector('[data-tab="settings"]').click();
+                switchTab('settings');
                 showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，然后再直接上传图片；若手动维护图片，可直接在输入框填写路径。', true);
                 return [];
             }
@@ -1892,14 +2459,14 @@
                 }
                 const prepared = await prepareImageForUpload(rawFile);
                 const stamp = Date.now().toString(36) + '-' + (i + 1);
-                const repoPath = `images/news/news-${art.id}-${prefixTag}-${stamp}.${prepared.ext}`;
+                const repoPath = buildRepoPath(stamp, prepared.ext);
                 const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${repoPath}`;
                 const buf = await prepared.blob.arrayBuffer();
                 const res = await fetch(apiUrl, {
                     method: 'PUT',
                     headers,
                     body: JSON.stringify({
-                        message: `Upload MC news image: ${repoPath}`,
+                        message: `${commitPrefix}: ${repoPath}`,
                         content: arrayBufferToBase64(buf),
                         branch: cfg.branch
                     })
@@ -1914,10 +2481,32 @@
                     repoPath,
                     origKB: Math.round(rawFile.size / 1024),
                     newKB: Math.round(prepared.blob.size / 1024),
-                    compressed: prepared.compressed
+                    compressed: prepared.compressed,
+                    width: prepared.width,
+                    height: prepared.height
                 });
             }
             return uploaded;
+        }
+
+        async function uploadNewsImages(files, prefixTag) {
+            const art = getCurrentArticle();
+            if (!art) return [];
+            return uploadImagesToGitHub(
+                files,
+                (stamp, ext) => `images/news/news-${art.id}-${prefixTag}-${stamp}.${ext}`,
+                'Upload MC news image'
+            );
+        }
+
+        async function uploadHistoryImages(files, entry) {
+            if (!entry) return [];
+            const safeDate = String(entry.date || todayString()).replace(/[^0-9-]/g, '') || 'node';
+            return uploadImagesToGitHub(
+                files,
+                (stamp, ext) => `images/history/history-${safeDate}-${stamp}.${ext}`,
+                'Upload MC history image'
+            );
         }
 
         // ==================== 事件委托（保持焦点稳定） ====================
@@ -2022,23 +2611,7 @@
                 art[artField] = e.target.value;
                 if (artField === 'titleImage') {
                     // 仅更新缩略图与列表行缩略图，保留输入框焦点
-                    const coverThumb = document.getElementById('coverThumb');
-                    const nextSrc = resolveAdminImagePreview(art.titleImage);
-                    if (coverThumb) {
-                        if (nextSrc && coverThumb.tagName === 'IMG') {
-                            coverThumb.dataset.fallbackApplied = '';
-                            coverThumb.setAttribute('data-orig-src', normalizeImageSrc(art.titleImage));
-                            coverThumb.src = nextSrc;
-                        } else if (nextSrc) {
-                            const img = document.createElement('img');
-                            img.id = 'coverThumb';
-                            img.className = 'cover-thumb';
-                            img.alt = '封面预览';
-                            img.setAttribute('data-orig-src', normalizeImageSrc(art.titleImage));
-                            img.src = nextSrc;
-                            coverThumb.replaceWith(img);
-                        }
-                    }
+                    syncThumbElement(document.getElementById('coverThumb'), art.titleImage, 'cover-thumb', '封面预览');
                     renderArticleList();
                 } else {
                     updateActiveRowSummary();
@@ -2064,21 +2637,7 @@
                 if (bField === 'src') {
                     const card = document.querySelector(`[data-block-card="${bIdx}"]`);
                     const thumb = card ? card.querySelector('.img-block-thumb, .img-block-empty') : null;
-                    const nextSrc = resolveAdminImagePreview(block.src);
-                    if (thumb && nextSrc) {
-                        if (thumb.tagName === 'IMG') {
-                            thumb.dataset.fallbackApplied = '';
-                            thumb.setAttribute('data-orig-src', normalizeImageSrc(block.src));
-                            thumb.src = nextSrc;
-                        } else {
-                            const img = document.createElement('img');
-                            img.className = 'img-block-thumb';
-                            img.alt = '';
-                            img.setAttribute('data-orig-src', normalizeImageSrc(block.src));
-                            img.src = nextSrc;
-                            thumb.replaceWith(img);
-                        }
-                    }
+                    syncThumbElement(thumb, block.src, 'img-block-thumb', '');
                 }
                 renderLivePreview();
                 setDirty(true);
@@ -2113,6 +2672,8 @@
             }
             if (e.target.id === 'chkAutoCompress') {
                 compressOnUpload = e.target.checked;
+                const histChk = document.getElementById('chkHistAutoCompress');
+                if (histChk) histChk.checked = compressOnUpload;
                 return;
             }
 
@@ -2378,19 +2939,1010 @@
             return JSON.stringify(state, null, 2) + '\n';
         }
 
+        // ==================== 历史编年史：数据规范化与状态管理 ====================
+        function normalizeHistoryEra(raw, fallbackIdx) {
+            const id = String(raw?.id || '').trim() || `era-${fallbackIdx + 1}`;
+            return {
+                id,
+                span: String(raw?.span ?? '').trim(),
+                title: String(raw?.title ?? '').trim()
+            };
+        }
+
+        function normalizeHistoryEntry(raw, fallbackId, validEraIds, defaultEraId) {
+            const idNum = Number(raw?.id);
+            const date = String(raw?.date || todayString()).trim();
+            const derived = deriveDisplayDate(date);
+            const eraRaw = String(raw?.era || '').trim();
+            const era = validEraIds.has(eraRaw) ? eraRaw : defaultEraId;
+            const events = Array.isArray(raw?.events)
+                ? raw.events.map(ev => ({
+                    cat: HISTORY_CAT_MAP[ev?.cat] ? ev.cat : 'event',
+                    text: String(ev?.text ?? '')
+                }))
+                : [{ cat: 'build', text: '' }];
+            const images = Array.isArray(raw?.images)
+                ? raw.images.map(img => ({
+                    src: String(img?.src ?? '').trim(),
+                    caption: String(img?.caption ?? '').trim(),
+                    width: Number(img?.width) > 0 ? Number(img.width) : 1280,
+                    height: Number(img?.height) > 0 ? Number(img.height) : 720
+                }))
+                : [];
+            const out = {
+                id: Number.isSafeInteger(idNum) && idNum > 0 ? idNum : fallbackId,
+                date,
+                displayYear: String(raw?.displayYear ?? derived.displayYear),
+                displayDate: String(raw?.displayDate ?? derived.displayDate),
+                era,
+                events
+            };
+            if (raw?.milestone) out.milestone = true;
+            if (images.length > 0) out.images = images;
+            return out;
+        }
+
+        function normalizeHistoryState(rawData) {
+            const rawEras = Array.isArray(rawData?.eras) && rawData.eras.length > 0
+                ? rawData.eras
+                : DEFAULT_ERAS;
+            const usedEraIds = new Set();
+            const eras = [];
+            rawEras.forEach((era, idx) => {
+                const item = normalizeHistoryEra(era, idx);
+                if (!usedEraIds.has(item.id)) {
+                    usedEraIds.add(item.id);
+                    eras.push(item);
+                }
+            });
+            const defaultEraId = eras[0]?.id || 'era-5';
+
+            const rawEntries = Array.isArray(rawData?.entries) ? rawData.entries : [];
+            const usedIds = new Set();
+            let maxId = 0;
+            rawEntries.forEach(item => {
+                const n = Number(item?.id);
+                if (Number.isSafeInteger(n) && n > maxId) maxId = n;
+            });
+            const entries = rawEntries.map(item => {
+                let candidate = Number(item?.id);
+                if (!Number.isSafeInteger(candidate) || candidate < 1 || usedIds.has(candidate)) {
+                    maxId += 1;
+                    candidate = maxId;
+                }
+                usedIds.add(candidate);
+                return normalizeHistoryEntry(item, candidate, usedEraIds, defaultEraId);
+            });
+
+            historyState = {
+                updatedAt: String(rawData?.updatedAt || ''),
+                eras,
+                entries
+            };
+
+            if (historyState.entries.length === 0) {
+                selectedHistoryId = null;
+            } else if (!historyState.entries.some(e => e.id === selectedHistoryId)) {
+                const sorted = getFilteredSortedHistoryEntries();
+                selectedHistoryId = sorted.length > 0 ? sorted[0].id : historyState.entries[0].id;
+            }
+        }
+
+        function getCurrentHistoryEntry() {
+            if (selectedHistoryId === null) return null;
+            return historyState.entries.find(e => e.id === selectedHistoryId) || null;
+        }
+
+        function getEraLabel(eraId) {
+            const era = historyState.eras.find(x => x.id === eraId);
+            if (!era) return eraId || '未归类时期';
+            return era.span ? `${era.span} · ${era.title}` : (era.title || era.id);
+        }
+
+        function getFilteredSortedHistoryEntries() {
+            const q = String(historySearchQuery || '').trim().toLowerCase();
+            const list = historyState.entries
+                .map((entry, idx) => ({ entry, idx }))
+                .filter(({ entry }) => {
+                    if (historyFilterEra !== 'all' && entry.era !== historyFilterEra) return false;
+                    const evs = Array.isArray(entry.events) ? entry.events : [];
+                    if (historyFilterCat !== 'all' && !evs.some(ev => ev.cat === historyFilterCat)) return false;
+                    if (!q) return true;
+                    const inDate = String(entry.date || '').toLowerCase().includes(q)
+                        || String(entry.displayYear || '').toLowerCase().includes(q)
+                        || String(entry.displayDate || '').toLowerCase().includes(q);
+                    if (inDate) return true;
+                    return evs.some(ev => String(ev.text || '').toLowerCase().includes(q));
+                });
+
+            list.sort((a, b) => {
+                const cmp = historySortOrder === 'desc'
+                    ? String(b.entry.date || '').localeCompare(String(a.entry.date || ''))
+                    : String(a.entry.date || '').localeCompare(String(b.entry.date || ''));
+                if (cmp !== 0) return cmp;
+                return historySortOrder === 'desc' ? (b.idx - a.idx) : (a.idx - b.idx);
+            });
+
+            return list.map(x => x.entry);
+        }
+
+        // ==================== 历史编年史：UI 渲染 ====================
+        function renderHistFilterEraOptions() {
+            const sel = document.getElementById('histFilterEra');
+            if (!sel) return;
+            const validIds = new Set(historyState.eras.map(e => e.id));
+            if (historyFilterEra !== 'all' && !validIds.has(historyFilterEra)) {
+                historyFilterEra = 'all';
+            }
+            sel.innerHTML = `<option value="all">全部发展时期（${historyState.eras.length} 阶段）</option>` +
+                historyState.eras.map(era => (
+                    `<option value="${escapeHTML(era.id)}"${historyFilterEra === era.id ? ' selected' : ''}>${escapeHTML(era.span ? era.span + ' · ' + era.title : era.title)}</option>`
+                )).join('');
+        }
+
+        function syncHistoryEraSelectOptions() {
+            const sel = document.getElementById('histEraSelect');
+            const entry = getCurrentHistoryEntry();
+            if (!sel || !entry) return;
+            sel.innerHTML = historyState.eras.map(era => (
+                `<option value="${escapeHTML(era.id)}"${entry.era === era.id ? ' selected' : ''}>${escapeHTML(era.span ? era.span + ' · ' + era.title : era.title)}</option>`
+            )).join('');
+        }
+
+        function renderErasManager() {
+            const box = document.getElementById('erasManagerPanel');
+            const list = document.getElementById('erasManagerList');
+            if (!box || !list) return;
+            box.classList.toggle('hidden', !erasPanelOpen);
+            if (!erasPanelOpen) return;
+
+            list.innerHTML = historyState.eras.map((era, idx) => {
+                const refCount = historyState.entries.filter(e => e.era === era.id).length;
+                return `
+                    <div class="hist-era-row" data-era-row="${idx}">
+                        <input type="text" value="${escapeHTML(era.id)}" data-era-idx="${idx}" data-era-field="id"${refCount > 0 ? ' disabled title="已有节点引用该时期 ID，不可直接改名"' : ''} placeholder="时期 ID（如 era-6）">
+                        <input type="text" value="${escapeHTML(era.span)}" data-era-idx="${idx}" data-era-field="span" placeholder="时间跨度（如 2026.12）">
+                        <input type="text" value="${escapeHTML(era.title)}" data-era-idx="${idx}" data-era-field="title" placeholder="时期标题（禁止 emoji）">
+                        <div class="inline-actions">
+                            <button type="button" class="btn btn-xs" data-move-era="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>上移</button>
+                            <button type="button" class="btn btn-xs" data-move-era="${idx}:1" ${idx === historyState.eras.length - 1 ? 'disabled' : ''}>下移</button>
+                            <button type="button" class="btn btn-danger btn-xs" data-del-era="${idx}">删除 (${refCount})</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderHistoryEntryList() {
+            const wrap = document.getElementById('historyEntryList');
+            const badge = document.getElementById('historySummaryBadge');
+            const filtered = getFilteredSortedHistoryEntries();
+            const total = historyState.entries.length;
+            if (badge) {
+                badge.textContent = filtered.length === total
+                    ? `共 ${total} 个节点`
+                    : `筛选 ${filtered.length} / ${total} 个节点`;
+            }
+
+            if (total === 0) {
+                wrap.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">暂无历史节点，请点击右上角“+ 新增历史节点”创建。</p>';
+                return;
+            }
+            if (filtered.length === 0) {
+                wrap.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">当前筛选条件下无匹配历史节点，请调整时期、分类或搜索关键词。</p>';
+                return;
+            }
+
+            wrap.innerHTML = filtered.map(entry => {
+                const isSelected = entry.id === selectedHistoryId;
+                const evs = Array.isArray(entry.events) ? entry.events : [];
+                const imgs = Array.isArray(entry.images) ? entry.images : [];
+                const firstText = evs[0]?.text ? evs[0].text : '（暂无事件描述）';
+                const eraObj = historyState.eras.find(x => x.id === entry.era);
+                const eraShort = eraObj ? eraObj.title : (entry.era || '未归类');
+                const dispLabel = `${entry.displayYear || ''}${entry.displayDate || ''}`;
+
+                return `
+                    <div class="hist-row${isSelected ? ' active' : ''}" data-hist-row-id="${entry.id}">
+                        <div class="hist-row-info">
+                            <div class="hist-row-head">
+                                <span class="hist-row-date" data-hist-row-date="${entry.id}">${escapeHTML(entry.date || '未设日期')}</span>
+                                <span class="hist-row-subdate" data-hist-row-subdate="${entry.id}">${escapeHTML(dispLabel)}</span>
+                                <span class="hist-row-era" data-hist-row-era="${entry.id}">${escapeHTML(eraShort)}</span>
+                                <span class="hist-milestone-pill${entry.milestone ? '' : ' hidden'}" data-hist-row-milestone="${entry.id}">重要节点</span>
+                                <span class="hist-row-subdate" data-hist-row-counts="${entry.id}">${evs.length} 条事件${imgs.length > 0 ? ` · ${imgs.length} 张图` : ''}</span>
+                            </div>
+                            <div class="hist-row-summary" data-hist-row-summary="${entry.id}">${escapeHTML(firstText)}</div>
+                        </div>
+                        <div class="hist-row-actions">
+                            <button type="button" class="btn btn-xs${isSelected ? ' btn-accent' : ''}" data-select-hist="${entry.id}">${isSelected ? '编辑中' : '编辑'}</button>
+                            <button type="button" class="btn btn-danger btn-xs" data-del-hist="${entry.id}">删除</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateActiveHistoryRowSummary() {
+            const entry = getCurrentHistoryEntry();
+            if (!entry) return;
+            const dateEl = document.querySelector(`[data-hist-row-date="${entry.id}"]`);
+            if (dateEl) dateEl.textContent = entry.date || '未设日期';
+            const subEl = document.querySelector(`[data-hist-row-subdate="${entry.id}"]`);
+            if (subEl) subEl.textContent = `${entry.displayYear || ''}${entry.displayDate || ''}`;
+            const eraEl = document.querySelector(`[data-hist-row-era="${entry.id}"]`);
+            if (eraEl) {
+                const eraObj = historyState.eras.find(x => x.id === entry.era);
+                eraEl.textContent = eraObj ? eraObj.title : (entry.era || '未归类');
+            }
+            const msEl = document.querySelector(`[data-hist-row-milestone="${entry.id}"]`);
+            if (msEl) msEl.classList.toggle('hidden', !entry.milestone);
+            const evs = Array.isArray(entry.events) ? entry.events : [];
+            const imgs = Array.isArray(entry.images) ? entry.images : [];
+            const cntEl = document.querySelector(`[data-hist-row-counts="${entry.id}"]`);
+            if (cntEl) cntEl.textContent = `${evs.length} 条事件${imgs.length > 0 ? ` · ${imgs.length} 张图` : ''}`;
+            const sumEl = document.querySelector(`[data-hist-row-summary="${entry.id}"]`);
+            if (sumEl) sumEl.textContent = evs[0]?.text ? evs[0].text : '（暂无事件描述）';
+        }
+
+        function renderHistoryEditorColumn() {
+            const col = document.getElementById('historyEditorColumn');
+            const entry = getCurrentHistoryEntry();
+            if (!entry) {
+                col.innerHTML = '<div class="panel-card"><p class="panel-hint" style="margin-bottom:0;">请在上方选择一个历史日期节点，或点击“+ 新增历史节点”。</p></div>';
+                return;
+            }
+
+            const events = Array.isArray(entry.events) ? entry.events : [];
+            const images = Array.isArray(entry.images) ? entry.images : [];
+
+            const eraOptionsHtml = historyState.eras.map(era => (
+                `<option value="${escapeHTML(era.id)}"${entry.era === era.id ? ' selected' : ''}>${escapeHTML(era.span ? era.span + ' · ' + era.title : era.title)}</option>`
+            )).join('');
+
+            const eventsHtml = events.length > 0
+                ? events.map((ev, eIdx) => {
+                    const catMeta = HISTORY_CAT_MAP[ev.cat] || HISTORY_CAT_MAP.event;
+                    return `
+                        <div class="hist-event-card" data-hist-ev-card="${eIdx}">
+                            <div class="hist-event-head">
+                                <div class="hist-event-head-left">
+                                    <span class="block-tag-pill ${catMeta.className}" data-hist-ev-pill="${eIdx}">#${eIdx + 1} · ${escapeHTML(catMeta.label)}</span>
+                                    <select data-hist-ev-cat="${eIdx}" aria-label="事件分类">
+                                        ${HISTORY_CATEGORIES.map(c => `<option value="${escapeHTML(c.id)}"${ev.cat === c.id ? ' selected' : ''}>${escapeHTML(c.label)}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="block-actions">
+                                    <button type="button" class="btn btn-xs" data-move-hist-ev="${eIdx}:-1" ${eIdx === 0 ? 'disabled' : ''}>上移</button>
+                                    <button type="button" class="btn btn-xs" data-move-hist-ev="${eIdx}:1" ${eIdx === events.length - 1 ? 'disabled' : ''}>下移</button>
+                                    <button type="button" class="btn btn-danger btn-xs" data-del-hist-ev="${eIdx}" ${events.length <= 1 ? 'disabled title="每个日期节点至少保留一条事件"' : ''}>删除</button>
+                                </div>
+                            </div>
+                            <textarea rows="2" data-hist-ev-idx="${eIdx}" data-hist-ev-field="text" placeholder="输入该日期发生的具体历史事件（禁止 emoji）">${escapeHTML(ev.text || '')}</textarea>
+                        </div>
+                    `;
+                }).join('')
+                : '<p class="panel-hint" style="margin-bottom:0;">暂无事件条目，请点击下方分类按钮添加。</p>';
+
+            const imagesHtml = images.length > 0
+                ? images.map((img, iIdx) => {
+                    const previewSrc = resolveAdminImagePreview(img.src);
+                    const origAttr = img.src ? ` data-orig-src="${escapeHTML(normalizeImageSrc(img.src))}"` : '';
+                    const thumbHtml = previewSrc
+                        ? `<img class="img-block-thumb" src="${escapeHTML(previewSrc)}"${origAttr} alt="">`
+                        : `<div class="img-block-empty">未设图片</div>`;
+                    return `
+                        <div class="block-card" data-hist-img-card="${iIdx}">
+                            <div class="block-card-head">
+                                <span class="block-tag-pill block-tag-img">附录图 #${iIdx + 1}</span>
+                                <div class="block-actions">
+                                    <button type="button" class="btn btn-xs" data-move-hist-img="${iIdx}:-1" ${iIdx === 0 ? 'disabled' : ''}>上移</button>
+                                    <button type="button" class="btn btn-xs" data-move-hist-img="${iIdx}:1" ${iIdx === images.length - 1 ? 'disabled' : ''}>下移</button>
+                                    <button type="button" class="btn btn-danger btn-xs" data-del-hist-img="${iIdx}">删除</button>
+                                </div>
+                            </div>
+                            <div class="img-block-grid">
+                                ${thumbHtml}
+                                <div class="img-block-fields">
+                                    <div class="inline-actions">
+                                        <button type="button" class="btn btn-accent btn-xs" data-upload-hist-img="${iIdx}">上传图片</button>
+                                        <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" class="hidden" data-hist-img-input="${iIdx}">
+                                        <span style="font-size:12px; color:var(--text-muted);">上传至 images/history/（当前尺寸 ${Number(img.width) || 1280}x${Number(img.height) || 720}）</span>
+                                    </div>
+                                    <input type="text" value="${escapeHTML(img.src || '')}" data-hist-img-idx="${iIdx}" data-hist-img-field="src" placeholder="图片路径（如 images/history/city-road-plan.jpg）">
+                                    <input type="text" value="${escapeHTML(img.caption || '')}" data-hist-img-idx="${iIdx}" data-hist-img-field="caption" placeholder="图片说明文字（显示在缩略图下方与灯箱顶部）">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('')
+                : '<p class="panel-hint" style="margin-bottom:0;">当前节点暂无史料附录图（大多数节点无需配图，可按需上传添加）。</p>';
+
+            col.innerHTML = `
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">节点基本信息（编辑中：#${entry.id}）</h2>
+                        <button type="button" class="btn btn-xs" id="btnSyncHistDisplayDate">按日期刷新显示文本</button>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="histDateInput">精确排序日期</label>
+                            <input type="date" id="histDateInput" value="${escapeHTML(entry.date)}">
+                        </div>
+                        <div class="field">
+                            <label for="histDisplayYearInput">左侧显示年份</label>
+                            <input type="text" id="histDisplayYearInput" value="${escapeHTML(entry.displayYear)}" data-hist-field="displayYear" placeholder="例如：2026年">
+                        </div>
+                        <div class="field">
+                            <label for="histDisplayDateInput">左侧显示月日</label>
+                            <input type="text" id="histDisplayDateInput" value="${escapeHTML(entry.displayDate)}" data-hist-field="displayDate" placeholder="例如：12月中旬 / 1月元旦 / 3月2日">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="histEraSelect">所属发展时期</label>
+                        <select id="histEraSelect">${eraOptionsHtml}</select>
+                    </div>
+                    <label class="check-row" style="margin-top: 4px;">
+                        <input type="checkbox" id="chkHistMilestone"${entry.milestone ? ' checked' : ''}>
+                        <span>标记为“重要节点”（金色边框与时间轴圆点，并展示“重要节点”徽章）</span>
+                    </label>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">当日事件条目（共 ${events.length} 条）</h2>
+                    </div>
+                    <p class="panel-hint">
+                        同一日期下可记录多条互不相同的建设或运维事件，每条事件独立选择分类并在前台文本左侧显示分类标签。
+                    </p>
+                    <div class="blocks-container">
+                        ${eventsHtml}
+                    </div>
+                    <div class="blocks-footer-bar">
+                        <button type="button" class="btn btn-sm" data-add-hist-ev="build">+ 添加建筑景观</button>
+                        <button type="button" class="btn btn-sm" data-add-hist-ev="industry">+ 添加生电工业</button>
+                        <button type="button" class="btn btn-sm" data-add-hist-ev="transport">+ 添加交通基建</button>
+                        <button type="button" class="btn btn-sm" data-add-hist-ev="event">+ 添加大事运维</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">史料附录图片（可选，共 ${images.length} 张）</h2>
+                    </div>
+                    <div class="blocks-container">
+                        ${imagesHtml}
+                    </div>
+                    <div class="blocks-footer-bar">
+                        <button type="button" class="btn btn-accent btn-sm" id="btnUploadHistImgs">+ 上传并插入附录图（支持多选）</button>
+                        <input type="file" id="batchHistImgInput" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" multiple class="hidden">
+                        <button type="button" class="btn btn-sm" id="btnAddHistImgSlot">+ 手动添加图片路径</button>
+                        <label class="check-row" style="margin-left:auto;">
+                            <input type="checkbox" id="chkHistAutoCompress"${compressOnUpload ? ' checked' : ''}>
+                            <span>上传时自动压缩（上限 1472px）</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHistoryLivePreview() {
+            const wrap = document.getElementById('historyLivePreview');
+            if (!wrap) return;
+            const entry = getCurrentHistoryEntry();
+            if (!entry) {
+                wrap.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">暂无可预览的历史节点。</p>';
+                return;
+            }
+
+            const isMs = Boolean(entry.milestone);
+            const eventsHtml = (entry.events || []).map(ev => {
+                const catMeta = HISTORY_CAT_MAP[ev.cat] || HISTORY_CAT_MAP.event;
+                return `
+                    <li class="pv-hist-event-item">
+                        <span class="pv-hist-event-tag ${catMeta.className}">${escapeHTML(catMeta.label)}</span>
+                        <span class="pv-hist-event-text">${escapeHTML(ev.text || '（待填写事件描述）')}</span>
+                    </li>
+                `;
+            }).join('');
+
+            const images = (Array.isArray(entry.images) ? entry.images : [])
+                .map(img => ({ ...img, cleanSrc: normalizeImageSrc(img.src), previewSrc: resolveAdminImagePreview(img.src) }))
+                .filter(img => img.previewSrc);
+
+            const galleryHtml = images.length > 0 ? `
+                <div class="pv-hist-gallery">
+                    ${images.map(img => `
+                        <figure class="pv-hist-figure">
+                            <img src="${escapeHTML(img.previewSrc)}" data-orig-src="${escapeHTML(img.cleanSrc)}" alt="${escapeHTML(img.caption || '历史附录图片')}">
+                            <figcaption class="pv-hist-caption">${escapeHTML(img.caption || '附录图片')}</figcaption>
+                        </figure>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            wrap.innerHTML = `
+                <div class="pv-hist-era-tag">${escapeHTML(getEraLabel(entry.era))}</div>
+                <div class="pv-hist-timeline">
+                    <article class="pv-hist-item">
+                        <div class="pv-hist-date">
+                            <span class="pv-hist-date-year">${escapeHTML(entry.displayYear || '')}</span>
+                            <span class="pv-hist-date-md">${escapeHTML(entry.displayDate || entry.date || '')}</span>
+                        </div>
+                        <span class="pv-hist-dot${isMs ? ' is-milestone' : ''}"></span>
+                        <div class="pv-hist-card${isMs ? ' is-milestone' : ''}">
+                            ${isMs ? '<div class="pv-hist-card-header"><span class="hist-milestone-pill">重要节点</span></div>' : ''}
+                            <ul class="pv-hist-event-list">
+                                ${eventsHtml}
+                            </ul>
+                            ${galleryHtml}
+                        </div>
+                    </article>
+                </div>
+            `;
+        }
+
+        function renderHistoryAll() {
+            renderHistFilterEraOptions();
+            renderErasManager();
+            renderHistoryEntryList();
+            renderHistoryEditorColumn();
+            renderHistoryLivePreview();
+        }
+
+        // ==================== 历史编年史：事件交互（焦点安全） ====================
+        document.getElementById('btnAddHistoryEntry').addEventListener('click', () => {
+            const maxId = historyState.entries.reduce((m, item) => Math.max(m, Number(item.id) || 0), 0);
+            const today = todayString();
+            const derived = deriveDisplayDate(today);
+            const defaultEra = (historyFilterEra !== 'all' && historyState.eras.some(e => e.id === historyFilterEra))
+                ? historyFilterEra
+                : (historyState.eras[0]?.id || 'era-5');
+            const defaultCat = historyFilterCat !== 'all' && HISTORY_CAT_MAP[historyFilterCat] ? historyFilterCat : 'build';
+
+            const newEntry = {
+                id: maxId + 1,
+                date: today,
+                displayYear: derived.displayYear,
+                displayDate: derived.displayDate,
+                era: defaultEra,
+                events: [{ cat: defaultCat, text: '' }]
+            };
+            historyState.entries.push(newEntry);
+            selectedHistoryId = newEntry.id;
+            if (historySearchQuery) {
+                historySearchQuery = '';
+                document.getElementById('histSearchInput').value = '';
+            }
+            renderHistoryAll();
+            setHistoryDirty(true);
+            showToast('已新增历史节点 #' + newEntry.id + '（' + today + '），请在下方完善事件内容。');
+        });
+
+        document.getElementById('btnToggleHistSort').addEventListener('click', (e) => {
+            historySortOrder = historySortOrder === 'desc' ? 'asc' : 'desc';
+            e.target.textContent = historySortOrder === 'desc' ? '排序：最新在前' : '排序：最早在前';
+            renderHistoryEntryList();
+        });
+
+        document.getElementById('btnToggleErasPanel').addEventListener('click', () => {
+            erasPanelOpen = !erasPanelOpen;
+            renderErasManager();
+        });
+
+        document.getElementById('btnAddEra').addEventListener('click', () => {
+            const used = new Set(historyState.eras.map(e => e.id));
+            let n = historyState.eras.length + 1;
+            while (used.has('era-' + n)) n += 1;
+            historyState.eras.unshift({
+                id: 'era-' + n,
+                span: todayString().slice(0, 7).replace('-', '.'),
+                title: '新建发展时期'
+            });
+            renderHistFilterEraOptions();
+            renderErasManager();
+            syncHistoryEraSelectOptions();
+            renderHistoryLivePreview();
+            setHistoryDirty(true);
+        });
+
+        const erasListEl = document.getElementById('erasManagerList');
+        erasListEl.addEventListener('input', (e) => {
+            const idxAttr = e.target.getAttribute('data-era-idx');
+            const field = e.target.getAttribute('data-era-field');
+            if (idxAttr === null || !field) return;
+            const era = historyState.eras[Number(idxAttr)];
+            if (!era) return;
+            era[field] = e.target.value;
+            renderHistFilterEraOptions();
+            syncHistoryEraSelectOptions();
+            updateActiveHistoryRowSummary();
+            renderHistoryLivePreview();
+            setHistoryDirty(true);
+        });
+
+        erasListEl.addEventListener('click', (e) => {
+            const moveBtn = e.target.closest('[data-move-era]');
+            if (moveBtn) {
+                const [idxStr, deltaStr] = moveBtn.getAttribute('data-move-era').split(':');
+                const idx = Number(idxStr), delta = Number(deltaStr);
+                const nextIdx = idx + delta;
+                if (nextIdx >= 0 && nextIdx < historyState.eras.length) {
+                    [historyState.eras[idx], historyState.eras[nextIdx]] = [historyState.eras[nextIdx], historyState.eras[idx]];
+                    renderHistFilterEraOptions();
+                    renderErasManager();
+                    syncHistoryEraSelectOptions();
+                    setHistoryDirty(true);
+                }
+                return;
+            }
+            const delBtn = e.target.closest('[data-del-era]');
+            if (delBtn) {
+                const idx = Number(delBtn.getAttribute('data-del-era'));
+                const target = historyState.eras[idx];
+                if (!target) return;
+                if (historyState.eras.length <= 1) {
+                    showToast('至少需要保留一个发展时期。', true);
+                    return;
+                }
+                const refs = historyState.entries.filter(item => item.era === target.id).length;
+                if (refs > 0) {
+                    showToast(`时期「${escapeHTML(target.title)}」仍被 ${refs} 个历史节点引用，请先将这些节点改派到其他时期后再删除。`, true);
+                    return;
+                }
+                historyState.eras.splice(idx, 1);
+                renderHistFilterEraOptions();
+                renderErasManager();
+                syncHistoryEraSelectOptions();
+                setHistoryDirty(true);
+            }
+        });
+
+        document.getElementById('histFilterEra').addEventListener('change', (e) => {
+            historyFilterEra = e.target.value || 'all';
+            renderHistoryEntryList();
+        });
+
+        document.getElementById('histFilterCat').addEventListener('change', (e) => {
+            historyFilterCat = e.target.value || 'all';
+            renderHistoryEntryList();
+        });
+
+        document.getElementById('histSearchInput').addEventListener('input', (e) => {
+            historySearchQuery = e.target.value || '';
+            renderHistoryEntryList();
+        });
+
+        document.getElementById('historyEntryList').addEventListener('click', (e) => {
+            const selBtn = e.target.closest('[data-select-hist]');
+            if (selBtn) {
+                selectedHistoryId = Number(selBtn.getAttribute('data-select-hist'));
+                renderHistoryEntryList();
+                renderHistoryEditorColumn();
+                renderHistoryLivePreview();
+                return;
+            }
+            const delBtn = e.target.closest('[data-del-hist]');
+            if (delBtn) {
+                const id = Number(delBtn.getAttribute('data-del-hist'));
+                const idx = historyState.entries.findIndex(item => item.id === id);
+                if (idx < 0) return;
+                const target = historyState.entries[idx];
+                if (!confirm(`确定删除历史节点 #${target.id}（${target.date} ${target.displayDate}）？`)) return;
+                historyState.entries.splice(idx, 1);
+                if (historyState.entries.length === 0) {
+                    selectedHistoryId = null;
+                } else if (selectedHistoryId === id) {
+                    const remaining = getFilteredSortedHistoryEntries();
+                    selectedHistoryId = remaining.length > 0 ? remaining[0].id : historyState.entries[0].id;
+                }
+                renderHistoryAll();
+                setHistoryDirty(true);
+            }
+        });
+
+        const histEditorCol = document.getElementById('historyEditorColumn');
+
+        // 焦点安全输入处理：绝不重渲染 historyEditorColumn 里的输入框
+        histEditorCol.addEventListener('input', (e) => {
+            const entry = getCurrentHistoryEntry();
+            if (!entry) return;
+
+            const histField = e.target.getAttribute('data-hist-field');
+            if (histField) {
+                entry[histField] = e.target.value;
+                updateActiveHistoryRowSummary();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            const evIdxAttr = e.target.getAttribute('data-hist-ev-idx');
+            const evField = e.target.getAttribute('data-hist-ev-field');
+            if (evIdxAttr !== null && evField) {
+                const evIdx = Number(evIdxAttr);
+                const ev = entry.events && entry.events[evIdx];
+                if (!ev) return;
+                ev[evField] = e.target.value;
+                updateActiveHistoryRowSummary();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            const imgIdxAttr = e.target.getAttribute('data-hist-img-idx');
+            const imgField = e.target.getAttribute('data-hist-img-field');
+            if (imgIdxAttr !== null && imgField) {
+                const iIdx = Number(imgIdxAttr);
+                const img = entry.images && entry.images[iIdx];
+                if (!img) return;
+                img[imgField] = e.target.value;
+                if (imgField === 'src') {
+                    const card = document.querySelector(`[data-hist-img-card="${iIdx}"]`);
+                    const thumb = card ? card.querySelector('.img-block-thumb, .img-block-empty') : null;
+                    syncThumbElement(thumb, img.src, 'img-block-thumb', '');
+                }
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+            }
+        });
+
+        histEditorCol.addEventListener('change', async (e) => {
+            const entry = getCurrentHistoryEntry();
+            if (!entry) return;
+
+            if (e.target.id === 'histDateInput') {
+                const prevDerived = deriveDisplayDate(entry.date);
+                const nextDate = e.target.value;
+                entry.date = nextDate;
+                const nextDerived = deriveDisplayDate(nextDate);
+                if (!entry.displayYear || entry.displayYear === prevDerived.displayYear) {
+                    entry.displayYear = nextDerived.displayYear;
+                    const yIn = document.getElementById('histDisplayYearInput');
+                    if (yIn) yIn.value = entry.displayYear;
+                }
+                if (!entry.displayDate || entry.displayDate === prevDerived.displayDate) {
+                    entry.displayDate = nextDerived.displayDate;
+                    const dIn = document.getElementById('histDisplayDateInput');
+                    if (dIn) dIn.value = entry.displayDate;
+                }
+                updateActiveHistoryRowSummary();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            if (e.target.id === 'histEraSelect') {
+                entry.era = e.target.value;
+                updateActiveHistoryRowSummary();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            if (e.target.id === 'chkHistMilestone') {
+                if (e.target.checked) entry.milestone = true;
+                else delete entry.milestone;
+                updateActiveHistoryRowSummary();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            if (e.target.id === 'chkHistAutoCompress') {
+                compressOnUpload = e.target.checked;
+                const newsChk = document.getElementById('chkAutoCompress');
+                if (newsChk) newsChk.checked = compressOnUpload;
+                return;
+            }
+
+            const evCatIdx = e.target.getAttribute('data-hist-ev-cat');
+            if (evCatIdx !== null) {
+                const eIdx = Number(evCatIdx);
+                const ev = entry.events && entry.events[eIdx];
+                if (!ev) return;
+                const nextCat = HISTORY_CAT_MAP[e.target.value] ? e.target.value : 'event';
+                ev.cat = nextCat;
+                const pill = document.querySelector(`[data-hist-ev-pill="${eIdx}"]`);
+                if (pill) {
+                    const meta = HISTORY_CAT_MAP[nextCat];
+                    pill.className = `block-tag-pill ${meta.className}`;
+                    pill.textContent = `#${eIdx + 1} · ${meta.label}`;
+                }
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            if (e.target.id === 'batchHistImgInput') {
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0) return;
+                try {
+                    const res = await uploadHistoryImages(files, entry);
+                    if (res.length > 0) {
+                        entry.images = entry.images || [];
+                        res.forEach(item => {
+                            entry.images.push({
+                                src: item.repoPath,
+                                caption: '',
+                                width: item.width || 1280,
+                                height: item.height || 720
+                            });
+                        });
+                        renderHistoryEntryList();
+                        renderHistoryEditorColumn();
+                        renderHistoryLivePreview();
+                        setHistoryDirty(true);
+                        const totalOld = res.reduce((s, r) => s + r.origKB, 0);
+                        const totalNew = res.reduce((s, r) => s + r.newKB, 0);
+                        showToast(`已上传并添加 ${res.length} 张历史附录图（${totalOld}KB -> ${totalNew}KB），请点击“保存到服务器 (GitHub)”发布。`);
+                    }
+                } catch (err) {
+                    showToast('附录图上传失败：' + escapeHTML(err.message), true);
+                }
+                return;
+            }
+
+            const singleHistImgIdx = e.target.getAttribute('data-hist-img-input');
+            if (singleHistImgIdx !== null) {
+                const iIdx = Number(singleHistImgIdx);
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (files.length === 0 || !entry.images || !entry.images[iIdx]) return;
+                try {
+                    const res = await uploadHistoryImages([files[0]], entry);
+                    if (res.length > 0) {
+                        const item = res[0];
+                        entry.images[iIdx].src = item.repoPath;
+                        if (item.width) entry.images[iIdx].width = item.width;
+                        if (item.height) entry.images[iIdx].height = item.height;
+                        renderHistoryEditorColumn();
+                        renderHistoryLivePreview();
+                        setHistoryDirty(true);
+                        showToast(`第 ${iIdx + 1} 张附录图已上传至 ${escapeHTML(item.repoPath)}（${item.origKB}KB -> ${item.newKB}KB）。`);
+                    }
+                } catch (err) {
+                    showToast('图片上传失败：' + escapeHTML(err.message), true);
+                }
+            }
+        });
+
+        histEditorCol.addEventListener('click', (e) => {
+            const entry = getCurrentHistoryEntry();
+            if (!entry) return;
+            entry.events = entry.events || [];
+
+            if (e.target.id === 'btnSyncHistDisplayDate') {
+                const derived = deriveDisplayDate(entry.date);
+                entry.displayYear = derived.displayYear;
+                entry.displayDate = derived.displayDate;
+                renderHistoryEditorColumn();
+                updateActiveHistoryRowSummary();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            const addEvBtn = e.target.closest('[data-add-hist-ev]');
+            if (addEvBtn) {
+                const cat = addEvBtn.getAttribute('data-add-hist-ev');
+                entry.events.push({ cat: HISTORY_CAT_MAP[cat] ? cat : 'build', text: '' });
+                renderHistoryEntryList();
+                renderHistoryEditorColumn();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            const moveEvBtn = e.target.closest('[data-move-hist-ev]');
+            if (moveEvBtn) {
+                const [idxStr, deltaStr] = moveEvBtn.getAttribute('data-move-hist-ev').split(':');
+                const eIdx = Number(idxStr), delta = Number(deltaStr);
+                const nextIdx = eIdx + delta;
+                if (nextIdx >= 0 && nextIdx < entry.events.length) {
+                    [entry.events[eIdx], entry.events[nextIdx]] = [entry.events[nextIdx], entry.events[eIdx]];
+                    renderHistoryEntryList();
+                    renderHistoryEditorColumn();
+                    renderHistoryLivePreview();
+                    setHistoryDirty(true);
+                }
+                return;
+            }
+
+            const delEvBtn = e.target.closest('[data-del-hist-ev]');
+            if (delEvBtn) {
+                const eIdx = Number(delEvBtn.getAttribute('data-del-hist-ev'));
+                if (entry.events.length <= 1) {
+                    showToast('每个日期节点至少需要保留一条事件记录。', true);
+                    return;
+                }
+                entry.events.splice(eIdx, 1);
+                renderHistoryEntryList();
+                renderHistoryEditorColumn();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            if (e.target.id === 'btnUploadHistImgs') {
+                document.getElementById('batchHistImgInput')?.click();
+                return;
+            }
+
+            if (e.target.id === 'btnAddHistImgSlot') {
+                entry.images = entry.images || [];
+                entry.images.push({ src: '', caption: '', width: 1280, height: 720 });
+                renderHistoryEntryList();
+                renderHistoryEditorColumn();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+                return;
+            }
+
+            const uploadImgBtn = e.target.closest('[data-upload-hist-img]');
+            if (uploadImgBtn) {
+                const iIdx = uploadImgBtn.getAttribute('data-upload-hist-img');
+                document.querySelector(`[data-hist-img-input="${iIdx}"]`)?.click();
+                return;
+            }
+
+            const moveImgBtn = e.target.closest('[data-move-hist-img]');
+            if (moveImgBtn && Array.isArray(entry.images)) {
+                const [idxStr, deltaStr] = moveImgBtn.getAttribute('data-move-hist-img').split(':');
+                const iIdx = Number(idxStr), delta = Number(deltaStr);
+                const nextIdx = iIdx + delta;
+                if (nextIdx >= 0 && nextIdx < entry.images.length) {
+                    [entry.images[iIdx], entry.images[nextIdx]] = [entry.images[nextIdx], entry.images[iIdx]];
+                    renderHistoryEditorColumn();
+                    renderHistoryLivePreview();
+                    setHistoryDirty(true);
+                }
+                return;
+            }
+
+            const delImgBtn = e.target.closest('[data-del-hist-img]');
+            if (delImgBtn && Array.isArray(entry.images)) {
+                const iIdx = Number(delImgBtn.getAttribute('data-del-hist-img'));
+                entry.images.splice(iIdx, 1);
+                renderHistoryEntryList();
+                renderHistoryEditorColumn();
+                renderHistoryLivePreview();
+                setHistoryDirty(true);
+            }
+        });
+
+        // ==================== 历史编年史：校验与 JSON 构建 ====================
+        function validateAndPrepareHistory() {
+            const errors = [];
+            if (!Array.isArray(historyState.eras) || historyState.eras.length === 0) {
+                throw new Error('至少需要保留一个发展时期');
+            }
+            const usedEraIds = new Set();
+            const cleanEras = historyState.eras.map((raw, idx) => {
+                const id = String(raw.id || '').trim();
+                const span = String(raw.span || '').trim();
+                const title = String(raw.title || '').trim();
+                if (!id) errors.push(`第 ${idx + 1} 个发展时期 ID 不能为空`);
+                if (usedEraIds.has(id)) errors.push(`发展时期 ID「${id}」重复`);
+                usedEraIds.add(id);
+                if (!title) errors.push(`发展时期「${id || idx + 1}」标题不能为空`);
+                if (EMOJI_REGEX.test(span) || EMOJI_REGEX.test(title)) {
+                    errors.push(`发展时期「${title || id}」包含 emoji，请删除（全站规范禁止 emoji）`);
+                }
+                return { id, span, title };
+            });
+
+            const prepared = historyState.entries.map((raw, idx) => {
+                const date = String(raw.date || '').trim();
+                const displayYear = String(raw.displayYear || '').trim();
+                const displayDate = String(raw.displayDate || '').trim();
+                const era = String(raw.era || '').trim();
+
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+                    errors.push(`历史节点 #${raw.id}（第 ${idx + 1} 项）日期格式无效`);
+                }
+                if (!displayYear || !displayDate) {
+                    errors.push(`历史节点 #${raw.id} 的左侧显示年份或月日不能为空`);
+                }
+                if (!usedEraIds.has(era)) {
+                    errors.push(`历史节点 #${raw.id} 所属发展时期无效`);
+                }
+                if (EMOJI_REGEX.test(displayYear) || EMOJI_REGEX.test(displayDate)) {
+                    errors.push(`历史节点 #${raw.id} 的日期文本包含 emoji，请删除`);
+                }
+
+                const cleanEvents = [];
+                (raw.events || []).forEach((ev, eIdx) => {
+                    const text = String(ev.text || '').trim();
+                    if (!text) return;
+                    if (EMOJI_REGEX.test(text)) {
+                        errors.push(`历史节点 #${raw.id} 第 ${eIdx + 1} 条事件包含 emoji，请删除`);
+                    }
+                    cleanEvents.push({
+                        cat: HISTORY_CAT_MAP[ev.cat] ? ev.cat : 'event',
+                        text
+                    });
+                });
+                if (cleanEvents.length === 0) {
+                    errors.push(`历史节点 #${raw.id}（${date || '未设日期'}）至少需要一条非空事件`);
+                }
+
+                const cleanImages = [];
+                (raw.images || []).forEach((img, iIdx) => {
+                    const src = normalizeImageSrc(img.src);
+                    const caption = String(img.caption || '').trim();
+                    if (!src) {
+                        errors.push(`历史节点 #${raw.id} 第 ${iIdx + 1} 张附录图缺少图片路径`);
+                        return;
+                    }
+                    if (EMOJI_REGEX.test(caption)) {
+                        errors.push(`历史节点 #${raw.id} 第 ${iIdx + 1} 张附录图说明包含 emoji，请删除`);
+                    }
+                    cleanImages.push({
+                        src,
+                        caption,
+                        width: Number(img.width) > 0 ? Math.round(Number(img.width)) : 1280,
+                        height: Number(img.height) > 0 ? Math.round(Number(img.height)) : 720
+                    });
+                });
+
+                const out = {
+                    id: raw.id,
+                    date,
+                    displayYear,
+                    displayDate,
+                    era
+                };
+                if (raw.milestone) out.milestone = true;
+                out.events = cleanEvents;
+                if (cleanImages.length > 0) out.images = cleanImages;
+                return { origIdx: idx, item: out };
+            });
+
+            if (errors.length > 0) {
+                throw new Error(errors.join('；'));
+            }
+
+            // 按日期升序规范化存储（同日期保留相对顺序），前端会按状态正/倒序展示
+            prepared.sort((a, b) => {
+                const cmp = a.item.date.localeCompare(b.item.date);
+                return cmp !== 0 ? cmp : (a.origIdx - b.origIdx);
+            });
+
+            historyState.eras = cleanEras;
+            historyState.entries = prepared.map(x => x.item);
+            if (historyState.entries.length === 0) {
+                selectedHistoryId = null;
+            } else if (!historyState.entries.some(e => e.id === selectedHistoryId)) {
+                selectedHistoryId = historyState.entries[0].id;
+            }
+            renderHistoryAll();
+        }
+
+        function buildHistoryOutputJSON() {
+            validateAndPrepareHistory();
+            historyState.updatedAt = new Date().toISOString();
+            return JSON.stringify(historyState, null, 2) + '\n';
+        }
+
         // ==================== 导入 / 导出 JSON ====================
         document.getElementById('btnExport').addEventListener('click', () => {
             try {
-                const jsonText = buildOutputJSON();
+                const isHistoryMode = activeTab === 'history';
+                const jsonText = isHistoryMode ? buildHistoryOutputJSON() : buildOutputJSON();
+                const fileName = isHistoryMode ? 'mc-history.json' : 'mc-news.json';
+                const targetDesc = isHistoryMode ? 'data/mc-history.json' : 'data/mc-news.json';
                 const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'mc-news.json';
+                a.download = fileName;
                 a.click();
                 URL.revokeObjectURL(url);
-                setDirty(false);
-                showToast('已导出 mc-news.json，覆盖保存到网站根目录 data/mc-news.json 即可生效。');
+                if (isHistoryMode) setHistoryDirty(false);
+                else setNewsDirty(false);
+                showToast(`已导出 ${fileName}，覆盖保存到网站根目录 ${targetDesc} 即可生效。`);
             } catch (err) {
                 showToast('校验未通过：' + escapeHTML(err.message), true);
             }
@@ -2404,13 +3956,21 @@
             try {
                 const text = await file.text();
                 const parsed = JSON.parse(text);
-                if (!parsed || !Array.isArray(parsed.articles)) {
-                    throw new Error('JSON 缺少 articles 数组');
+                if (parsed && Array.isArray(parsed.articles)) {
+                    normalizeState(parsed);
+                    renderAll();
+                    setNewsDirty(true);
+                    switchTab('news');
+                    showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + state.articles.length + ' 篇新闻）。');
+                } else if (parsed && Array.isArray(parsed.entries)) {
+                    normalizeHistoryState(parsed);
+                    renderHistoryAll();
+                    setHistoryDirty(true);
+                    switchTab('history');
+                    showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + historyState.entries.length + ' 个历史节点）。');
+                } else {
+                    throw new Error('JSON 缺少 articles（新闻）或 entries（历史）数组');
                 }
-                normalizeState(parsed);
-                renderAll();
-                setDirty(true);
-                showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + state.articles.length + ' 篇新闻）。');
             } catch (err) {
                 showToast('导入失败：' + escapeHTML(err.message), true);
             }
@@ -2427,10 +3987,11 @@
                         repo: parsed.repo || '',
                         branch: parsed.branch || 'main',
                         path: parsed.path || 'data/mc-news.json',
+                        historyPath: parsed.historyPath || 'data/mc-history.json',
                         token: parsed.token || ''
                     };
                 }
-                // 若同浏览器已有 PUBG 后台连接凭据，自动沿用仓库/分支/Token，path 固定指向 data/mc-news.json
+                // 若同浏览器已有 PUBG 后台连接凭据，自动沿用仓库/分支/Token
                 const pubgRaw = localStorage.getItem(PUBG_GH_CONFIG_KEY);
                 if (pubgRaw) {
                     const p = JSON.parse(pubgRaw);
@@ -2438,11 +3999,12 @@
                         repo: p.repo || '',
                         branch: p.branch || 'main',
                         path: 'data/mc-news.json',
+                        historyPath: 'data/mc-history.json',
                         token: p.token || ''
                     };
                 }
             } catch (_) {}
-            return { repo: '', branch: 'main', path: 'data/mc-news.json', token: '' };
+            return { repo: '', branch: 'main', path: 'data/mc-news.json', historyPath: 'data/mc-history.json', token: '' };
         }
 
         function loadGhConfig() {
@@ -2450,6 +4012,7 @@
             document.getElementById('ghRepo').value = cfg.repo || '';
             document.getElementById('ghBranch').value = cfg.branch || 'main';
             document.getElementById('ghPath').value = cfg.path || 'data/mc-news.json';
+            document.getElementById('ghHistoryPath').value = cfg.historyPath || 'data/mc-history.json';
             document.getElementById('ghToken').value = cfg.token || '';
         }
 
@@ -2458,10 +4021,44 @@
                 repo: document.getElementById('ghRepo').value.trim(),
                 branch: document.getElementById('ghBranch').value.trim() || 'main',
                 path: document.getElementById('ghPath').value.trim() || 'data/mc-news.json',
+                historyPath: document.getElementById('ghHistoryPath').value.trim() || 'data/mc-history.json',
                 token: document.getElementById('ghToken').value.trim()
             };
             localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
             return cfg;
+        }
+
+        async function publishFileToGitHub(cfg, filePath, jsonContent, commitMsg) {
+            const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${filePath}`;
+            const headers = {
+                Authorization: 'Bearer ' + cfg.token,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+            let sha = undefined;
+            const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers });
+            if (getRes.ok) {
+                const existing = await getRes.json();
+                sha = existing.sha;
+            } else if (getRes.status !== 404) {
+                throw new Error(`读取远端 ${filePath} 失败（HTTP ${getRes.status}）`);
+            }
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers,
+                body: JSON.stringify({
+                    message: commitMsg,
+                    content: utf8ToBase64(jsonContent),
+                    branch: cfg.branch,
+                    sha
+                })
+            });
+            if (!putRes.ok) {
+                const errBody = await putRes.json().catch(() => ({}));
+                throw new Error(errBody.message || ('HTTP ' + putRes.status));
+            }
+            const result = await putRes.json();
+            return result.commit && result.commit.html_url ? result.commit.html_url : '';
         }
 
         function utf8ToBase64(str) {
@@ -2509,50 +4106,49 @@
         document.getElementById('btnPublish').addEventListener('click', async () => {
             const cfg = getGhConfig();
             if (!cfg.repo || !cfg.token) {
-                document.querySelector('[data-tab="settings"]').click();
-                showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，或点击“导出 mc-news.json”手动更新。', true);
+                switchTab('settings');
+                showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，或点击“导出 JSON”手动更新。', true);
                 return;
             }
+            const publishNews = isNewsDirty || (!isHistoryDirty && activeTab !== 'history');
+            const publishHistory = isHistoryDirty || (!isNewsDirty && activeTab === 'history');
+
             const btn = document.getElementById('btnPublish');
             btn.disabled = true;
             btn.textContent = '正在发布...';
             try {
-                const jsonContent = buildOutputJSON();
-                const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
-                const headers = {
-                    Authorization: 'Bearer ' + cfg.token,
-                    Accept: 'application/vnd.github+json',
-                    'Content-Type': 'application/json'
-                };
-                let sha = undefined;
-                const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers });
-                if (getRes.ok) {
-                    const existing = await getRes.json();
-                    sha = existing.sha;
-                } else if (getRes.status !== 404) {
-                    throw new Error('读取原文件失败（HTTP ' + getRes.status + '）');
+                const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+                const newsJson = publishNews ? buildOutputJSON() : null;
+                const histJson = publishHistory ? buildHistoryOutputJSON() : null;
+
+                const publishedLabels = [];
+                let lastCommitUrl = '';
+                if (newsJson !== null) {
+                    lastCommitUrl = await publishFileToGitHub(
+                        cfg,
+                        cfg.path || 'data/mc-news.json',
+                        newsJson,
+                        'Update MC news via admin console (' + stamp + ')'
+                    );
+                    localStorage.removeItem(DRAFT_KEY);
+                    setNewsDirty(false);
+                    publishedLabels.push('新闻 (mc-news.json)');
                 }
-                const putRes = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers,
-                    body: JSON.stringify({
-                        message: 'Update MC news via admin console (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')',
-                        content: utf8ToBase64(jsonContent),
-                        branch: cfg.branch,
-                        sha
-                    })
-                });
-                if (!putRes.ok) {
-                    const errBody = await putRes.json().catch(() => ({}));
-                    throw new Error(errBody.message || ('HTTP ' + putRes.status));
+                if (histJson !== null) {
+                    lastCommitUrl = await publishFileToGitHub(
+                        cfg,
+                        cfg.historyPath || 'data/mc-history.json',
+                        histJson,
+                        'Update MC history via admin console (' + stamp + ')'
+                    );
+                    localStorage.removeItem(HISTORY_DRAFT_KEY);
+                    setHistoryDirty(false);
+                    publishedLabels.push('历史编年史 (mc-history.json)');
                 }
-                const result = await putRes.json();
-                localStorage.removeItem(DRAFT_KEY);
-                setDirty(false);
-                const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : '';
+
                 showToast(
-                    '已成功发布到服务器！GitHub Pages 通常在 1 分钟内生效。' +
-                    (commitUrl ? ` <a href="${escapeHTML(commitUrl)}" target="_blank" rel="noopener noreferrer">查看提交记录</a>` : '')
+                    `已成功发布 ${publishedLabels.join(' 与 ')} 到服务器！GitHub Pages 通常在 1 分钟内生效。` +
+                    (lastCommitUrl ? ` <a href="${escapeHTML(lastCommitUrl)}" target="_blank" rel="noopener noreferrer">查看提交记录</a>` : '')
                 );
             } catch (err) {
                 showToast('发布失败：' + escapeHTML(err.message), true);
