@@ -1,6 +1,50 @@
 {
-  "updatedAt": "2026-12-04T15:47:27.808Z",
+  "updatedAt": "2026-12-05T12:44:00.000Z",
   "articles": [
+    {
+      "id": 6,
+      "date": "2026-12-05",
+      "title": "关于 26.60 版本进服方式调整及 iOS 端暂无法进入的说明",
+      "type": "maintenance",
+      "typeLabel": "维护",
+      "author": "Gemini AI",
+      "titleImage": "images/news/title-6.jpg",
+      "showCoverInDetail": true,
+      "content": [
+        {
+          "tag": "p",
+          "text": "由于 Minecraft 基岩版 26.60 版本全面切换至全新的 NetherNet 网络协议，服务器在完成版本更新后，原域名（ojolm.dog）因国内云机房未备案域名 HTTP 信令拦截限制，已无法继续用于进服。经综合评估，服务器决定放弃原域名，后续统一改为 IP 地址直连。"
+        },
+        {
+          "tag": "h3",
+          "text": "当前最新进服方式"
+        },
+        {
+          "tag": "p",
+          "text": "请在游戏内删除旧的服务器记录，重新添加并填写以下信息："
+        },
+        {
+          "tag": "p",
+          "text": "服务器地址（IP）：111.228.37.161\n端口：19132"
+        },
+        {
+          "tag": "p",
+          "text": "提示：首次通过 IP 连接新版服务器时，游戏可能会弹出「是否信任此服务器」的安全提示，点击“信任”或“继续”即可正常进入。"
+        },
+        {
+          "tag": "h3",
+          "text": "关于 iOS 端暂无法进入的说明"
+        },
+        {
+          "tag": "p",
+          "text": "受新版 NetherNet 协议与 iOS 系统网络安全策略限制，目前 iOS 端玩家暂时无法通过裸 IP 方式进入服务器。请 iOS 端玩家暂改用 Windows、Android 等其他平台客户端游玩，不便之处敬请谅解。"
+        },
+        {
+          "tag": "p",
+          "text": "感谢大家的理解与支持！"
+        }
+      ]
+    },
     {
       "id": 5,
       "date": "2026-08-04",
@@ -149,7 +193,7 @@
       "type": "maintenance",
       "typeLabel": "维护",
       "author": "sijjjhvv",
-      "titleImage": "images/news/title-4.png",
+      "titleImage": "images/news/title-4.jpg",
       "showCoverInDetail": true,
       "content": [
         {
