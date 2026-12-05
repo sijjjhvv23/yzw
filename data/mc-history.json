@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T16:38:31.185Z",
+  "updatedAt": "2026-12-05T16:43:58.004Z",
   "eras": [
     {
       "id": "era-5",
@@ -597,6 +597,19 @@
         {
           "cat": "transport",
           "text": "1c39f49769 完成樱花庄园站至丛林海岸站的重修。"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "date": "2026-05-25",
+      "displayYear": "2026年",
+      "displayDate": "5月25日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "fish与1c39f49769 建成樱花庄园木栈道"
         }
       ]
     },
