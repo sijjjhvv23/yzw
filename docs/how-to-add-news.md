@@ -1,6 +1,6 @@
 # 添加新闻流程
 
-本地可视化制作入口：`tools/news-editor.html`，详细步骤见 [本地新闻编辑器](news-editor.md)。工具导出兼容现有数据结构的发布 ZIP；下文仍适用于人工添加新闻。
+在线后台入口：[mc-admin.html](../mc-admin.html) 可直接创建/编辑新闻并直推 `data/mc-news.json`；下文仍适用于人工添加新闻并同步内联兜底数据。
 
 用户提供 `.md` 文件 + 图片，你负责解析、搬移文件并同步修改 `news.html` 和 `news-detail.html`。
 

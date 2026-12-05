@@ -93,19 +93,6 @@ if ($statusLines.Count -gt 0) {
     }
     Write-Host ''
 
-    # 若改动涉及新闻页面或新闻编辑器，自动执行兼容性检查
-    $touchedNews = $statusLines | Where-Object { $_ -match 'news\.html|news-detail\.html|news-editor\.html' }
-    if ($touchedNews -and (Test-Path -LiteralPath 'tools/test-news-editor.cjs')) {
-        if (Get-Command node -ErrorAction SilentlyContinue) {
-            Write-Host '检测到新闻相关文件改动，正在运行兼容性检查...' -ForegroundColor Cyan
-            & node tools/test-news-editor.cjs
-            if ($LASTEXITCODE -ne 0) {
-                Write-Host '新闻编辑器兼容性检查未通过，已中止发布。' -ForegroundColor Red
-                exit 1
-            }
-            Write-Host ''
-        }
-    }
 
     if (-not $Message) {
         $defaultMsg = 'Update website ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')

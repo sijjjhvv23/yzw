@@ -1,10 +1,2 @@
-# Local tool / editor settings
-.claude/
 .DS_Store
 Thumbs.db
-
-# Source documents and duplicate root images (copies live in images/pubg/)
-Bearshopen游戏商店1.docx
-艾伦格.jpg
-泰戈.jpg
-维寒迪.jpg

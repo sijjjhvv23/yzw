@@ -1,10 +1,6 @@
 # AGENTS.md
 
-## 本地新闻制作工具
-
-`tools/news-editor.html` 为本地无依赖编辑器，支持项目文件夹读取、段落/小标题/图片区块排序、图片注释、原版详情模板预览、完整 JSON 草稿与发布 ZIP 导出。使用流程见 `docs/news-editor.md`。新源稿保存为 `docs/news<ID>-editor.json`，人工流程仍可保留 Markdown。新闻数据继续内联，编辑器不直接写文件或自动部署。维护检查：`node tools/test-news-editor.cjs`。修改新闻模板时必须验证编辑器兼容性。列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML。工具不加入公开导航。
-
-本文件供 AI 编码代理（Codex 等）阅读，包含项目全貌、约定、当前进度与待办。CLAUDE.md 是 Claude Code 的等价说明，两份文件需保持同步。
+本文件供 AI 编码代理阅读，包含项目全貌、约定、当前进度与待办。
 
 @docs/how-to-add-news.md
 
@@ -35,13 +31,12 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | intro.html | 完成 | 介绍总览，6 张卡片链接到尚未创建的子页 |
 | map.html | 完成 | 地图室：实时地图区块 + 3 张导览图，各带"下载原图"按钮 |
 | faq.html | 完成 | 分类手风琴 FAQ（.faq-category > .faq-item，点击展开） |
-| history.html | 占位符 | 仅"此页面尚未完成"，待建 |
+| history.html | 完成 | MC 历史编年史（2025.12–2026.11，83 个日期节点）：5 阶段横幅 + 4 领域筛选（建筑景观/生电工业/交通基建/大事运维）+ 默认倒序时间线 + 3 张史料附录图弹窗查看 |
 | gallery.html | 占位符 | 仅"此页面尚未完成"，待建 |
-| news-old.html | 废弃 | 旧版静态新闻页，已被 news.html + news-detail.html 取代，勿修改 |
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
-| docs/news1.md ~ news5.md | 源稿 | 5 条已发布新闻的原始 markdown |
+| docs/news1.md ~ news6.md | 源稿 | 已发布新闻的原始 markdown |
 | tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json` 与 `data/mc-news.json` 不被本地覆盖） |
-| images/ | 资源 | icons/ intro/ maps/ news/ pubg/ 五个子目录 |
+| images/ | 资源 | icons/ intro/ maps/ news/ history/ pubg/ 六个子目录 |
 
 **死链**：intro.html 及所有 MC 页面导航下拉菜单指向的 intro-industry.html、intro-build.html、intro-transport.html、intro-region.html、intro-plugin.html、intro-culture.html 六个文件**尚未创建**。
 
@@ -50,7 +45,7 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 - 大主页：index.html，MC 区与 PUBG 区双分区选择入口，无 MC 顶部导航栏。
 - MC 单屏主页：mc.html，overflow:hidden 全屏 Hero。
 - 内容页：max-width:1200px，侧边栏 + 主内容（news / faq / map）。
-- 占位页：history.html、gallery.html 目前是 .placeholder 结构。建正式页时以 faq.html 为骨架参考（导航 + grid-glow + 内容 + 汉堡菜单脚本）。
+- 占位页：gallery.html 目前是 .placeholder 结构。建正式页时以 faq.html 为骨架参考（导航 + grid-glow + 内容 + 汉堡菜单脚本）。
 
 ## 导航
 
@@ -89,16 +84,21 @@ MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻�
 
 ## 新闻体系（高频任务）
 
-新闻优先通过 MC 新闻管理后台（`mc-admin.html`）读写 `data/mc-news.json`：支持新增与编辑任意排版的新闻（日期、类型、作者、封面大图与详情页显示开关，以及 `p` 段落 / `h3` 小标题 / `img` 插图与图注的自由混排）。列表页 `news.html` 与详情页 `news-detail.html` 仍保留内联 `NEWS_LIST` / `NEWS_DATA` 作为首屏瞬时兜底与 `tools/news-editor.html` 兼容，加载后会自动从 `data/mc-news.json` 同步最新新闻。列表按日期自动降序排列，前 2 条作为 feature 卡展示。
+新闻优先通过 MC 新闻管理后台（`mc-admin.html`）读写 `data/mc-news.json`：支持新增与编辑任意排版的新闻（日期、类型、作者、封面大图与详情页显示开关，以及 `p` 段落 / `h3` 小标题 / `img` 插图与图注的自由混排）。列表页 `news.html` 与详情页 `news-detail.html` 仍保留内联 `NEWS_LIST` / `NEWS_DATA` 作为首屏瞬时兜底，加载后会自动从 `data/mc-news.json` 同步最新新闻。列表按日期自动降序排列，前 2 条作为 feature 卡展示。
 
 添加新闻的标准流程见 docs/how-to-add-news.md（若导入未生效请直接阅读该文件），要点：md 源稿存 docs/、图片存 images/news/、两处数据结构的 id 必须一致。
 
 ## 当前待办
 
 1. 创建 6 个 intro-*.html 子页面（当前为死链）。可复用 intro.html 的卡片样式与 images/intro/ 下 6 张现有图片（build / industry / transport / region / plugin / culture.jpg）。
-2. 将 history.html、gallery.html 从占位符建成正式页面。
-3. 建议 git init + 基线提交（当前无版本控制）。
-4. 可选：确认 news-old.html 不再需要后删除。
+2. 将 gallery.html 从占位符建成正式页面。
+
+## 工程约束与高频避坑
+
+- **线上 JSON 保护**：禁止在做纯界面/代码修改时顺带改动本地 `data/pubg-data.json` 或 `data/mc-news.json`；若本次确实从本地修改了 `data/mc-news.json`（如新增/编辑新闻），须提醒用户运行 `tools/publish.cmd` 时在交互提示处输入 `K` 保留该 JSON 改动。
+- **新闻安全与环境兼容**：列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML；`news-detail.html` 异步拉取 `data/mc-news.json` 须守卫 `typeof fetch === 'function'` 与协议 `['http:', 'https:', 'file:']`，并为本地 `file://` 预览提供 GitHub Raw 图片回退监听（置于 `const NEWS_DATA` 之前）。
+- **Windows PowerShell 5.1 规范**：包含中文的 `.ps1` 文件（如 `tools/publish.ps1`）必须带 UTF-8 BOM（`EF BB BF`）保存；检测 Git 跟踪状态避免在 `$ErrorActionPreference = 'Stop'` 下使用会输出 stderr 的 `--error-unmatch`；Node 多行内联脚本用 here-string 通过标准输入 `| node -` 执行。
+- **UI 与图片性能护栏**：管理后台禁止在 `input` 事件中重渲染当前输入框 DOM（防止丢焦点）；宽表格用 `table-layout: auto` 配横向滚动容器；MC 顶栏 8 项导航在 `769px–960px` 须避让右上角 `.nav-admin`；卡片信息优先精简展示，不重复堆叠标签；非原图下载场景按展示尺寸封顶压缩图片（不透明截图优先转 `.jpg`），超大导览图保留原图作下载，页面内联轻量 `*-preview.jpg`。
 
 ## 验证方式
 
@@ -106,6 +106,4 @@ MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻�
 
 ## 其他
 
-- CLAUDE.md：Claude Code 的等价说明，与本文件内容需保持同步。
-- .claude/settings.local.json：Claude Code 本机权限快照，与项目无关，不要提交或移交。
 - 文档用中文书写，遵循与页面相同的内容规则（禁 emoji）。
