@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:20:20.049Z",
+  "updatedAt": "2026-12-05T13:56:41.428Z",
   "eras": [
     {
       "id": "era-5",
@@ -1270,6 +1270,19 @@
         {
           "cat": "transport",
           "text": "lxy 修成市集南道路系统。"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "date": "2026-12-05",
+      "displayYear": "2026年",
+      "displayDate": "12月5日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy开启晨曦酒庄区杂化工程"
         }
       ]
     }
