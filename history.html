@@ -5094,7 +5094,7 @@
                             aria-pressed="${isActive ? 'true' : 'false'}">
                         <div class="era-card-top">
                             <span class="era-card-span">${escapeHTML(era.span)}</span>
-                            <span class="era-card-hint">${isActive ? '当前聚焦' : '点击聚焦'}</span>
+                            ${isActive ? '<span class="era-card-hint">当前聚焦</span>' : ''}
                         </div>
                         <div class="era-card-title">${escapeHTML(era.title)}</div>
                         <p class="era-card-desc">${escapeHTML(summary)}</p>
