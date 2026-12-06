@@ -4,322 +4,107 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>日志 - Yzw PUBG 区</title>
+    <link rel="stylesheet" href="styles/theme.css">
     <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.95);
-            --bg-card: #16213e;
-            --accent: #4ecca3;
-            --accent-hover: #3db88e;
-            --gold: #f0a500;
-            --gold-soft: rgba(240, 165, 0, 0.12);
-            --gold-border: rgba(240, 165, 0, 0.4);
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            line-height: 1.7;
-            min-height: 100vh;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        /* ========== 鼠标跟随网格光晕 ========== */
-        .grid-glow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-            mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-        }
-
-        a {
-            color: var(--gold);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        a:hover {
-            color: #ffbc2c;
-        }
-
-        /* ========== Navigation Bar (居中) ========== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            height: 64px;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: #c0c0d0;
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.2s;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-links a.active {
-            color: var(--gold);
-            background: rgba(240, 165, 0, 0.12);
-        }
-
-        /* 右上角管理员入口按钮 */
-        .nav-admin {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .nav-admin:hover {
-            color: var(--gold);
-            border-color: var(--gold-border);
-            background: var(--gold-soft);
-        }
-
-        /* 汉堡菜单 (移动端) */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        /* ========== Page Content ========== */
-        .page-content {
-            position: relative;
-            z-index: 1;
+        .log-shell {
             max-width: 960px;
-            margin: 0 auto;
-            padding: 96px 24px 80px;
+            margin-inline: auto;
         }
 
-        .page-badge {
-            display: inline-block;
-            padding: 4px 14px;
-            border: 1px solid var(--gold-border);
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            background: rgba(240, 165, 0, 0.08);
-        }
-
-        .page-title {
-            font-size: 32px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-
-        .page-desc {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-bottom: 36px;
-        }
-
-        /* ========== Log Type Badge ========== */
         .type-badge {
             display: inline-flex;
             align-items: center;
-            font-size: 12px;
+            font-size: var(--text-sm);
             font-weight: 600;
-            letter-spacing: 0.5px;
-            padding: 3px 10px;
-            border-radius: 4px;
         }
 
-        .type-notice {
-            color: #f0a500;
-            background: rgba(240, 165, 0, 0.12);
-        }
+        .type-notice { color: var(--tone-maintenance); }
+        .type-event  { color: var(--blue); }
+        .type-score  { color: var(--tone-achievement); }
 
-        .type-event {
-            color: #5b9cf5;
-            background: rgba(91, 156, 245, 0.12);
-        }
-
-        .type-score {
-            color: #4ecca3;
-            background: rgba(78, 204, 163, 0.12);
-        }
-
-        /* ========== Vertical Log List ========== */
         .log-list {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
-        /* ========== Log Card ========== */
         .log-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
             padding: 24px 28px;
-            transition: border-color 0.2s, transform 0.2s;
+            transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
         }
 
         .log-card:hover {
-            border-color: rgba(240, 165, 0, 0.32);
-            transform: translateY(-2px);
+            border-color: var(--accent-border);
+            background-color: var(--bg-surface-hover);
         }
 
         .log-meta {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             margin-bottom: 10px;
             flex-wrap: wrap;
         }
 
         .log-date {
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             font-variant-numeric: tabular-nums;
         }
 
         .log-title {
-            font-size: 20px;
-            color: #fff;
+            font-size: var(--text-heading);
+            color: var(--ink-primary);
             font-weight: 600;
-            line-height: 1.45;
+            letter-spacing: -0.015em;
+            line-height: 1.4;
             margin-bottom: 10px;
         }
 
         .log-summary {
-            font-size: 15px;
-            color: var(--text-muted);
+            font-size: var(--text-body);
+            color: var(--ink-muted);
             line-height: 1.75;
             margin-bottom: 16px;
         }
 
         .btn-read {
             align-self: flex-start;
-            display: inline-block;
-            background: none;
-            border: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 0 0 2px;
-            font-family: inherit;
-            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            border-bottom: 1px solid var(--hairline-strong);
+            padding-bottom: 2px;
+            font-size: var(--text-sm);
             font-weight: 500;
-            color: var(--text-muted);
-            transition: color 0.2s, border-color 0.2s;
+            color: var(--ink-secondary);
             cursor: pointer;
         }
 
         .btn-read:hover {
-            color: #fff;
-            border-bottom-color: var(--gold);
+            color: var(--accent);
+            border-bottom-color: var(--accent);
         }
 
-        /* ========== Detail Modal (<dialog>) ========== */
+        /* Detail Modal (<dialog>) */
         .log-dialog {
             margin: auto;
             width: min(780px, calc(100vw - 32px));
             max-height: calc(100vh - 56px);
-            background: var(--bg-card);
-            color: var(--text);
-            border: 1px solid rgba(240, 165, 0, 0.3);
-            border-radius: 16px;
+            background-color: var(--bg-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--hairline-strong);
+            border-radius: 4px;
             padding: 0;
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
             overflow: hidden;
         }
 
         .log-dialog::backdrop {
-            background: rgba(8, 10, 20, 0.72);
+            background: rgba(8, 9, 11, 0.82);
             backdrop-filter: blur(4px);
         }
 
@@ -334,44 +119,43 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 14px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--hairline);
         }
 
         .dialog-meta {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
         .dialog-close {
-            background: none;
-            border: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid var(--hairline-strong);
             padding-bottom: 2px;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 14px;
+            color: var(--ink-secondary);
+            font-size: var(--text-sm);
             cursor: pointer;
-            transition: color 0.2s, border-color 0.2s;
         }
 
         .dialog-close:hover {
-            color: #fff;
-            border-bottom-color: var(--gold);
+            color: var(--accent);
+            border-bottom-color: var(--accent);
         }
 
         .dialog-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: #fff;
+            font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
             line-height: 1.35;
             margin-bottom: 18px;
         }
 
         .dialog-content p {
-            font-size: 15px;
-            color: var(--text);
+            font-size: var(--text-body);
+            color: var(--ink-secondary);
             line-height: 1.85;
             margin-bottom: 12px;
         }
@@ -384,15 +168,15 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            margin: 6px 0 16px;
+            margin: 8px 0 16px;
         }
 
         .dialog-figure {
             margin: 0;
-            border-radius: 10px;
+            border-radius: 2px;
             overflow: hidden;
-            border: 1px solid var(--border);
-            background: rgba(15, 15, 30, 0.55);
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-canvas);
         }
 
         .dialog-figure a {
@@ -404,81 +188,21 @@
             width: 100%;
             max-height: 520px;
             object-fit: contain;
-            background: rgba(10, 12, 22, 0.7);
+            background-color: var(--bg-canvas);
             cursor: zoom-in;
         }
 
         .dialog-caption {
             padding: 10px 14px;
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             text-align: center;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--hairline);
         }
 
-        /* ========== Footer ========== */
-        .page-footer {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 32px 24px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* ========== Responsive ========== */
         @media (max-width: 768px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 60px 0 20px;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: var(--bg-nav);
-                backdrop-filter: blur(12px);
-                padding: 12px 20px;
-                gap: 2px;
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 16px;
-                border-radius: 8px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-admin {
-                right: 68px;
-                padding: 5px 10px;
-                font-size: 12px;
-            }
-
-            .page-content {
-                padding: 84px 16px 60px;
-            }
-
             .log-card {
-                padding: 20px 20px;
-            }
-
-            .log-title {
-                font-size: 18px;
+                padding: 20px;
             }
 
             .dialog-inner {
@@ -487,51 +211,55 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .nav-links,
             .log-card {
-                transition: none;
-            }
-
-            .log-card:hover {
-                transform: none;
+                transition: none !important;
             }
         }
     </style>
 </head>
-<body>
+<body data-zone="pubg">
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
 
-    <!-- 鼠标跟随网格光晕 -->
-    <div class="grid-glow"></div>
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="pubg.html" class="brand">YzwPUBG</a>
 
-    <!-- ==================== 顶部导航栏 ==================== -->
-    <nav class="navbar" id="navbar">
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html">首页</a></li>
-            <li><a href="pubg-score.html">得分</a></li>
-            <li><a href="pubg-rules.html">规则</a></li>
-            <li><a href="pubg-gallery.html">图册</a></li>
-            <li><a href="pubg-laws.html">蓝洞定律</a></li>
-            <li><a href="pubg-log.html" class="active">日志</a></li>
-        </ul>
+            <div class="nav-cluster">
+                <nav aria-label="PUBG 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="pubg.html">首页</a></li>
+                        <li><a href="pubg-score.html">得分</a></li>
+                        <li><a href="pubg-rules.html">规则</a></li>
+                        <li><a href="pubg-gallery.html">图册</a></li>
+                        <li><a href="pubg-laws.html">蓝洞定律</a></li>
+                        <li><a href="pubg-log.html" class="active">日志</a></li>
+                    </ul>
+                </nav>
 
-        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
+                <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
-        <button class="hamburger" id="hamburger" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- ==================== 页面内容 ==================== -->
-    <main class="page-content">
-        <div class="page-badge">PUBG · 事件与公告播报</div>
-        <h1 class="page-title">日志</h1>
-        <p class="page-desc">记录最新发生的对局事件、规则变动与积分奖惩公告</p>
+    <main id="main-content" tabindex="-1" class="page-main">
+        <div class="container">
+            <div class="log-shell">
+                <div class="editorial-header">
+                    <h1>日志</h1>
+                    <p>记录最新发生的对局事件、规则变动与积分奖惩公告</p>
+                </div>
 
-        <!-- 日志列表（按时间从上往下展示） -->
-        <div class="log-list" id="logList"></div>
+                <!-- 日志列表（按时间从上往下展示） -->
+                <div class="log-list" id="logList"></div>
+            </div>
+        </div>
     </main>
 
     <!-- 日志详情弹窗 -->
@@ -546,31 +274,39 @@
         </div>
     </dialog>
 
-    <!-- ==================== 页脚 ==================== -->
-    <footer class="page-footer">
-        Yzw PUBG 区事件与公告日志
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Yzw PUBG 区事件与公告日志</span>
+            <div class="footer-links">
+                <a href="pubg.html">返回首页</a>
+                <a href="pubg-admin.html">管理后台</a>
+            </div>
+        </div>
     </footer>
 
     <!-- ==================== 脚本与日志数据 ==================== -->
     <script>
-        // ----- 鼠标跟随网格光晕 -----
-        document.addEventListener('mousemove', (e) => {
-            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
-
-        // ----- 汉堡菜单 -----
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
         });
 
         // ----- HTML 转义 -----

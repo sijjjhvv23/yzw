@@ -4,336 +4,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>新闻详情 - YzwCraft</title>
+    <link rel="stylesheet" href="styles/theme.css">
     <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .article-shell {
+            max-width: 780px;
+            margin-inline: auto;
         }
 
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.95);
-            --bg-card: #16213e;
-            --accent: #4ecca3;
-            --accent-hover: #3db88e;
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            line-height: 1.7;
-            min-height: 100vh;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        /* ========== 鼠标跟随网格光晕 ========== */
-        .grid-glow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(78, 204, 163, 0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(78, 204, 163, 0.3) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-            mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        a:hover { color: var(--accent-hover); }
-
-        /* ========== Navigation Bar ========== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            height: 64px;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: #c0c0d0;
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.2s;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-links a.active {
-            color: var(--accent);
-            background: rgba(78, 204, 163, 0.1);
-        }
-
-        /* 右上角管理员入口按钮 */
-        .nav-admin {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .nav-admin:hover {
-            color: var(--accent);
-            border-color: rgba(78, 204, 163, 0.42);
-            background: rgba(78, 204, 163, 0.12);
-        }
-
-        /* ========== Dropdown Menu ========== */
-        .nav-dropdown {
-            position: relative;
-        }
-
-        /* 透明桥接层 —— 填补按钮与下拉菜单之间的空隙 */
-        .nav-dropdown::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            height: 10px;
-        }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 15, 30, 0.98);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 6px 0;
-            list-style: none;
-            min-width: 130px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-            z-index: 1001;
-        }
-
-        .nav-dropdown:hover .dropdown-menu {
-            display: block;
-        }
-
-        .dropdown-menu a {
-            display: block;
-            padding: 9px 22px;
-            color: #c0c0d0;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.15s;
-            border-radius: 0;
-            text-align: center;
-        }
-
-        .dropdown-menu a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        /* ========== Page Content ========== */
-        .page-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 96px 32px 80px;
-        }
-
-        /* Back link */
         .back-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 14px;
-            color: var(--text-muted);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            border-bottom: 1px solid var(--hairline-strong);
             padding-bottom: 2px;
-            transition: all 0.2s;
             margin-bottom: 32px;
         }
+
         .back-link:hover {
-            color: #fff;
+            color: var(--ink-primary);
             border-bottom-color: var(--accent);
         }
 
-        /* Article header */
         .article-header {
-            margin-bottom: 36px;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--hairline);
         }
 
         .article-meta {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 16px;
+            gap: 16px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
 
         .article-date {
-            font-size: 14px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
         }
 
         .type-icon {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            font-size: 12px;
+            gap: 6px;
+            font-size: var(--text-sm);
             font-weight: 600;
-            letter-spacing: 0.5px;
-            padding: 3px 10px;
-            border-radius: 4px;
         }
+
         .type-icon .icon-slot {
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             display: inline-block;
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
         }
+
         .type-maintenance .icon-slot { background-image: url(images/icons/type-maintenance.ico); }
         .type-event       .icon-slot { background-image: url(images/icons/type-event.ico); }
         .type-achievement .icon-slot { background-image: url(images/icons/type-achievement.ico); }
 
-        .type-maintenance { color: #f0a500; background: rgba(240, 165, 0, 0.1); }
-        .type-event      { color: #5b9cf5; background: rgba(91, 156, 245, 0.1); }
-        .type-achievement{ color: #4ecca3; background: rgba(78, 204, 163, 0.1); }
+        .type-maintenance { color: var(--tone-maintenance); }
+        .type-event       { color: var(--tone-event); }
+        .type-achievement { color: var(--tone-achievement); }
 
         .article-title {
-            font-size: 28px;
+            font-size: clamp(1.75rem, 3.6vw, 2.35rem);
             font-weight: 700;
-            color: #fff;
-            line-height: 1.3;
+            letter-spacing: -0.025em;
+            color: var(--ink-primary);
+            line-height: 1.28;
         }
 
         .article-author {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-top: 8px;
-            text-align: left;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            margin-top: 12px;
         }
 
-        /* Article image */
         .article-image {
             width: 100%;
             aspect-ratio: 16 / 9;
-            border-radius: 10px;
+            border-radius: 2px;
             margin-bottom: 36px;
             display: block;
             object-fit: cover;
-            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-surface);
         }
 
-        /* Content image */
         .content-image-wrapper {
             margin: 28px 0;
         }
+
         .content-image-wrapper img {
             width: 100%;
-            border-radius: 8px;
+            border-radius: 2px;
             display: block;
-            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
-        }
-        .content-image-caption {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-top: 8px;
-            letter-spacing: 0.5px;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-surface);
         }
 
-        /* Article body */
+        .content-image-caption {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            text-align: center;
+            margin-top: 10px;
+        }
+
         .article-body {
-            color: var(--text-muted);
-            font-size: 15px;
-            line-height: 1.9;
+            color: var(--ink-secondary);
+            font-size: var(--text-body);
+            line-height: 1.85;
+            max-width: 65ch;
         }
 
         .article-body p {
@@ -342,157 +129,93 @@
         }
 
         .article-body h3 {
-            color: #fff;
-            font-size: 18px;
-            margin: 28px 0 12px;
+            color: var(--ink-primary);
+            font-size: var(--text-heading);
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 32px 0 12px;
         }
 
-        /* ========== 404 state ========== */
         .not-found {
             text-align: center;
-            padding: 60px 0;
+            padding: 64px 0;
         }
+
         .not-found .nf-title {
-            font-size: 24px;
-            color: #fff;
-            margin-bottom: 12px;
+            font-size: var(--text-heading);
+            color: var(--ink-primary);
+            font-weight: 600;
+            margin-bottom: 10px;
         }
+
         .not-found .nf-desc {
-            color: var(--text-muted);
-            margin-bottom: 28px;
-        }
-
-        /* ========== Footer ========== */
-        .page-footer {
-            text-align: center;
-            padding: 32px 24px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* ========== Responsive ========== */
-        @media (max-width: 960px) and (min-width: 769px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 118px 0 20px;
-            }
-
-            .nav-links a {
-                padding: 8px 11px;
-                font-size: 14px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 60px 0 20px;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: var(--bg-nav);
-                backdrop-filter: blur(12px);
-                padding: 12px 20px;
-                gap: 2px;
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 16px;
-                border-radius: 8px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .dropdown-menu {
-                display: none !important;
-            }
-
-            .nav-admin {
-                right: 68px;
-                padding: 5px 10px;
-                font-size: 12px;
-            }
-
-            .page-content {
-                padding: 88px 20px 60px;
-            }
-
-            .article-title {
-                font-size: 22px;
-            }
+            color: var(--ink-muted);
+            margin-bottom: 24px;
         }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
 
-    <!-- 鼠标跟随网格光晕 -->
-    <div class="grid-glow"></div>
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="mc.html" class="brand">YzwCraft</a>
 
-    <!-- ==================== 顶部导航栏 ==================== -->
-    <nav class="navbar" id="navbar">
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">主站</a></li>
-            <li><a href="mc.html">首页</a></li>
-            <li><a href="news.html" class="active">新闻</a></li>
-            <li class="nav-dropdown">
-                <a href="intro.html">介绍</a>
-                <ul class="dropdown-menu">
-                    <li><a href="intro-industry.html">工业</a></li>
-                    <li><a href="intro-build.html">建筑</a></li>
-                    <li><a href="intro-transport.html">交通</a></li>
-                    <li><a href="intro-region.html">区域</a></li>
-                    <li><a href="intro-plugin.html">插件</a></li>
-                    <li><a href="intro-culture.html">文化</a></li>
-                </ul>
-            </li>
-            <li><a href="map.html">地图室</a></li>
-            <li><a href="history.html">历史</a></li>
-            <li><a href="gallery.html">图册</a></li>
-            <li><a href="faq.html">常见问题</a></li>
-        </ul>
+            <div class="nav-cluster">
+                <nav aria-label="MC 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="mc.html">首页</a></li>
+                        <li><a href="news.html" class="active">新闻</a></li>
+                        <li class="nav-dropdown">
+                            <a href="intro.html">介绍</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="intro-industry.html">工业</a></li>
+                                <li><a href="intro-build.html">建筑</a></li>
+                                <li><a href="intro-transport.html">交通</a></li>
+                                <li><a href="intro-region.html">区域</a></li>
+                                <li><a href="intro-plugin.html">插件</a></li>
+                                <li><a href="intro-culture.html">文化</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="map.html">地图室</a></li>
+                        <li><a href="history.html">历史</a></li>
+                        <li><a href="gallery.html">图册</a></li>
+                        <li><a href="faq.html">常见问题</a></li>
+                    </ul>
+                </nav>
 
-        <a href="mc-admin.html" class="nav-admin">管理后台</a>
+                <a href="mc-admin.html" class="nav-admin">管理后台</a>
 
-        <button class="hamburger" id="hamburger" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- ==================== 页面内容 ==================== -->
-    <main class="page-content" id="pageContent">
-        <!-- 由 JS 动态渲染 -->
+    <main id="main-content" tabindex="-1" class="page-main">
+        <div class="container">
+            <div class="article-shell" id="pageContent">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+        </div>
     </main>
 
-    <!-- ==================== 页脚 ==================== -->
-    <footer class="page-footer">
-        &copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。</span>
+            <div class="footer-links">
+                <a href="news.html">新闻列表</a>
+                <a href="mc-admin.html">管理后台</a>
+            </div>
+        </div>
     </footer>
 
     <!-- ==================== 新闻数据 ==================== -->
     <script>
-        // ----- 鼠标跟随网格光晕 -----
-        document.addEventListener('mousemove', (e) => {
-            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
 
         // 本地 file:// 预览云端新上传图片时的回退加载
         document.addEventListener('error', (e) => {
@@ -766,16 +489,25 @@
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
         });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
     </script>
 </body>
 </html>

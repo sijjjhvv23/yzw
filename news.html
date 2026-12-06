@@ -4,569 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>新闻 - YzwCraft</title>
-    <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.95);
-            --bg-card: #16213e;
-            --accent: #4ecca3;
-            --accent-hover: #3db88e;
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            line-height: 1.7;
-            min-height: 100vh;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        /* ========== 鼠标跟随网格光晕 ========== */
-        .grid-glow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(78, 204, 163, 0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(78, 204, 163, 0.3) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-            mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        a:hover { color: var(--accent-hover); }
-
-        /* ========== Navigation Bar ========== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            height: 64px;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: #c0c0d0;
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.2s;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-links a.active {
-            color: var(--accent);
-            background: rgba(78, 204, 163, 0.1);
-        }
-
-        /* 右上角管理员入口按钮 */
-        .nav-admin {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .nav-admin:hover {
-            color: var(--accent);
-            border-color: rgba(78, 204, 163, 0.42);
-            background: rgba(78, 204, 163, 0.12);
-        }
-
-        /* ========== Dropdown Menu ========== */
-        .nav-dropdown {
-            position: relative;
-        }
-
-        /* 透明桥接层 —— 填补按钮与下拉菜单之间的空隙 */
-        .nav-dropdown::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            height: 10px;
-        }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 15, 30, 0.98);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 6px 0;
-            list-style: none;
-            min-width: 130px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-            z-index: 1001;
-        }
-
-        .nav-dropdown:hover .dropdown-menu {
-            display: block;
-        }
-
-        .dropdown-menu a {
-            display: block;
-            padding: 9px 22px;
-            color: #c0c0d0;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.15s;
-            border-radius: 0;
-            text-align: center;
-        }
-
-        .dropdown-menu a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        /* ========== Page Content ========== */
-        .page-content {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 96px 32px 80px;
-        }
-
-        .page-title {
-            font-size: 32px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-
-        .page-desc {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-bottom: 48px;
-        }
-
-        /* ========== News Type Badge ========== */
-        .type-icon {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            padding: 3px 10px;
-            border-radius: 4px;
-        }
-        .type-icon .icon-slot {
-            width: 16px;
-            height: 16px;
-            display: inline-block;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-        .type-maintenance .icon-slot { background-image: url(images/icons/type-maintenance.ico); }
-        .type-event       .icon-slot { background-image: url(images/icons/type-event.ico); }
-        .type-achievement .icon-slot { background-image: url(images/icons/type-achievement.ico); }
-        .type-maintenance { color: #f0a500; background: rgba(240, 165, 0, 0.1); }
-        .type-event      { color: #5b9cf5; background: rgba(91, 156, 245, 0.1); }
-        .type-achievement{ color: #4ecca3; background: rgba(78, 204, 163, 0.1); }
-
-        /* ========== Featured News Row (top 2, larger) ========== */
-        .news-featured {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .news-featured .news-card {
-            font-size: 1.05em;
-        }
-        .news-featured .news-card .news-title {
-            font-size: 20px;
-        }
-        .news-featured .news-card .news-image {
-            aspect-ratio: 16 / 9;
-        }
-
-        /* ========== Regular News Grid (4 per row) ========== */
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .news-grid .news-card .news-title {
-            font-size: 16px;
-        }
-        .news-grid .news-card .news-image {
-            aspect-ratio: 16 / 10;
-        }
-
-        /* ========== News Card ========== */
-        .news-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: border-color 0.2s, transform 0.2s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .news-card:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateY(-2px);
-        }
-
-        /* Image link — wraps the image, clickable */
-        .news-image-link {
-            display: block;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .news-image {
-            width: 100%;
-            display: block;
-            object-fit: cover;
-            background: linear-gradient(135deg, #1e2a3a 0%, #243040 50%, #1a2840 100%);
-            transition: transform 0.4s ease;
-        }
-
-        .news-card:hover .news-image {
-            transform: scale(1.06);
-        }
-
-        /* Image placeholder — shown when no image is available */
-        .news-image-placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.12);
-            font-size: 13px;
-            letter-spacing: 1px;
-        }
-
-        /* Card body */
-        .news-body {
-            padding: 18px 18px 20px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .news-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .news-date {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .news-title {
-            color: #fff;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 14px;
-            flex: 1;
-        }
-
-        .news-card .btn-read {
-            align-self: flex-start;
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-muted);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 2px;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-
-        .news-card .btn-read:hover {
-            color: #fff;
-            border-bottom-color: var(--accent);
-        }
-
-        /* ========== Section Divider ========== */
-        .section-divider {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 28px;
-            color: var(--text-muted);
-            font-size: 14px;
-            letter-spacing: 1px;
-        }
-        .section-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        /* ========== Footer ========== */
-        .page-footer {
-            text-align: center;
-            padding: 32px 24px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* ========== Responsive ========== */
-        @media (max-width: 1000px) {
-            .news-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 960px) and (min-width: 769px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 118px 0 20px;
-            }
-
-            .nav-links a {
-                padding: 8px 11px;
-                font-size: 14px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 60px 0 20px;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: var(--bg-nav);
-                backdrop-filter: blur(12px);
-                padding: 12px 20px;
-                gap: 2px;
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 16px;
-                border-radius: 8px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .dropdown-menu {
-                display: none !important;
-            }
-
-            .nav-admin {
-                right: 68px;
-                padding: 5px 10px;
-                font-size: 12px;
-            }
-
-            .page-content {
-                padding: 88px 20px 60px;
-            }
-
-            .news-featured {
-                grid-template-columns: 1fr;
-            }
-
-            .news-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .news-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .news-featured .news-card .news-title {
-                font-size: 17px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles/theme.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
 
-    <!-- 鼠标跟随网格光晕 -->
-    <div class="grid-glow"></div>
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="mc.html" class="brand">YzwCraft</a>
 
-    <!-- ==================== 顶部导航栏 ==================== -->
-    <nav class="navbar" id="navbar">
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">主站</a></li>
-            <li><a href="mc.html">首页</a></li>
-            <li><a href="news.html" class="active">新闻</a></li>
-            <li class="nav-dropdown">
-                <a href="intro.html">介绍</a>
-                <ul class="dropdown-menu">
-                    <li><a href="intro-industry.html">工业</a></li>
-                    <li><a href="intro-build.html">建筑</a></li>
-                    <li><a href="intro-transport.html">交通</a></li>
-                    <li><a href="intro-region.html">区域</a></li>
-                    <li><a href="intro-plugin.html">插件</a></li>
-                    <li><a href="intro-culture.html">文化</a></li>
-                </ul>
-            </li>
-            <li><a href="map.html">地图室</a></li>
-            <li><a href="history.html">历史</a></li>
-            <li><a href="gallery.html">图册</a></li>
-            <li><a href="faq.html">常见问题</a></li>
-        </ul>
+            <div class="nav-cluster">
+                <nav aria-label="MC 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="mc.html">首页</a></li>
+                        <li><a href="news.html" class="active">新闻</a></li>
+                        <li class="nav-dropdown">
+                            <a href="intro.html">介绍</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="intro-industry.html">工业</a></li>
+                                <li><a href="intro-build.html">建筑</a></li>
+                                <li><a href="intro-transport.html">交通</a></li>
+                                <li><a href="intro-region.html">区域</a></li>
+                                <li><a href="intro-plugin.html">插件</a></li>
+                                <li><a href="intro-culture.html">文化</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="map.html">地图室</a></li>
+                        <li><a href="history.html">历史</a></li>
+                        <li><a href="gallery.html">图册</a></li>
+                        <li><a href="faq.html">常见问题</a></li>
+                    </ul>
+                </nav>
 
-        <a href="mc-admin.html" class="nav-admin">管理后台</a>
+                <a href="mc-admin.html" class="nav-admin">管理后台</a>
 
-        <button class="hamburger" id="hamburger" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- ==================== 页面内容 ==================== -->
-    <main class="page-content">
+    <main id="main-content" tabindex="-1" class="page-main">
+        <div class="container">
+            <div class="editorial-header">
+                <h1>新闻</h1>
+                <p>YzwCraft 服务器最新动态、版本维护与建设记录</p>
+            </div>
 
-        <h1 class="page-title">新闻</h1>
-        <p class="page-desc">YzwCraft 服务器最新动态与公告</p>
+            <div class="news-featured" id="newsFeatured"></div>
 
-        <!-- ========== 置顶新闻 (JS 动态渲染) ========== -->
-        <div class="news-featured" id="newsFeatured"></div>
+            <div class="section-divider" id="sectionDivider">更多新闻</div>
 
-        <!-- ========== 更多新闻 ========== -->
-        <div class="section-divider" id="sectionDivider">更多新闻</div>
-
-        <div class="news-grid" id="newsGrid"></div>
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
     </main>
 
-    <!-- ==================== 页脚 ==================== -->
-    <footer class="page-footer">
-        &copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。</span>
+            <div class="footer-links">
+                <a href="history.html">历史编年史</a>
+                <a href="mc-admin.html">管理后台</a>
+            </div>
+        </div>
     </footer>
 
-    <!-- ==================== 脚本 ==================== -->
     <script>
-        // ----- 鼠标跟随网格光晕 -----
-        document.addEventListener('mousemove', (e) => {
-            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG' || !img.classList.contains('news-image')) return;
+            const src = img.getAttribute('src') || '';
+            if (img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = RAW_ASSET_PREFIX + src.replace(/^\/+/, '');
+        }, true);
 
         // ===== 新闻数据库 =====
         // 添加新新闻只需在此数组中追加对象，自动按日期排序并渲染到页面
@@ -579,39 +96,37 @@
             { id: 1, date: '2026-07-11', title: '农耕控制枢纽项目正式开工', type: 'achievement', typeLabel: '成就', titleImage: 'images/news/title.jpeg' }
         ];
 
-        // 按日期降序排列（最新在前）
         NEWS_LIST.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-        // type -> CSS 类映射
         const TYPE_CLASS = {
-            maintenance:   'type-maintenance',
-            event:         'type-event',
-            achievement:   'type-achievement'
+            maintenance: 'type-maintenance',
+            event:       'type-event',
+            achievement: 'type-achievement'
         };
 
-        // 生成单张新闻卡片 HTML
         function escapeHTML(value) {
             return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         }
+
         function buildCard(n, lazy = false) {
             const mediaHTML = n.titleImage
                 ? `<img class="news-image" src="${escapeHTML(n.titleImage)}" alt="${escapeHTML(n.title)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`
                 : `<div class="news-image news-image-placeholder">暂无封面</div>`;
             return `
-            <article class="news-card" data-news-id="${n.id}">
-                <a href="news-detail.html?id=${n.id}" class="news-image-link">
+            <article class="news-item" data-news-id="${escapeHTML(n.id)}">
+                <a href="news-detail.html?id=${encodeURIComponent(n.id)}" class="news-media-link">
                     ${mediaHTML}
                 </a>
-                <div class="news-body">
-                    <div class="news-meta">
-                        <span class="news-date">${escapeHTML(n.date)}</span>
-                        <span class="type-icon ${TYPE_CLASS[n.type] || 'type-achievement'}">
-                            <span class="icon-slot"></span> ${escapeHTML(n.typeLabel)}
-                        </span>
-                    </div>
-                    <h2 class="news-title">${escapeHTML(n.title)}</h2>
-                    <a href="news-detail.html?id=${n.id}" class="btn-read">阅读更多</a>
+                <div class="news-meta">
+                    <span class="news-date tabular">${escapeHTML(n.date)}</span>
+                    <span class="news-type ${TYPE_CLASS[n.type] || 'type-achievement'}">
+                        <span class="icon-slot" aria-hidden="true"></span> ${escapeHTML(n.typeLabel)}
+                    </span>
                 </div>
+                <h2 class="news-title">
+                    <a href="news-detail.html?id=${encodeURIComponent(n.id)}">${escapeHTML(n.title)}</a>
+                </h2>
+                <a href="news-detail.html?id=${encodeURIComponent(n.id)}" class="btn-read">阅读更多</a>
             </article>`;
         }
 
@@ -620,16 +135,6 @@
             'https://sijjjhvv23.github.io/yzw/data/mc-news.json',
             'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-news.json'
         ];
-        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
-
-        document.addEventListener('error', (e) => {
-            const img = e.target;
-            if (!img || img.tagName !== 'IMG' || !img.classList.contains('news-image')) return;
-            const src = img.getAttribute('src') || '';
-            if (img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..')) return;
-            img.dataset.fallbackApplied = '1';
-            img.src = RAW_ASSET_PREFIX + src.replace(/^\/+/, '');
-        }, true);
 
         function renderNewsList(sourceList) {
             const list = Array.isArray(sourceList) ? sourceList.slice() : [];
@@ -640,11 +145,9 @@
             document.getElementById('newsFeatured').innerHTML = featured.map(n => buildCard(n, false)).join('');
             document.getElementById('newsGrid').innerHTML = rest.map(n => buildCard(n, true)).join('');
 
-            // 无更多新闻时隐藏分割线
             document.getElementById('sectionDivider').style.display = rest.length === 0 ? 'none' : '';
         }
 
-        // ===== 渲染 =====
         renderNewsList(NEWS_LIST);
 
         (async function syncLiveNews() {
@@ -666,20 +169,29 @@
             }
         })();
 
-        // ----- 汉堡菜单 -----
+        // Mobile navigation
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
         });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
     </script>
 </body>
 </html>

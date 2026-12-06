@@ -4,352 +4,146 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YzwPUBG - 绝地求生小队专区</title>
-    <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.95);
-            --accent: #4ecca3;
-            --accent-hover: #3db88e;
-            --gold: #f0a500;
-            --gold-soft: rgba(240, 165, 0, 0.14);
-            --gold-border: rgba(240, 165, 0, 0.45);
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            line-height: 1.7;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        /* ========== 鼠标跟随网格光晕 ========== */
-        .grid-glow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(240, 165, 0, 0.26) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(240, 165, 0, 0.26) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-            mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-        }
-
-        a {
-            color: var(--gold);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        a:hover { color: #ffbc2c; }
-
-        /* ========== Navigation Bar (居中) ========== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            height: 64px;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: #c0c0d0;
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.2s;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-links a.active {
-            color: var(--gold);
-            background: rgba(240, 165, 0, 0.12);
-        }
-
-        /* 右上角管理员入口按钮 */
-        .nav-admin {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .nav-admin:hover {
-            color: var(--gold);
-            border-color: var(--gold-border);
-            background: var(--gold-soft);
-        }
-
-        /* 汉堡菜单 (移动端) */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        /* ========== Hero Section ========== */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 24px;
-            position: relative;
-            overflow: hidden;
-            background: radial-gradient(ellipse at center, rgba(240, 165, 0, 0.08) 0%, transparent 70%);
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border: 1px solid rgba(240, 165, 0, 0.32);
-            border-radius: 20px;
-            font-size: 13px;
-            color: var(--gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-            backdrop-filter: blur(4px);
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 {
-            font-size: clamp(40px, 8vw, 72px);
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 2px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 .highlight {
-            color: var(--gold);
-        }
-
-        .hero .subtitle {
-            font-size: clamp(16px, 2.5vw, 20px);
-            color: var(--text-muted);
-            max-width: 680px;
-            margin-bottom: 48px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* 底部装饰线 */
-        .hero-footer {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--text-muted);
-            font-size: 13px;
-            letter-spacing: 1px;
-            white-space: nowrap;
-            z-index: 1;
-        }
-
-        .hero-footer::before,
-        .hero-footer::after {
-            content: "";
-            width: 40px;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        /* ========== Responsive ========== */
-        @media (max-width: 900px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 60px 0 20px;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: var(--bg-nav);
-                backdrop-filter: blur(12px);
-                padding: 12px 20px;
-                gap: 2px;
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 16px;
-                border-radius: 8px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-admin {
-                right: 68px;
-                padding: 5px 10px;
-                font-size: 12px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles/theme.css">
 </head>
-<body>
+<body data-zone="pubg">
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
 
-    <!-- 鼠标跟随网格光晕 -->
-    <div class="grid-glow"></div>
+    <header class="site-header over-hero" id="siteHeader">
+        <div class="header-inner">
+            <a href="pubg.html" class="brand">YzwPUBG</a>
 
-    <!-- ==================== 顶部导航栏 ==================== -->
-    <nav class="navbar" id="navbar">
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html" class="active">首页</a></li>
-            <li><a href="pubg-score.html">得分</a></li>
-            <li><a href="pubg-rules.html">规则</a></li>
-            <li><a href="pubg-gallery.html">图册</a></li>
-            <li><a href="pubg-laws.html">蓝洞定律</a></li>
-            <li><a href="pubg-log.html">日志</a></li>
-        </ul>
+            <div class="nav-cluster">
+                <nav aria-label="PUBG 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="pubg.html" class="active">首页</a></li>
+                        <li><a href="pubg-score.html">得分</a></li>
+                        <li><a href="pubg-rules.html">规则</a></li>
+                        <li><a href="pubg-gallery.html">图册</a></li>
+                        <li><a href="pubg-laws.html">蓝洞定律</a></li>
+                        <li><a href="pubg-log.html">日志</a></li>
+                    </ul>
+                </nav>
 
-        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
+                <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
-        <button class="hamburger" id="hamburger" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- ==================== 主视觉区 ==================== -->
-    <section class="hero" id="home">
-        <div class="hero-badge">Bearshopen 积分制 · 每周四排 · 实用资料</div>
-        <h1>欢迎来到 <span class="highlight">YzwPUBG</span></h1>
-        <p class="subtitle">
-            Yzw 绝地求生小队每周积分统计与信息中心<br>得分统计 · 积分规则 · 特殊物资点图册 · 蓝洞定律 · 事件日志
-        </p>
+    <main id="main-content" tabindex="-1">
+        <section class="stage-hero" aria-label="YzwPUBG 专区主视觉">
+            <div class="stage-hero-media">
+                <img src="images/pubg/erangel.jpg" alt="艾伦格战术地图底图" fetchpriority="high">
+            </div>
+            <div class="stage-scrim-top" aria-hidden="true"></div>
+            <div class="stage-scrim-bottom" aria-hidden="true"></div>
 
-        <div class="hero-footer">YzwPUBG 绝地求生小队专区</div>
-    </section>
+            <div class="stage-horizon">
+                <div>
+                    <h1>YzwPUBG 小队档案</h1>
+                    <p>Bearshopen 积分制每周四排统计、积分规则、物资点图册、蓝洞定律与事件日志。</p>
+                </div>
+                <a href="pubg-score.html" class="btn-solid">查看得分统计</a>
+            </div>
+        </section>
 
-    <!-- ==================== 脚本 ==================== -->
+        <section class="gallery-strip" aria-label="PUBG 核心栏目入口">
+            <div class="gallery-grid">
+                <article class="gallery-cell">
+                    <a href="pubg-gallery.html" class="cell-media-link">
+                        <img src="images/pubg/erangel.jpg" alt="艾伦格特殊物资点图册" decoding="async">
+                    </a>
+                    <div class="cell-meta">
+                        <div class="cell-kicker">实用图册</div>
+                        <h2 class="cell-title"><a href="pubg-gallery.html">特殊物资点分布图册</a></h2>
+                        <p class="cell-desc">汇总艾伦格、泰戈与维寒迪三张常驻地图的密室、钥匙点位与高价值跳点。</p>
+                        <a href="pubg-gallery.html" class="cell-sublink">浏览完整图册</a>
+                    </div>
+                </article>
+
+                <article class="gallery-cell">
+                    <a href="pubg-score.html" class="cell-media-link">
+                        <img src="images/pubg/taego.jpg" alt="泰戈地图与每周得分统计" decoding="async">
+                    </a>
+                    <div class="cell-meta">
+                        <div class="cell-kicker">Bearshopen 积分制</div>
+                        <h2 class="cell-title"><a href="pubg-score.html">每周得分记录与规则</a></h2>
+                        <p class="cell-desc">记录每周四排战绩累计、自定义加减分与积分清算机制。</p>
+                        <a href="pubg-rules.html" class="cell-sublink">查阅积分规则</a>
+                    </div>
+                </article>
+
+                <article class="gallery-cell">
+                    <a href="pubg-laws.html" class="cell-media-link">
+                        <img src="images/pubg/vikendi.jpg" alt="维寒迪地图与小队纪事" decoding="async">
+                    </a>
+                    <div class="cell-meta">
+                        <div class="cell-kicker">小队纪事</div>
+                        <h2 class="cell-title"><a href="pubg-laws.html">蓝洞定律与战局日志</a></h2>
+                        <p class="cell-desc">整理队员口耳相传的经典战局定律与历次对局图文日志。</p>
+                        <a href="pubg-log.html" class="cell-sublink">查看战局日志</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>YzwPUBG 绝地求生小队档案</span>
+            <div class="footer-links">
+                <a href="index.html">返回主站</a>
+                <a href="pubg-admin.html">管理后台</a>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        // ----- 鼠标跟随网格光晕 -----
-        document.addEventListener('mousemove', (e) => {
-            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            const src = img.getAttribute('src') || '';
+            if (img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = RAW_ASSET_PREFIX + src.replace(/^\/+/, '');
+        }, true);
 
-        // ----- 汉堡菜单 -----
+        const siteHeader = document.getElementById('siteHeader');
+        function updateHeaderScroll() {
+            siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+        }
+        updateHeaderScroll();
+        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
         });
     </script>
 </body>

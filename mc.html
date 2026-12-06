@@ -4,440 +4,232 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YzwCraft - 我的世界生存服务器</title>
-    <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.95);
-            --accent: #4ecca3;
-            --accent-hover: #3db88e;
-            --gold: #f0a500;
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            line-height: 1.7;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        /* ========== 鼠标跟随网格光晕 ========== */
-        .grid-glow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(78, 204, 163, 0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(78, 204, 163, 0.3) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-            mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        a:hover { color: var(--accent-hover); }
-
-        /* ========== Navigation Bar (居中) ========== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            height: 64px;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: #c0c0d0;
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.2s;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-links a.active {
-            color: var(--accent);
-            background: rgba(78, 204, 163, 0.1);
-        }
-
-        /* 右上角管理员入口按钮 */
-        .nav-admin {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .nav-admin:hover {
-            color: var(--accent);
-            border-color: rgba(78, 204, 163, 0.42);
-            background: rgba(78, 204, 163, 0.12);
-        }
-
-        /* ========== Dropdown Menu ========== */
-        .nav-dropdown {
-            position: relative;
-        }
-
-        /* 透明桥接层 —— 填补按钮与下拉菜单之间的空隙 */
-        .nav-dropdown::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            height: 10px;
-        }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 15, 30, 0.98);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 6px 0;
-            list-style: none;
-            min-width: 130px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-            z-index: 1001;
-        }
-
-        .nav-dropdown:hover .dropdown-menu {
-            display: block;
-        }
-
-        .dropdown-menu a {
-            display: block;
-            padding: 9px 22px;
-            color: #c0c0d0;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.15s;
-            border-radius: 0;
-            text-align: center;
-        }
-
-        .dropdown-menu a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        /* 汉堡菜单 (移动端) */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        /* ========== Hero Section ========== */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 24px;
-            position: relative;
-            overflow: hidden;
-            background: radial-gradient(ellipse at center, rgba(78, 204, 163, 0.08) 0%, transparent 70%);
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border: 1px solid rgba(78, 204, 163, 0.3);
-            border-radius: 20px;
-            font-size: 13px;
-            color: var(--accent);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-            backdrop-filter: blur(4px);
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 {
-            font-size: clamp(40px, 8vw, 72px);
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 2px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 .highlight {
-            color: var(--accent);
-        }
-
-        .hero .subtitle {
-            font-size: clamp(16px, 2.5vw, 20px);
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 48px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* 底部装饰线 */
-        .hero-footer {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--text-muted);
-            font-size: 13px;
-            letter-spacing: 1px;
-            z-index: 1;
-        }
-
-        .hero-footer::before,
-        .hero-footer::after {
-            content: "";
-            width: 40px;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        /* ========== Responsive ========== */
-        @media (max-width: 960px) and (min-width: 769px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 118px 0 20px;
-            }
-
-            .nav-links a {
-                padding: 8px 11px;
-                font-size: 14px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 60px 0 20px;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: var(--bg-nav);
-                backdrop-filter: blur(12px);
-                padding: 12px 20px;
-                gap: 2px;
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 16px;
-                border-radius: 8px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .dropdown-menu {
-                display: none !important;
-            }
-
-            .nav-admin {
-                right: 68px;
-                padding: 5px 10px;
-                font-size: 12px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles/theme.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
 
-    <!-- 鼠标跟随网格光晕 -->
-    <div class="grid-glow"></div>
+    <header class="site-header over-hero" id="siteHeader">
+        <div class="header-inner">
+            <a href="mc.html" class="brand">YzwCraft</a>
 
-    <!-- ==================== 顶部导航栏 ==================== -->
-    <nav class="navbar" id="navbar">
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">主站</a></li>
-            <li><a href="mc.html" class="active">首页</a></li>
-            <li><a href="news.html">新闻</a></li>
-            <li class="nav-dropdown">
-                <a href="intro.html">介绍</a>
-                <ul class="dropdown-menu">
-                    <li><a href="intro-industry.html">工业</a></li>
-                    <li><a href="intro-build.html">建筑</a></li>
-                    <li><a href="intro-transport.html">交通</a></li>
-                    <li><a href="intro-region.html">区域</a></li>
-                    <li><a href="intro-plugin.html">插件</a></li>
-                    <li><a href="intro-culture.html">文化</a></li>
-                </ul>
-            </li>
-            <li><a href="map.html">地图室</a></li>
-            <li><a href="history.html">历史</a></li>
-            <li><a href="gallery.html">图册</a></li>
-            <li><a href="faq.html">常见问题</a></li>
-        </ul>
+            <div class="nav-cluster">
+                <nav aria-label="MC 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="mc.html" class="active">首页</a></li>
+                        <li><a href="news.html">新闻</a></li>
+                        <li class="nav-dropdown">
+                            <a href="intro.html">介绍</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="intro-industry.html">工业</a></li>
+                                <li><a href="intro-build.html">建筑</a></li>
+                                <li><a href="intro-transport.html">交通</a></li>
+                                <li><a href="intro-region.html">区域</a></li>
+                                <li><a href="intro-plugin.html">插件</a></li>
+                                <li><a href="intro-culture.html">文化</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="map.html">地图室</a></li>
+                        <li><a href="history.html">历史</a></li>
+                        <li><a href="gallery.html">图册</a></li>
+                        <li><a href="faq.html">常见问题</a></li>
+                    </ul>
+                </nav>
 
-        <a href="mc-admin.html" class="nav-admin">管理后台</a>
+                <a href="mc-admin.html" class="nav-admin">管理后台</a>
 
-        <button class="hamburger" id="hamburger" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- ==================== 主视觉区 ==================== -->
-    <section class="hero" id="home">
-        <div class="hero-badge">纯生存 · 基岩版 · 插件服</div>
-        <h1>欢迎来到 <span class="highlight">YzwCraft</span></h1>
-        <p class="subtitle">
-            基于Levilamina的基岩版26.60.05插件服<br>建筑·生电·交通·庆祝活动
-        </p>
+    <main id="main-content" tabindex="-1">
+        <section class="stage-hero" aria-label="服务器实景主视觉">
+            <div class="stage-hero-media">
+                <img src="images/history/2026-11-15-java-shader-city.jpg" alt="YzwCraft 主城区光影实景航拍" fetchpriority="high">
+            </div>
+            <div class="stage-scrim-top" aria-hidden="true"></div>
+            <div class="stage-scrim-bottom" aria-hidden="true"></div>
 
-        <div class="hero-footer">YzwCraft 我的世界生存服务器</div>
-    </section>
+            <div class="stage-horizon">
+                <div>
+                    <h1>YzwCraft 生存档案</h1>
+                    <p>基于 Levilamina 的基岩版 26.60.05 纯生存插件服，建筑、生电、交通与社区纪事。</p>
+                </div>
+                <a href="history.html" class="btn-solid">查阅三年编年史</a>
+            </div>
+        </section>
 
-    <!-- ==================== 脚本 ==================== -->
+        <section class="gallery-strip" aria-label="核心档案入口">
+            <div class="gallery-grid">
+                <article class="gallery-cell">
+                    <a href="history.html" class="cell-media-link">
+                        <img src="images/history/2026-08-07-anniv3-fireworks.jpg" alt="YzwCraft 三周年烟花盛典" decoding="async">
+                    </a>
+                    <div class="cell-meta">
+                        <div class="cell-kicker tabular">2026.08.07</div>
+                        <h2 class="cell-title"><a href="history.html">三周年烟花盛典</a></h2>
+                        <p class="cell-desc">从 2023 年夏末本地联机起步，完整收录三年来的建造节点与社区档案。</p>
+                    </div>
+                </article>
+
+                <article class="gallery-cell">
+                    <a href="map.html" class="cell-media-link">
+                        <img src="images/maps/metro-v4.4-preview.jpg" alt="YzwCraft 轨道交通与主城导览图 v4.4" decoding="async">
+                    </a>
+                    <div class="cell-meta">
+                        <div class="cell-kicker">地图室</div>
+                        <h2 class="cell-title"><a href="map.html">轨道交通与主城导览</a></h2>
+                        <p class="cell-desc">查阅实时地图入口、地铁线网 v4.4 及各片区高清导览原图下载。</p>
+                    </div>
+                </article>
+
+                <article class="gallery-cell">
+                    <a href="intro.html" class="cell-media-link">
+                        <img src="images/intro/build.jpg" alt="YzwCraft 建筑与区域风貌" decoding="async">
+                    </a>
+                    <div class="cell-meta">
+                        <div class="cell-kicker">服务器介绍</div>
+                        <h2 class="cell-title"><a href="intro.html">建筑、生电与交通脉络</a></h2>
+                        <p class="cell-desc">了解主城区、潘多拉区、晨曦酒庄及全服工业生电与插件机制。</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="digest-band">
+            <div class="container">
+                <div class="section-head">
+                    <h2>最新公告</h2>
+                    <a href="news.html" class="text-action">全部新闻</a>
+                </div>
+                <ul class="digest-list" id="latestNewsDigest"></ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。</span>
+            <div class="footer-links">
+                <a href="faq.html">常见问题</a>
+                <a href="mc-admin.html">管理后台</a>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        // ----- 鼠标跟随网格光晕 -----
-        document.addEventListener('mousemove', (e) => {
-            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            const src = img.getAttribute('src') || '';
+            if (img.dataset.fallbackApplied === '1' || /^https?:/i.test(src) || src.includes('..')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = RAW_ASSET_PREFIX + src.replace(/^\/+/, '');
+        }, true);
 
-        // ----- 汉堡菜单 -----
+        const FALLBACK_NEWS = [
+            { id: 6, date: '2026-12-05', title: '关于 26.60 版本进服方式调整及 iOS 端暂无法进入的说明', type: 'maintenance', typeLabel: '维护' },
+            { id: 5, date: '2026-08-04', title: '生存服掀起暑期建设热潮，多个区域建设取得突破', type: 'achievement', typeLabel: '成就' },
+            { id: 4, date: '2026-08-04', title: '服务器搬迁至新域名', type: 'maintenance', typeLabel: '维护' }
+        ];
+
+        const TYPE_CLASS = {
+            maintenance: 'type-maintenance',
+            event: 'type-event',
+            achievement: 'type-achievement'
+        };
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function renderDigest(sourceList) {
+            const list = Array.isArray(sourceList) ? sourceList.slice() : [];
+            list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+            const topThree = list.slice(0, 3);
+            const container = document.getElementById('latestNewsDigest');
+            container.innerHTML = topThree.map(item => `
+                <li>
+                    <a href="news-detail.html?id=${encodeURIComponent(item.id)}" class="digest-link">
+                        <span class="digest-date tabular">${escapeHTML(item.date)}</span>
+                        <span class="digest-type ${TYPE_CLASS[item.type] || 'type-achievement'}">${escapeHTML(item.typeLabel)}</span>
+                        <span class="digest-title">${escapeHTML(item.title)}</span>
+                        <span class="digest-arrow" aria-hidden="true">阅读 &rarr;</span>
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        renderDigest(FALLBACK_NEWS);
+
+        const REMOTE_NEWS_URLS = [
+            'https://ojolm.icu/data/mc-news.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-news.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-news.json'
+        ];
+
+        (async function syncLatestDigest() {
+            if (typeof fetch !== 'function' || !window.location) return;
+            const proto = window.location.protocol;
+            if (!['http:', 'https:', 'file:'].includes(proto)) return;
+            const urls = proto === 'file:' ? REMOTE_NEWS_URLS : ['data/mc-news.json', ...REMOTE_NEWS_URLS];
+            for (const base of urls) {
+                try {
+                    const res = await fetch(base + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.articles)) {
+                            renderDigest(data.articles);
+                            return;
+                        }
+                    }
+                } catch (_) {}
+            }
+        })();
+
+        // Scroll header separation & mobile navigation
+        const siteHeader = document.getElementById('siteHeader');
+        function updateHeaderScroll() {
+            siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+        }
+        updateHeaderScroll();
+        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
 
-        // 点击导航链接后关闭菜单
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
         });
 
-        // ----- 导航按钮 active 切换 -----
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                navLinks.querySelectorAll('a').forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
-            });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
         });
-
     </script>
 </body>
 </html>

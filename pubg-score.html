@@ -4,240 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>得分统计 - Yzw PUBG 区</title>
+    <link rel="stylesheet" href="styles/theme.css">
     <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.95);
-            --bg-card: #16213e;
-            --accent: #4ecca3;
-            --accent-hover: #3db88e;
-            --gold: #f0a500;
-            --gold-soft: rgba(240, 165, 0, 0.14);
-            --gold-border: rgba(240, 165, 0, 0.45);
-            --green: #4ecca3;
-            --green-soft: rgba(78, 204, 163, 0.12);
-            --green-border: rgba(78, 204, 163, 0.35);
-            --red: #ff6b81;
-            --red-soft: rgba(233, 69, 96, 0.13);
-            --red-border: rgba(233, 69, 96, 0.38);
-            --blue: #5b9cf5;
-            --blue-soft: rgba(91, 156, 245, 0.12);
-            --blue-border: rgba(91, 156, 245, 0.38);
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.08);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
-            line-height: 1.7;
-            min-height: 100vh;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-
-        /* ========== 鼠标跟随网格光晕 ========== */
-        .grid-glow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(240, 165, 0, 0.24) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(240, 165, 0, 0.24) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-            mask-image: radial-gradient(
-                circle 540px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                black 0%,
-                transparent 70%
-            );
-        }
-
-        a {
-            color: var(--gold);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        a:hover {
-            color: #ffbc2c;
-        }
-
-        /* ========== Navigation Bar (居中) ========== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 24px;
-            height: 64px;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: #c0c0d0;
-            font-size: 15px;
-            font-weight: 500;
-            transition: all 0.2s;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-links a.active {
-            color: var(--gold);
-            background: rgba(240, 165, 0, 0.12);
-        }
-
-        /* 右上角管理员入口按钮 */
-        .nav-admin {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .nav-admin:hover {
-            color: var(--gold);
-            border-color: var(--gold-border);
-            background: var(--gold-soft);
-        }
-
-        /* 汉堡菜单 (移动端) */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 8px;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        /* ========== Page Container ========== */
-        .page-wrapper {
-            position: relative;
-            z-index: 1;
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 96px 24px 72px;
-        }
-
-        .page-header {
-            margin-bottom: 36px;
-        }
-
-        .page-badge {
-            display: inline-block;
-            padding: 4px 14px;
-            border: 1px solid var(--gold-border);
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            background: rgba(240, 165, 0, 0.08);
-        }
-
-        .page-header h1 {
-            font-size: clamp(28px, 4vw, 38px);
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 1px;
-            line-height: 1.25;
-            margin-bottom: 8px;
-        }
-
-        .page-header .subtitle {
-            font-size: 15px;
-            color: var(--text-muted);
-        }
-
-        /* ========== Section Heading ========== */
         .score-section {
             margin-bottom: 48px;
         }
 
+        .section-note {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
         .section-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
             margin-bottom: 18px;
         }
 
         .section-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 1px;
+            font-size: var(--text-heading);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -246,27 +32,17 @@
         .section-title::before {
             content: "";
             display: inline-block;
-            width: 4px;
+            width: 3px;
             height: 18px;
-            border-radius: 2px;
-            background: var(--gold);
-        }
-
-        .section-note {
-            font-size: 13px;
-            color: var(--text-muted);
+            background-color: var(--accent);
         }
 
         .summary-since {
-            font-size: 13px;
+            font-size: var(--text-sm);
             font-weight: 600;
-            color: var(--gold);
-            background: var(--gold-soft);
-            border: 1px solid var(--gold-border);
-            border-radius: 999px;
-            padding: 2px 10px;
-            letter-spacing: 0.4px;
+            color: var(--accent);
             font-variant-numeric: tabular-nums;
+            margin-left: 6px;
         }
 
         .summary-since:empty {
@@ -277,27 +53,26 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
         }
 
         .legend-dot {
             display: inline-block;
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             border: 2px solid var(--gold);
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             flex-shrink: 0;
         }
 
-        /* ========== Summary Score Card & Table ========== */
+        /* Summary Score Card & Table */
         .score-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
         }
 
         .table-scroll {
@@ -317,7 +92,7 @@
         .score-table th,
         .score-table td {
             padding: 15px 16px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--hairline);
             white-space: nowrap;
         }
 
@@ -327,11 +102,10 @@
         }
 
         .score-table thead th {
-            background: rgba(15, 15, 30, 0.55);
-            color: var(--text-muted);
-            font-size: 14px;
+            background-color: var(--bg-canvas);
+            color: var(--ink-muted);
+            font-size: var(--text-sm);
             font-weight: 600;
-            letter-spacing: 0.5px;
         }
 
         .score-table tbody tr:last-child th,
@@ -344,20 +118,19 @@
             padding-left: 22px;
             width: 1%;
             min-width: 112px;
-            color: var(--text);
+            color: var(--ink-primary);
             font-weight: 600;
-            font-size: 14px;
+            font-size: var(--text-sm);
         }
 
         .score-table td {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 600;
-            color: var(--text);
+            color: var(--ink-primary);
         }
 
-        /* 黄金得分行强调样式 */
         .score-table tr.row-gold {
-            background: rgba(240, 165, 0, 0.08);
+            background-color: var(--gold-soft);
         }
 
         .score-table tr.row-gold th,
@@ -366,27 +139,22 @@
             font-weight: 700;
         }
 
-        /* ========== 时间线得分记录 ========== */
+        /* Timeline Records */
         .timeline {
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 20px;
         }
 
-        /* 贯穿左侧时间轴的竖线 */
         .timeline::before {
             content: "";
             position: absolute;
             top: 26px;
             bottom: 26px;
             left: 146px;
-            width: 2px;
-            background: linear-gradient(
-                180deg,
-                rgba(240, 165, 0, 0.45) 0%,
-                rgba(255, 255, 255, 0.12) 100%
-            );
+            width: 1px;
+            background-color: var(--hairline-strong);
         }
 
         .timeline-item {
@@ -406,17 +174,15 @@
         .timeline-date-year {
             display: block;
             font-size: 12px;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+            color: var(--ink-muted);
             line-height: 1.4;
         }
 
         .timeline-date-md {
             display: block;
-            font-size: 15px;
+            font-size: var(--text-body);
             font-weight: 700;
-            color: #fff;
-            letter-spacing: 0.4px;
+            color: var(--ink-primary);
             margin-top: 2px;
             white-space: nowrap;
         }
@@ -429,119 +195,92 @@
         }
 
         .timeline-dot {
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
-            background: var(--bg-dark);
-            border: 3px solid var(--gold);
-            box-shadow: 0 0 12px rgba(240, 165, 0, 0.45);
+            background-color: var(--bg-canvas);
+            border: 2px solid var(--gold);
             position: relative;
             z-index: 1;
         }
 
         .timeline-item.kind-custom .timeline-dot {
-            border-color: var(--green);
-            box-shadow: 0 0 12px rgba(78, 204, 163, 0.45);
+            border-color: var(--tone-achievement);
         }
 
         .timeline-item.kind-custom-neg .timeline-dot {
-            border-color: var(--red);
-            box-shadow: 0 0 12px rgba(233, 69, 96, 0.45);
+            border-color: var(--danger);
         }
 
         .timeline-item.kind-custom-gold .timeline-dot {
             border-color: var(--gold);
-            box-shadow: 0 0 12px rgba(240, 165, 0, 0.45);
         }
 
         .timeline-item.kind-settlement .timeline-dot {
             border-color: var(--blue);
-            box-shadow: 0 0 12px rgba(91, 156, 245, 0.5);
         }
 
         .timeline-content {
             min-width: 0;
         }
 
-        /* ========== 记录卡片通用 ========== */
         .record-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-            transition: border-color 0.2s ease;
+            transition: border-color var(--duration-fast) var(--ease-out);
         }
 
         .record-card:hover {
-            border-color: rgba(240, 165, 0, 0.28);
+            border-color: var(--accent-border);
         }
 
-        /* ----- 类型 1：经典积分记录（左侧标识 + 表格） ----- */
+        /* Type 1: Classic Daily Table */
         .classic-card {
             display: flex;
             align-items: stretch;
         }
 
         .record-kind-strip {
-            flex: 0 0 122px;
+            flex: 0 0 120px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 6px;
             padding: 16px 12px;
-            background: rgba(240, 165, 0, 0.08);
-            border-right: 1px solid rgba(240, 165, 0, 0.2);
+            background-color: var(--bg-input);
+            border-right: 1px solid var(--hairline);
             text-align: center;
         }
 
         .kind-pill {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 999px;
             font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-weight: 600;
             white-space: nowrap;
         }
 
-        .kind-pill-classic {
+        .kind-pill-classic,
+        .kind-pill-challenge {
             color: var(--gold);
-            background: var(--gold-soft);
-            border: 1px solid var(--gold-border);
         }
 
         .kind-pill-custom,
         .kind-pill-reward {
-            color: var(--green);
-            background: var(--green-soft);
-            border: 1px solid var(--green-border);
+            color: var(--tone-achievement);
         }
 
-        .kind-pill-challenge {
-            color: var(--gold);
-            background: var(--gold-soft);
-            border: 1px solid var(--gold-border);
-        }
-
-        .kind-pill-fix {
-            color: var(--blue);
-            background: var(--blue-soft);
-            border: 1px solid var(--blue-border);
-        }
-
+        .kind-pill-fix,
         .kind-pill-settlement {
             color: var(--blue);
-            background: var(--blue-soft);
-            border: 1px solid var(--blue-border);
         }
 
         .strip-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 0.5px;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-primary);
             line-height: 1.4;
         }
 
@@ -564,7 +303,7 @@
         .daily-table th,
         .daily-table td {
             padding: 11px 14px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--hairline);
             white-space: nowrap;
         }
 
@@ -574,10 +313,10 @@
         }
 
         .daily-table thead th {
-            font-size: 13px;
+            font-size: var(--text-sm);
             font-weight: 500;
-            color: var(--text-muted);
-            background: rgba(15, 15, 30, 0.32);
+            color: var(--ink-muted);
+            background-color: var(--bg-input);
         }
 
         .daily-table tbody tr:last-child th,
@@ -590,71 +329,68 @@
             padding-left: 18px;
             width: 1%;
             min-width: 100px;
-            font-size: 13px;
+            font-size: var(--text-sm);
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--ink-muted);
         }
 
         .daily-table tbody td {
-            font-size: 15px;
+            font-size: var(--text-body);
             font-weight: 600;
-            color: var(--text);
+            color: var(--ink-primary);
         }
 
         .daily-table tr.row-games td {
-            color: var(--text-muted);
+            color: var(--ink-muted);
             font-weight: 500;
         }
 
         .daily-table tr.row-avg {
-            background: rgba(255, 255, 255, 0.02);
+            background-color: rgba(255, 255, 255, 0.02);
         }
 
         .daily-table tr.row-avg td {
             height: 48px;
-            color: #fff;
+            color: var(--ink-primary);
         }
 
-        /* 当日黄金得分获得者：黄色圆圈 + 黄色字体（标在平均得分上） */
         .gold-mark {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 58px;
-            height: 32px;
+            min-width: 56px;
+            height: 30px;
             padding: 0 10px;
             border-radius: 999px;
             border: 2px solid var(--gold);
             color: var(--gold);
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             font-weight: 700;
             line-height: 1;
-            box-shadow: 0 0 12px rgba(240, 165, 0, 0.22);
         }
 
-        /* ----- 类型 2：自定义得分（文字 + 红绿高亮） ----- */
+        /* Type 2: Custom Adjustments */
         .text-record-card {
             padding: 20px 24px;
         }
 
         .record-header {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            align-items: baseline;
+            gap: 12px;
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
         .record-subtitle {
-            font-size: 14px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
         }
 
         .custom-list {
-            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .custom-entry {
@@ -663,39 +399,33 @@
             flex-wrap: wrap;
             gap: 10px;
             padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 15px;
+            border-radius: 2px;
+            font-size: var(--text-body);
             line-height: 1.6;
         }
 
         .custom-entry.is-positive {
-            background: var(--green-soft);
-            border: 1px solid var(--green-border);
-            color: var(--green);
+            background-color: rgba(111, 166, 138, 0.12);
+            border: 1px solid rgba(111, 166, 138, 0.36);
+            color: var(--tone-achievement);
         }
 
         .custom-entry.is-negative {
-            background: var(--red-soft);
-            border: 1px solid var(--red-border);
-            color: var(--red);
+            background-color: var(--danger-soft);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
         }
 
         .custom-entry.is-gold-positive {
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             border: 1px solid var(--gold-border);
             color: var(--gold);
         }
 
         .custom-gold-badge {
-            display: inline-block;
-            padding: 1px 8px;
-            border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
             color: var(--gold);
-            background: var(--gold-soft);
-            border: 1px solid var(--gold-border);
-            line-height: 1.5;
         }
 
         .custom-player {
@@ -703,7 +433,7 @@
         }
 
         .custom-delta {
-            font-weight: 800;
+            font-weight: 700;
             font-variant-numeric: tabular-nums;
         }
 
@@ -711,35 +441,33 @@
             opacity: 0.92;
         }
 
-        /* ----- 类型 3：积分清算 ----- */
+        /* Type 3: Settlement */
         .settlement-card {
-            border-color: rgba(91, 156, 245, 0.28);
-            background: linear-gradient(135deg, rgba(22, 33, 62, 0.98) 0%, rgba(20, 36, 70, 0.95) 100%);
+            border-color: var(--blue-border);
         }
 
         .settlement-card:hover {
-            border-color: rgba(91, 156, 245, 0.5);
+            border-color: var(--blue);
         }
 
         .settlement-list {
-            list-style: none;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
         .settlement-line {
-            font-size: 15px;
-            color: var(--text);
-            padding: 8px 14px;
-            border-radius: 8px;
-            background: rgba(15, 15, 30, 0.42);
-            border-left: 3px solid var(--blue);
+            font-size: var(--text-body);
+            color: var(--ink-secondary);
+            padding: 9px 14px;
+            border-radius: 2px;
+            background-color: var(--bg-input);
+            border-left: 2px solid var(--blue);
         }
 
         .settlement-line strong {
-            color: #fff;
-            font-weight: 700;
+            color: var(--ink-primary);
+            font-weight: 600;
         }
 
         .settlement-pts {
@@ -750,58 +478,11 @@
 
         .settlement-foot {
             margin-top: 12px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* ========== Responsive ========== */
-        @media (max-width: 900px) {
-            .navbar {
-                justify-content: flex-start;
-                padding: 0 60px 0 20px;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 64px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                background: var(--bg-nav);
-                backdrop-filter: blur(12px);
-                padding: 12px 20px;
-                gap: 2px;
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
-                border-bottom: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                transform: translateY(0);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 12px 16px;
-                border-radius: 8px;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-admin {
-                right: 68px;
-                padding: 5px 10px;
-                font-size: 12px;
-            }
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
         }
 
         @media (max-width: 768px) {
-            .page-wrapper {
-                padding: 84px 16px 56px;
-            }
-
             .timeline::before {
                 left: 11px;
                 top: 14px;
@@ -832,8 +513,8 @@
             .timeline-date-year,
             .timeline-date-md {
                 display: inline;
-                font-size: 14px;
-                color: #fff;
+                font-size: var(--text-sm);
+                color: var(--ink-primary);
                 font-weight: 700;
                 margin-top: 0;
             }
@@ -854,100 +535,117 @@
                 justify-content: flex-start;
                 padding: 10px 16px;
                 border-right: none;
-                border-bottom: 1px solid rgba(240, 165, 0, 0.2);
+                border-bottom: 1px solid var(--hairline);
             }
 
             .text-record-card {
-                padding: 16px 16px;
+                padding: 16px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .nav-links,
             .record-card {
-                transition: none;
+                transition: none !important;
             }
         }
     </style>
 </head>
-<body>
+<body data-zone="pubg">
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
 
-    <!-- 鼠标跟随网格光晕 -->
-    <div class="grid-glow"></div>
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="pubg.html" class="brand">YzwPUBG</a>
 
-    <!-- ==================== 顶部导航栏 ==================== -->
-    <nav class="navbar" id="navbar">
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">主站</a></li>
-            <li><a href="pubg.html">首页</a></li>
-            <li><a href="pubg-score.html" class="active">得分</a></li>
-            <li><a href="pubg-rules.html">规则</a></li>
-            <li><a href="pubg-gallery.html">图册</a></li>
-            <li><a href="pubg-laws.html">蓝洞定律</a></li>
-            <li><a href="pubg-log.html">日志</a></li>
-        </ul>
+            <div class="nav-cluster">
+                <nav aria-label="PUBG 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="pubg.html">首页</a></li>
+                        <li><a href="pubg-score.html" class="active">得分</a></li>
+                        <li><a href="pubg-rules.html">规则</a></li>
+                        <li><a href="pubg-gallery.html">图册</a></li>
+                        <li><a href="pubg-laws.html">蓝洞定律</a></li>
+                        <li><a href="pubg-log.html">日志</a></li>
+                    </ul>
+                </nav>
 
-        <a href="pubg-admin.html" class="nav-admin">管理后台</a>
+                <a href="pubg-admin.html" class="nav-admin">管理后台</a>
 
-        <button class="hamburger" id="hamburger" aria-label="菜单">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
-
-    <!-- ==================== 页面内容 ==================== -->
-    <main class="page-wrapper">
-        <header class="page-header">
-            <div class="page-badge">PUBG · 每周得分统计</div>
-            <h1>玩家得分统计</h1>
-            <p class="subtitle">Yzw PUBG 小队当前剩余积分与时间线得分记录</p>
-        </header>
-
-        <!-- 总计得分（当前剩余积分） -->
-        <section class="score-section" aria-labelledby="summaryTitle">
-            <div class="section-head">
-                <h2 class="section-title" id="summaryTitle">总计得分<span class="summary-since" id="summarySince"></span></h2>
-                <span class="section-note" id="summaryNote">当前各玩家仍剩余的积分</span>
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-            <div class="score-card">
-                <div class="table-scroll" id="summaryTableWrap"></div>
-            </div>
-        </section>
+        </div>
+    </header>
 
-        <!-- 得分记录（时间线） -->
-        <section class="score-section" aria-labelledby="historyTitle">
-            <div class="section-head">
-                <h2 class="section-title" id="historyTitle">得分记录</h2>
-                <div class="legend">
-                    <span class="legend-dot" aria-hidden="true"></span>
-                    <span>黄色圆圈表示当日平均得分最高（获得黄金得分）</span>
+    <main id="main-content" tabindex="-1" class="page-main">
+        <div class="container">
+            <div class="editorial-header">
+                <h1>玩家得分统计</h1>
+                <p>Yzw PUBG 小队当前剩余积分与时间线得分记录</p>
+            </div>
+
+            <!-- 总计得分（当前剩余积分） -->
+            <section class="score-section" aria-labelledby="summaryTitle">
+                <div class="section-head">
+                    <h2 class="section-title" id="summaryTitle">总计得分<span class="summary-since" id="summarySince"></span></h2>
+                    <span class="section-note" id="summaryNote">当前各玩家仍剩余的积分</span>
                 </div>
-            </div>
-            <div class="timeline" id="recordsTimeline"></div>
-        </section>
+                <div class="score-card">
+                    <div class="table-scroll" id="summaryTableWrap"></div>
+                </div>
+            </section>
+
+            <!-- 得分记录（时间线） -->
+            <section class="score-section" aria-labelledby="historyTitle">
+                <div class="section-head">
+                    <h2 class="section-title" id="historyTitle">得分记录</h2>
+                    <div class="legend">
+                        <span class="legend-dot" aria-hidden="true"></span>
+                        <span>黄色圆圈表示当日平均得分最高（获得黄金得分）</span>
+                    </div>
+                </div>
+                <div class="timeline" id="recordsTimeline"></div>
+            </section>
+        </div>
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Yzw PUBG 区得分统计</span>
+            <div class="footer-links">
+                <a href="pubg-rules.html">积分规则</a>
+                <a href="pubg-admin.html">管理后台</a>
+            </div>
+        </div>
+    </footer>
 
     <!-- ==================== 脚本与得分数据 ==================== -->
     <script>
-        // ----- 鼠标跟随网格光晕 -----
-        document.addEventListener('mousemove', (e) => {
-            document.body.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.body.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
-
-        // ----- 汉堡菜单 -----
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
 
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            setMenuOpen(!navLinks.classList.contains('open'));
         });
 
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
         });
 
         // ----- HTML 转义（防止纯文字被解析为 HTML） -----

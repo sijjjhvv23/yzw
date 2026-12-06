@@ -4,47 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理员后台 - Yzw PUBG 区</title>
+    <link rel="stylesheet" href="styles/theme.css">
     <style>
-        /* ========== Reset & Base ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-dark: #1a1a2e;
-            --bg-nav: rgba(15, 15, 30, 0.96);
-            --bg-card: #16213e;
-            --bg-input: #0f172a;
-            --accent: #4ecca3;
-            --gold: #f0a500;
-            --gold-soft: rgba(240, 165, 0, 0.14);
-            --gold-border: rgba(240, 165, 0, 0.42);
-            --danger: #e94560;
-            --danger-soft: rgba(233, 69, 96, 0.14);
-            --text: #e0e0e0;
-            --text-muted: #a0a0b8;
-            --border: rgba(255, 255, 255, 0.1);
-        }
-
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text);
+        body.admin-page {
+            display: block;
             line-height: 1.65;
-            min-height: 100vh;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
         }
 
         .hidden {
             display: none !important;
         }
 
-        /* ========== Login Gate ========== */
+        /* Login Gate */
         .login-screen {
             min-height: 100vh;
             display: flex;
@@ -56,36 +27,23 @@
         .login-card {
             width: 100%;
             max-width: 420px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline-strong);
+            border-radius: 6px;
             padding: 36px 32px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border: 1px solid var(--gold-border);
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--gold);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            background: rgba(240, 165, 0, 0.08);
         }
 
         .login-card h1 {
-            font-size: 24px;
-            color: #fff;
-            margin-bottom: 6px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+            margin-bottom: 8px;
         }
 
         .login-desc {
-            font-size: 14px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             margin-bottom: 24px;
         }
 
@@ -97,9 +55,9 @@
         }
 
         .field label {
-            font-size: 13px;
+            font-size: var(--text-sm);
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--ink-secondary);
         }
 
         input[type="text"],
@@ -110,20 +68,20 @@
         textarea {
             width: 100%;
             padding: 10px 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--bg-input);
-            color: #fff;
+            border-radius: 4px;
+            border: 1px solid var(--hairline-strong);
+            background-color: var(--bg-input);
+            color: var(--ink-primary);
             font-family: inherit;
-            font-size: 14px;
-            transition: border-color 0.2s;
+            font-size: var(--text-sm);
+            transition: border-color var(--duration-fast) var(--ease-out);
         }
 
         input:focus,
         select:focus,
         textarea:focus {
-            outline: none;
-            border-color: var(--gold);
+            outline: 1px solid var(--accent);
+            border-color: var(--accent);
         }
 
         textarea {
@@ -134,33 +92,33 @@
 
         .error-text {
             color: var(--danger);
-            font-size: 13px;
+            font-size: var(--text-sm);
             min-height: 20px;
             margin-bottom: 12px;
         }
 
-        /* ========== Buttons ========== */
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
             padding: 9px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.06);
-            color: #fff;
+            border-radius: 4px;
+            border: 1px solid var(--hairline-strong);
+            background-color: var(--bg-surface-hover);
+            color: var(--ink-primary);
             font-family: inherit;
-            font-size: 14px;
+            font-size: var(--text-sm);
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
             white-space: nowrap;
         }
 
         .btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.24);
+            background-color: #25292E;
+            border-color: rgba(242, 240, 235, 0.36);
         }
 
         .btn:disabled {
@@ -169,30 +127,31 @@
         }
 
         .btn-gold {
-            background: var(--gold);
+            background-color: var(--gold);
             border-color: var(--gold);
-            color: #141422;
+            color: var(--accent-ink);
         }
 
         .btn-gold:hover {
-            background: #ffbc2c;
-            border-color: #ffbc2c;
+            background-color: #DAA44B;
+            border-color: #DAA44B;
+            color: var(--accent-ink);
         }
 
         .btn-danger {
-            color: #ff7b91;
-            border-color: rgba(233, 69, 96, 0.35);
-            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger-border);
+            background-color: var(--danger-soft);
         }
 
         .btn-danger:hover {
-            background: rgba(233, 69, 96, 0.24);
+            background-color: rgba(217, 107, 120, 0.24);
             border-color: var(--danger);
         }
 
         .btn-sm {
             padding: 6px 11px;
-            font-size: 13px;
+            font-size: var(--text-sm);
         }
 
         .btn-full {
@@ -202,26 +161,25 @@
         .link-subtle {
             display: inline-block;
             margin-top: 16px;
-            font-size: 13px;
-            color: var(--text-muted);
-            text-decoration: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            border-bottom: 1px solid var(--hairline-strong);
             padding-bottom: 2px;
         }
 
         .link-subtle:hover {
-            color: #fff;
+            color: var(--ink-primary);
             border-bottom-color: var(--gold);
         }
 
-        /* ========== Admin Header & Toolbar ========== */
+        /* Admin Header & Toolbar */
         .admin-topbar {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            background-color: var(--bg-nav-scrolled);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--hairline);
             padding: 12px 24px;
         }
 
@@ -242,23 +200,23 @@
         }
 
         .topbar-brand h1 {
-            font-size: 18px;
+            font-size: 1.125rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--ink-primary);
         }
 
         .status-pill {
             font-size: 12px;
             font-weight: 600;
             padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(78, 204, 163, 0.14);
-            color: var(--accent);
-            border: 1px solid rgba(78, 204, 163, 0.35);
+            border-radius: 2px;
+            background-color: rgba(111, 166, 138, 0.14);
+            color: var(--tone-achievement);
+            border: 1px solid rgba(111, 166, 138, 0.42);
         }
 
         .status-pill.dirty {
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             color: var(--gold);
             border-color: var(--gold-border);
         }
@@ -270,7 +228,7 @@
             gap: 8px;
         }
 
-        /* ========== Main Admin Layout ========== */
+        /* Main Admin Layout */
         .admin-main {
             max-width: 1200px;
             margin: 0 auto;
@@ -279,19 +237,18 @@
 
         .toast {
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 4px;
             margin-bottom: 20px;
-            font-size: 14px;
-            border: 1px solid var(--border);
-            background: rgba(78, 204, 163, 0.12);
-            border-color: rgba(78, 204, 163, 0.35);
-            color: #d8fff2;
+            font-size: var(--text-sm);
+            border: 1px solid rgba(111, 166, 138, 0.42);
+            background-color: rgba(111, 166, 138, 0.14);
+            color: var(--ink-primary);
         }
 
         .toast.error {
-            background: var(--danger-soft);
-            border-color: rgba(233, 69, 96, 0.45);
-            color: #ffd0d8;
+            background-color: var(--danger-soft);
+            border-color: var(--danger-border);
+            color: #F6C8CD;
         }
 
         .toast a {
@@ -299,45 +256,45 @@
             text-decoration: underline;
         }
 
-        /* ========== Tabs ========== */
+        /* Tabs */
         .tabs {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 24px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--hairline);
             padding-bottom: 12px;
         }
 
         .tab-btn {
             padding: 9px 18px;
-            border-radius: 8px;
+            border-radius: 4px;
             border: 1px solid transparent;
             background: transparent;
-            color: var(--text-muted);
+            color: var(--ink-muted);
             font-family: inherit;
-            font-size: 15px;
+            font-size: var(--text-body);
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
         }
 
         .tab-btn:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink-primary);
+            background-color: var(--bg-surface);
         }
 
         .tab-btn.active {
             color: var(--gold);
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             border-color: var(--gold-border);
         }
 
-        /* ========== Cards & Panels ========== */
+        /* Cards & Panels */
         .panel-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 6px;
             padding: 24px;
             margin-bottom: 20px;
         }
@@ -352,9 +309,9 @@
         }
 
         .panel-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fff;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--ink-primary);
         }
 
         .panel-title-edit {
@@ -371,11 +328,11 @@
             flex: 1;
             min-width: 160px;
             padding: 5px 10px !important;
-            font-size: 18px !important;
+            font-size: 1.125rem !important;
             font-weight: 700;
-            color: #fff;
-            background: rgba(15, 23, 42, 0.55) !important;
-            border: 1px dashed rgba(255, 255, 255, 0.18) !important;
+            color: var(--ink-primary);
+            background-color: var(--bg-input) !important;
+            border: 1px dashed var(--hairline-strong) !important;
         }
 
         .panel-title-input:hover {
@@ -383,28 +340,28 @@
         }
 
         .panel-title-input:focus {
-            background: var(--bg-input) !important;
+            background-color: var(--bg-input) !important;
             border-style: solid !important;
             border-color: var(--gold) !important;
         }
 
         .admin-only-tag {
             flex-shrink: 0;
-            font-size: 11px;
-            color: var(--text-muted);
+            font-size: 12px;
+            color: var(--ink-muted);
             padding: 2px 8px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.04);
+            border-radius: 2px;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-input);
         }
 
         .panel-hint {
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             margin-bottom: 14px;
         }
 
-        /* ========== Player Chips ========== */
+        /* Player Chips */
         .player-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -418,11 +375,11 @@
             gap: 6px;
         }
 
-        /* ========== Score Day Editor Table ========== */
+        /* Score Day Editor Table */
         .day-card {
-            background: rgba(15, 15, 30, 0.4);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
             padding: 18px;
             margin-bottom: 16px;
         }
@@ -456,7 +413,7 @@
         .edit-table th,
         .edit-table td {
             padding: 8px 10px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--hairline);
             white-space: nowrap;
         }
 
@@ -466,8 +423,8 @@
         }
 
         .edit-table thead th {
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             font-weight: 600;
         }
 
@@ -476,8 +433,8 @@
             min-width: 92px;
             text-align: left;
             padding-left: 8px;
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             font-weight: 600;
         }
 
@@ -497,37 +454,37 @@
             border-radius: 999px;
             border: 2px solid var(--gold);
             color: var(--gold);
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             font-weight: 700;
-            font-size: 13px;
+            font-size: var(--text-sm);
         }
 
         .rec-badge {
             display: inline-flex;
             align-items: center;
-            padding: 3px 10px;
-            border-radius: 999px;
+            padding: 2px 9px;
+            border-radius: 2px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             white-space: nowrap;
         }
 
         .rec-badge-classic {
             color: var(--gold);
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             border: 1px solid var(--gold-border);
         }
 
         .rec-badge-custom {
-            color: var(--accent);
-            background: rgba(78, 204, 163, 0.14);
-            border: 1px solid rgba(78, 204, 163, 0.35);
+            color: var(--tone-achievement);
+            background-color: rgba(111, 166, 138, 0.14);
+            border: 1px solid rgba(111, 166, 138, 0.42);
         }
 
         .rec-badge-settlement {
-            color: #5b9cf5;
-            background: rgba(91, 156, 245, 0.14);
-            border: 1px solid rgba(91, 156, 245, 0.38);
+            color: var(--blue);
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
         }
 
         .custom-entry-row {
@@ -541,16 +498,16 @@
         .settlement-preview {
             margin-top: 12px;
             padding: 12px 14px;
-            border-radius: 10px;
-            background: rgba(91, 156, 245, 0.08);
-            border: 1px solid rgba(91, 156, 245, 0.25);
-            font-size: 13px;
-            color: var(--text);
+            border-radius: 4px;
+            background-color: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
             line-height: 1.75;
         }
 
         .settlement-preview strong {
-            color: #fff;
+            color: var(--ink-primary);
         }
 
         .settlement-preview .pts {
@@ -567,7 +524,7 @@
         .log-images-box {
             margin-top: 14px;
             padding-top: 14px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--hairline);
         }
 
         .log-images-head {
@@ -585,19 +542,19 @@
             gap: 10px;
             align-items: center;
             padding: 10px;
-            border-radius: 10px;
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid var(--border);
+            border-radius: 4px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
             margin-bottom: 8px;
         }
 
         .log-img-thumb {
             width: 76px;
             height: 54px;
-            border-radius: 6px;
+            border-radius: 2px;
             object-fit: cover;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--hairline);
             display: block;
         }
 
@@ -607,11 +564,11 @@
             flex-wrap: nowrap;
         }
 
-        /* ========== Log & Law & Rule Items ========== */
+        /* Log & Law & Rule Items */
         .item-box {
-            background: rgba(15, 15, 30, 0.4);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
             padding: 18px;
             margin-bottom: 14px;
         }
@@ -638,11 +595,11 @@
         .law-tag {
             flex: 0 0 70px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--gold);
-            background: var(--gold-soft);
+            background-color: var(--gold-soft);
             border: 1px solid var(--gold-border);
-            border-radius: 999px;
+            border-radius: 2px;
             text-align: center;
             padding: 4px 8px;
         }
@@ -659,20 +616,20 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
             cursor: pointer;
             white-space: nowrap;
         }
 
         .code-out {
             padding: 10px 12px;
-            border-radius: 8px;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
+            border-radius: 4px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--hairline);
             font-family: Consolas, Monaco, monospace;
-            font-size: 13px;
-            color: var(--accent);
+            font-size: var(--text-sm);
+            color: var(--tone-achievement);
             word-break: break-all;
             margin-top: 8px;
         }
@@ -706,12 +663,11 @@
         }
     </style>
 </head>
-<body>
+<body class="admin-page" data-zone="pubg">
 
     <!-- ==================== 管理员登录门禁 ==================== -->
     <section class="login-screen" id="loginScreen">
         <div class="login-card">
-            <div class="badge">PUBG · 管理员后台</div>
             <h1>管理员登录</h1>
             <p class="login-desc">登录后可统一编辑得分、日志、蓝洞定律与积分规则，并实时同步到服务器。</p>
 
