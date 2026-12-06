@@ -1,9 +1,10 @@
 {
-  "updatedAt": "2026-12-05T16:43:58.004Z",
+  "version": 1,
+  "updatedAt": "2026-12-06",
   "eras": [
     {
       "id": "era-5",
-      "span": "2026.09 — 2026.11",
+      "span": "2026.09 — 2026.12",
       "title": "地标落成与细节完善期"
     },
     {
@@ -25,11 +26,1922 @@
       "id": "era-1",
       "span": "2025.12 — 2026.02",
       "title": "樱花庄园与工业奠基期"
+    },
+    {
+      "id": "era-2025-4",
+      "span": "2025.09 — 2025.11",
+      "title": "本地 NAS 迁服与年末复苏期"
+    },
+    {
+      "id": "era-2025-3",
+      "span": "2025.07 — 2025.08",
+      "title": "两周年庆典、光速船与插件服高潮期"
+    },
+    {
+      "id": "era-2025-2",
+      "span": "2025.04 — 2025.06",
+      "title": "回暖重建、火灾事故与乐魂潜影期"
+    },
+    {
+      "id": "era-2025-1",
+      "span": "2025.01 — 2025.03",
+      "title": "西港新城启动与第三次工业革命期"
+    },
+    {
+      "id": "era-2024-2",
+      "span": "2024.07 — 2024.12",
+      "title": "研制丸定名、MMGA 复兴与满员跨年期"
+    },
+    {
+      "id": "era-2024-1",
+      "span": "2024.01 — 2024.06",
+      "title": "二次工业革命、晨曦酒庄与社群合并期"
+    },
+    {
+      "id": "era-2023",
+      "span": "2023.08 — 2023.12",
+      "title": "创世建档、早期路网与工业启蒙期"
     }
   ],
   "entries": [
     {
       "id": 1,
+      "date": "2023-08-06",
+      "displayYear": "2023年",
+      "displayDate": "8月6日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "服务器主生存存档正式创世开档（基岩版 1.20，初期由 xyb 本地联机运行；该真实开图日期于 2026 年 6 月 20 日由 lxy 翻查早期记录考证确认）。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2023-08-08",
+      "displayYear": "2023年",
+      "displayDate": "8月8日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "xyb 创建群聊并邀请 lxy、fish 加入，三人成为 YzwCraft（研制丸）最早期的创始玩家，后以此日作为开服周年纪念日。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "date": "2023-08-10",
+      "displayYear": "2023年",
+      "displayDate": "8月10日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "爆发开服初期“51 颗钻石风波”（公库 51 颗钻石消耗仅余 13 颗引发争执）；次日 xyb 提出补偿方案并号召全员下矿，此后 fish 暂淡出本生存档，其打造的钻套长期留存并被称为“开服钻套”。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "date": "2023-08-13",
+      "displayYear": "2023年",
+      "displayDate": "8月13日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "生存存档首次由本地联机迁移至独立云服务器，lxy 完成服务端上传部署并启用连接域名 sijjjhvv.games（默认端口 19132）。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2023-08-14",
+      "displayYear": "2023年",
+      "displayDate": "8月14日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 主持修建的早期核心主基地建筑 The Cube 正式完工（含一楼农仓、二楼内饰及三楼附魔台）。"
+        },
+        {
+          "cat": "transport",
+          "text": "xyb 用铁修建的“家—村庄”首条铁路通车；当晚 lxy 建成全服首座地铁站（家站雏形），轨道交通体系由此发端。"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2023-08-15",
+      "displayYear": "2023年",
+      "displayDate": "8月15日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "lxy 于坐标（-180, 50, 30）发现小白笼（骷髅刷怪笼）；xyb 计划将其改建为自动小白农场并着手研制三叉戟搅拌机。"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2023-08-21",
+      "displayYear": "2023年",
+      "displayDate": "8月21日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "早期地铁网迅速扩张成型，xyb 确认 5 号线已建成，连同 1—4 号线全服共计建成 5 条地铁线路，lxy 同步更新全服地铁线路图。"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "date": "2023-09-15",
+      "displayYear": "2023年",
+      "displayDate": "9月—10月中旬",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "群聊记录空窗过渡期补记：期间全服陆续建成 6 号线、8 号线以及 7 号线一二期，地铁线路图历经 3.2（比例革新）、3.3（增绘 6 号线）、3.4（新增图例与 8 号线）多轮迭代。"
+        },
+        {
+          "cat": "industry",
+          "text": "红沙南工业区初步成型，海带机与自动熔炉组在此期间建成投产。"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2023-10-24",
+      "displayYear": "2023年",
+      "displayDate": "10月24日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 发布新版地铁线路图 ver 3.5 / 3.5r（增绘 7 号线并首次加入地形显示），与 xyb 核对彼岸滩、金沙滩、针叶河、冰原、冰雪村等沿线站位坐标。"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "date": "2023-10-27",
+      "displayYear": "2023年",
+      "displayDate": "10月27日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "xyb 邀请新成员老郝入群，lxy 远程协助其完成正版 MC 安装配置，老郝成为服务器第四位正式玩家（后在猪人塔后方挖掘“地下洞”）。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 敲定西南山站采用分体式站台与按钮换乘方案。"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "date": "2023-10-28",
+      "displayYear": "2023年",
+      "displayDate": "10月28日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 宣布 8 号线全线站台修建完毕。"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "date": "2023-10-29",
+      "displayYear": "2023年",
+      "displayDate": "10月29日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "xyb 宣布 7 号线全线通车（全长约 3330 格，完成初期核心铁路规划）；lxy 发布地铁图 v3.5r2 及工业区轻轨远期规划，明确 xyb 承建 1/4/5/6/7 号线（“蛰铁”）与 lxy 承建 2/3/8 号线（“J 铁”）的分工格局。"
+        },
+        {
+          "cat": "event",
+          "text": "xyb 将群名改为“mc小群”，并将地铁线路图写入群公告置顶。"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "date": "2023-11-05",
+      "displayYear": "2023年",
+      "displayDate": "11月5日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 建成金沙滩港口一期工程（丛林木结构）。"
+        },
+        {
+          "cat": "industry",
+          "text": "lxy 排查红沙南自动熔炉与海带机衔接效率问题，并使用大量玻璃装修海带机房。"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "date": "2023-11-11",
+      "displayYear": "2023年",
+      "displayDate": "11月11日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "lxy 与 xyb 启动“工业化时代”规划蓝图，修复海带机湿海带泄露 Bug 并扩充干海带大箱存储。"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "date": "2023-11-12",
+      "displayYear": "2023年",
+      "displayDate": "11月12日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "xyb 邀请丰豪入群扩容 MC 玩家阵营。"
+        },
+        {
+          "cat": "industry",
+          "text": "xyb 宣布红沙南工业区猪人塔基本完工。"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "date": "2023-11-14",
+      "displayYear": "2023年",
+      "displayDate": "11月14日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "event",
+          "text": "丰豪获取服务器地址（sijjjhvv.games）正式进服游玩，首次乘坐地铁网游览全服并探险下界。"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "date": "2023-11-16",
+      "displayYear": "2023年",
+      "displayDate": "11月16日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 展示在同种子创造存档中小地图逐张拼成的全图卫星图，以及早期“蛰铁 / J 铁”线路分工图。"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "date": "2023-11-18",
+      "displayYear": "2023年",
+      "displayDate": "11月18日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "xyb 宣布红沙南猪人塔正式完工，产出效率极高，全服迈入经验与黄金自由。"
+        },
+        {
+          "cat": "event",
+          "text": "xyb 更新群公告，发布规范服务器公共资源与秩序的早期“社会规则”。"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "date": "2023-11-19",
+      "displayYear": "2023年",
+      "displayDate": "11月19日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 宣布正式启动“装修计划”，决定重建新家站（保留 xyb 早期老房遗址），同时规划工业区联络线 S1 线（金合欢林北—猪人塔—海带机）。"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "date": "2023-11-23",
+      "displayYear": "2023年",
+      "displayDate": "11月23日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "家站重建工程正式动工，3 号线与 8 号线家站服务暂时停运。"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "date": "2023-11-25",
+      "displayYear": "2023年",
+      "displayDate": "11月25日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 为实现新家站台对称布局，宣布将 2 号线由地下改道至地上走线。"
+        },
+        {
+          "cat": "event",
+          "text": "因下界探索致存档体积激增占满服务器硬盘，lxy 将自动备份调整为每日 10:00–22:00 每 10 分钟备份一次。"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "date": "2023-12-02",
+      "displayYear": "2023年",
+      "displayDate": "12月2日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 发布装修计划全服 44 座车站四级评级图（T0 站 1 个、T1A 站 7 个、T1B 站 15 个、T2 站 21 个）；xyb 于 5 号线终点站附近发现末地要塞与末地传送门。"
+        },
+        {
+          "cat": "industry",
+          "text": "lxy 建成猪人塔物品分类机与金剑运输系统；xyb 因基岩版机制限制暂搁刷铁机计划。"
+        },
+        {
+          "cat": "build",
+          "text": "丰豪筹划在服内修建神殿建筑。"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "date": "2023-12-03",
+      "displayYear": "2023年",
+      "displayDate": "12月3日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "xyb 正式开启 5 号线后延工程，向末地要塞方向修筑铁路。"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "date": "2023-12-09",
+      "displayYear": "2023年",
+      "displayDate": "12月9日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 宣布重建后的全服交通枢纽新家站（T0 站）正式竣工。"
+        },
+        {
+          "cat": "event",
+          "text": "服务器升级至 MC 基岩版 1.20.50；xyb 将群名改为“mc群”；丰豪抓获并治愈僵尸村民，开启村民繁殖与交易筹备。"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "date": "2023-12-10",
+      "displayYear": "2023年",
+      "displayDate": "12月10日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "3 号线全线恢复运营；lxy 公布装修计划首批路改完工段（3 号线竹林沙—红沙南、8 号线家—小白笼）。"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "date": "2023-12-14",
+      "displayYear": "2023年",
+      "displayDate": "12月14日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "xyb 发起“民主公投”，经成员赞成后正式邀请 icu 入群并进服，主力活跃阵营扩至 5 人（xyb、lxy、老郝、丰豪、icu）。"
+        },
+        {
+          "cat": "transport",
+          "text": "xyb 宣布 5 号线后延段（要塞线）正式完工。"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "date": "2023-12-16",
+      "displayYear": "2023年",
+      "displayDate": "12月16日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 完成家站半径一站范围内的路改并转入站改阶段，启动首批 7 座 T1A 站建设（小白笼、红沙南、金沙滩、金合欢林北、海畔村、西南山、竹林沙）。"
+        },
+        {
+          "cat": "event",
+          "text": "xyb 制定并公示群内公有制经济制度与国库管理规则；当晚下界探险中 icu 误坠岩浆池仅余 1 滴血紧急下线求救。"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "date": "2023-12-17",
+      "displayYear": "2023年",
+      "displayDate": "12月17日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "event",
+          "text": "众人组织营救 icu 行动，随后 icu 率先合成全套下界合金装备（但同日误将下界合金剑投入猪人塔金剑处理装置销毁）。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 规划超短联络线 11 号线（西桥—猪人塔—海畔村）。"
+        },
+        {
+          "cat": "industry",
+          "text": "lxy 提出“海带机—堆肥桶骨粉—催熟甘蔗/竹子”高频农场新思路。"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "date": "2023-12-22",
+      "displayYear": "2023年",
+      "displayDate": "12月22日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 更新新版地铁线路图并写入群公告，公布全服路网里程碑数据：铁路总里程达到 22.9 km，平均站距 537 格。"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "date": "2023-12-23",
+      "displayYear": "2023年",
+      "displayDate": "12月23日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "lxy 在红沙南工业区建成高频海带-骨粉甘蔗/竹子机（产率达 100 甘蔗/分钟、约 1 组竹子/分钟），因 1.20.50 末地门刷沙失效暂弃刷沙机计划；xyb 决定周末修建苦力怕塔。"
+        },
+        {
+          "cat": "event",
+          "text": "icu 一次性向国库捐赠 20 个钻石块与 12 个远古残骸，大幅充实服务器储备。"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "date": "2023-12-24",
+      "displayYear": "2023年",
+      "displayDate": "12月24日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "event",
+          "text": "Dream 加入群聊；xyb 将开服初期留存的“开服钻套”升级为下界合金套，icu 为老郝配齐成套装备。"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "date": "2023-12-29",
+      "displayYear": "2023年",
+      "displayDate": "12月29日",
+      "era": "era-2023",
+      "events": [
+        {
+          "cat": "event",
+          "text": "xyb 与丰豪合作击退劫掠并缴获 5 个不死图腾（丰豪 3 个、xyb 2 个），备齐跨年屠龙关键战备物资。"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "date": "2023-12-30",
+      "displayYear": "2023年",
+      "displayDate": "12月30日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 远程协助 Dream 完成 MC 基岩版安装与配置；xyb 与 lxy 提出涵盖民选统筹与半数否决/罢免权的“新政治制度”，经全服投票通过后置顶公告。"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "date": "2023-12-31",
+      "displayYear": "2023年",
+      "displayDate": "12月31日",
+      "era": "era-2023",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "成员共同众筹 198 元完成云服务器续费并迁服升级至新 IP 139.9.134.25；当晚 20:00 后全员集结讨伐末影龙并首次深入末地探索，虽探索队遇险且仅 xyb 带鞘翅生还，仍正式开启末地探索纪元。"
+        },
+        {
+          "cat": "industry",
+          "text": "跨年深夜，xyb 动工赶建苦力怕塔。"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "date": "2024-01-01",
+      "displayYear": "2024年",
+      "displayDate": "1月1日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "xyb 在红沙南湖上建成“第二次工业革命”首个项目——苦力怕塔（初测最高效率约 2 分钟 59 火药），并宣布第二项工程为刷铁机。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 完成域名 DNS 解析切换，将主域名 sijjjhvv.games 正式指向新迁移的云服务器。"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "date": "2024-01-03",
+      "displayYear": "2024年",
+      "displayDate": "1月3日",
+      "era": "era-2024-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 启用新域名 tlhl.fun，与 sijjjhvv.games 双域名并行服务；同时公布刷沙机、11 号线一期、金沙滩站与铁路博物馆的阶段计划。"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "date": "2024-01-06",
+      "displayYear": "2024年",
+      "displayDate": "1月6日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "xyb 在红沙南建成刷铁机（兼自动刷线机，玩家身处红沙南区域即自动运转，初测 5 分钟产 1 组多铁锭）。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 推进 11 号线合欢村—猪人塔—苦力怕塔区段施工。"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "date": "2024-01-07",
+      "displayYear": "2024年",
+      "displayDate": "1月7日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 发布新版地铁线路图并宣布 11 号线正式通车，实现工业区直达海畔村而无需绕行 1 号线。"
+        },
+        {
+          "cat": "industry",
+          "text": "刷铁机建成首日即产出 73 个铁块，服务器正式实现“铁自由”。"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "date": "2024-01-25",
+      "displayYear": "2024年",
+      "displayDate": "1月25日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 号召复兴建设，与 lxy 商定并于河对岸平地动工兴建大型观赏性地标建筑“晨曦酒庄”。"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "date": "2024-01-28",
+      "displayYear": "2024年",
+      "displayDate": "1月28日",
+      "era": "era-2024-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 排查并修复自元旦迁服以来损坏的自动备份系统，恢复自动化存档保护。"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "date": "2024-02-02",
+      "displayYear": "2024年",
+      "displayDate": "2月2日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "经 lxy、xyb、icu 协作收尾，主生存服重要地标建筑“晨曦酒庄”正式竣工。"
+        },
+        {
+          "cat": "industry",
+          "text": "Dream 当晚登录主生存服探讨树场与出生点常加载设想（次日因客户端故障未继续）。"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "date": "2024-02-06",
+      "displayYear": "2024年",
+      "displayDate": "2月6日",
+      "era": "era-2024-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 启动主家周边“牧场”建筑施工（结合家、农田、铁路与河岸交错地形推进，次日赶建牧场立柱）。"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "date": "2024-02-21",
+      "displayYear": "2024年",
+      "displayDate": "2月21日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "fish 拉群组建多游戏交流群（后定名为「研制丸」），与原 MC 群并行运营，为后续两群合并及多分区社区体系奠基。"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "date": "2024-04-27",
+      "displayYear": "2024年",
+      "displayDate": "4月27日",
+      "era": "era-2024-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "icu 邀请 fish 主号加入 MC 群。"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "date": "2024-05-02",
+      "displayYear": "2024年",
+      "displayDate": "5月2日",
+      "era": "era-2024-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "响应 xyb 五一期间回归建设号召，lxy 完成基岩版服务端升级；次日（5 月 3 日）xyb 邀请 fbw 加入 MC 群。"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "date": "2024-05-12",
+      "displayYear": "2024年",
+      "displayDate": "5月12日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "受隔壁“研制睾”群际冲突（5.12 事变）推动，xyb 于 5 月 12 日及 18 日两次全面修订群公告，正式固化核心坐标、成文《地铁乘坐守则》《社会规则》《猪人塔与海带机使用说明》及公有制经济制度，并总结出“晨曦酒庄精神、工业革命精神、铁路精神”三大服务器精神。"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "date": "2024-05-26",
+      "displayYear": "2024年",
+      "displayDate": "5月26日",
+      "era": "era-2024-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "fish 与 xyb 推动原 MC 群与多游戏交流群正式合并为综合游戏共同体（老郝与 Dream 于前一日受邀加入共同体），全套 MC 主生存服坐标与守则公告同步迁入新主群。"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "date": "2024-06-25",
+      "displayYear": "2024年",
+      "displayDate": "6月25日",
+      "era": "era-2024-1",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "中考结束前夕核心成员回归主生存服，xyb、lxy、老郝联机推进建设并加建多座跨河桥墩。"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "date": "2024-07-28",
+      "displayYear": "2024年",
+      "displayDate": "7月28日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 完成并发布主生存服地铁全线巡礼纪念视频最终版，记录全服早期轨道网面貌。"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "date": "2024-08-08",
+      "displayYear": "2024年",
+      "displayDate": "8月8日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "YzwCraft 主生存服迎来建档一周年纪念日，xyb 发布周年纪念公告呼吁共同纪念。"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "date": "2024-10-05",
+      "displayYear": "2024年",
+      "displayDate": "10月5日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "原联合游戏主群正式定名为「研制丸」（10 月 2 日由 fish 接任群主后正式改名），成为日后 YzwCraft 社区核心主群。"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "date": "2024-10-27",
+      "displayYear": "2024年",
+      "displayDate": "10月27日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "event",
+          "text": "升入高中经历约两月休眠期后，xyb 提议复兴 MC，icu 喊出“Make Minecraft Great Again（MMGA）”口号，lxy 与 xyb 率先响应并陆续回归主服。"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "date": "2024-11-15",
+      "displayYear": "2024年",
+      "displayDate": "11月15日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "event",
+          "text": "针对红沙南刷铁机村民工作方块误改事件，xyb 更新群公告增补“禁止乱动工业机器”硬性守则；同日 icu 在下界爆破挖掘远古残骸恢复核心装备战力。"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "date": "2024-11-17",
+      "displayYear": "2024年",
+      "displayDate": "11月17日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "因基岩版更新致使旧海带机彻底失效，lxy 将新建的 6 台竹子收割分机并联投产（实测每小时产出 8 组竹块，可供 2 座熔炉持续燃料），开启竹子燃料阶段。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 晒出主城鸟瞰截图，宣布主生存服中心城区格局正式成型。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2024-11-17-city-core-v37.jpg",
+          "caption": "2024年11月主城中心城区成型全貌",
+          "width": 1080,
+          "height": 1162
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "date": "2024-11-21",
+      "displayYear": "2024年",
+      "displayDate": "11月21日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 发起第二年云服务器租赁费用众筹（年费 368 元，个人承担 200 元、其余 168 元成员自愿分摊），正式预告 12 月中下旬迁移至新云服务器。"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "date": "2024-11-23",
+      "displayYear": "2024年",
+      "displayDate": "11月23日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "xyb 宣布主生存服刷骨粉机与树场同日双双竣工投产。"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "date": "2024-11-24",
+      "displayYear": "2024年",
+      "displayDate": "11月24日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "fbw 动手搭建猪人塔地下输金管道；lxy 筹备 1.21 单一原料自动合成器改造。"
+        },
+        {
+          "cat": "build",
+          "text": "fish 提议于主城河流东岸（晨曦酒庄一侧）规划兴建原材料市集，设独立村民交易摊位与分类工坊。"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "date": "2024-11-26",
+      "displayYear": "2024年",
+      "displayDate": "11月26日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "河东岸市集进入实质施工，石头工坊基本完工，同步规划木头工坊、沙土工坊与小码头。"
+        },
+        {
+          "cat": "transport",
+          "text": "xyb 规划推进市集周边铁路地下化改道工程。"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "date": "2024-12-01",
+      "displayYear": "2024年",
+      "displayDate": "12月1日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "lxy 完成猪人塔全自动金块合成输送系统（彻底解决爆箱问题），并宣布搁置已久的农场正式竣工。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 推进铁路改道施工，fbw 提出双线并轨方案。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 邀请核心成员 1c39f49769 加入「研制丸」群并正式入服参与建设；当日成员语音开黑联机持续长达 618 分钟。"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "date": "2024-12-05",
+      "displayYear": "2024年",
+      "displayDate": "12月5日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 宣布正式动工建设大型观赏性地标建筑——教堂。"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "date": "2024-12-06",
+      "displayYear": "2024年",
+      "displayDate": "12月6日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "丰豪重启并加快“丰豪家”施工建设，采用方解石调整建筑配色（毗邻教堂选址）。"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "date": "2024-12-08",
+      "displayYear": "2024年",
+      "displayDate": "12月8日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "服务器升级至 MC 基岩版 1.21.50“苍白之园”，核心成员连续语音联机大施工超过 11.5 小时（690 分钟以上）。"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "date": "2024-12-15",
+      "displayYear": "2024年",
+      "displayDate": "12月15日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "xyb 成功抢购第二年新云服务器，当即执行全服迁移（当日部分成员连续语音联机长达 15 小时）。"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "date": "2024-12-16",
+      "displayYear": "2024年",
+      "displayDate": "12月16日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 宣布启用全新主服连接域名 leavingame.icu（默认端口 19132），并发布新版完整群公告与成文服务器制度体系。"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "date": "2024-12-18",
+      "displayYear": "2024年",
+      "displayDate": "12月18日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "fish 宣布河东岸市集“木头工坊”正式竣工，接着筹备沙土工坊。"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "date": "2024-12-22",
+      "displayYear": "2024年",
+      "displayDate": "12月22日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 宣布大型地标建筑“教堂”正式竣工完工（由 xyb、lxy 等合力落成）。"
+        },
+        {
+          "cat": "industry",
+          "text": "fish 宣布依托树场与东岸工坊集群，全服迈入“木材自由”。"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "date": "2024-12-29",
+      "displayYear": "2024年",
+      "displayDate": "12月29日",
+      "era": "era-2024-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "新成员 1c39f49769 建成大型“圣诞球”的四个立面主体；同日 xyb 筹备大型新地标蓝图，并置顶公告组织 2025 元旦跨年活动。"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "date": "2024-12-31",
+      "displayYear": "2024年",
+      "displayDate": "12月31日",
+      "era": "era-2024-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "2025 跨年烟花晚会盛大举行，晚 21:56 随着老郝压轴更新上线，实现主服 8 名核心成员满员齐聚，共同燃放跨年烟花并拍摄全服大合影。"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "date": "2025-01-04",
+      "displayYear": "2025年",
+      "displayDate": "1月4日",
+      "era": "era-2025-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "因群内人际分歧升级，fish 彻底退出「研制丸」群聊（后于 1 月 30 日从群公告名单中除名）。"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "date": "2025-01-11",
+      "displayYear": "2025年",
+      "displayDate": "1月11日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "xyb 提议并联合 lxy、fbw 选址大平原北，正式启动大型新片区“西港新城”大建设工程并置顶群公告。"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "date": "2025-01-25",
+      "displayYear": "2025年",
+      "displayDate": "1月25日",
+      "era": "era-2025-1",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "xyb 推进大平原北西南山站施工，该站于 2025 年 1 月正式完工。"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "date": "2025-01-27",
+      "displayYear": "2025年",
+      "displayDate": "1月27日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 取消 11 号线海畔村东站，改与 1 号线、4 号线在海畔村站实现多线换乘，11 号线正式完成全网联网。"
+        },
+        {
+          "cat": "build",
+          "text": "xyb 连夜施工大平原北西港新城核心景观“西港公园（天使水池雕像）”，于次日（1 月 28 日）由 1c39f49769 确认整体竣工（1 月 26 日 lxy 已提前备齐石英材料）。"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "date": "2025-01-31",
+      "displayYear": "2025年",
+      "displayDate": "1月31日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 凌晨完成服务器手动备份（存档大小已达 380 MB），将新入服成员默认权限设为“访客”以防炸图，并将最高视距由 20 上调至 24。"
+        },
+        {
+          "cat": "build",
+          "text": "xyb 报告大平原北已落成 6 座建筑；1c39f49769 囤积 235 瓶不祥征兆药水为次日劫掠塔投产备料。"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "date": "2025-02-01",
+      "displayYear": "2025年",
+      "displayDate": "2月1日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 建成并开启哨所劫掠塔，实测挂机产出近 9 组绿宝石，并提议上调模拟距离以适配更多生电机器。"
+        },
+        {
+          "cat": "event",
+          "text": "下午 lxy 在服内意外阵亡且掉落物刷没，icu 与 1c39f49769 协力助其重制下界合金装备。"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "date": "2025-02-04",
+      "displayYear": "2025年",
+      "displayDate": "2月4日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 于工业区同日上线史莱姆农场（地下主体经水道输送出货）、幽灵树场（白桦木/橡木/云杉木）与满效率刷石机三项重磅生电设施。"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "date": "2025-02-05",
+      "displayYear": "2025年",
+      "displayDate": "2月5日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 建成并上线全重力方块刷沙机（半分钟产十余组沙子、铁砧与混凝土粉末等），半个月内工业机器数量增长一半，被 xyb 称为服务器“第三次工业革命”。"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "date": "2025-02-09",
+      "displayYear": "2025年",
+      "displayDate": "2月9日",
+      "era": "era-2025-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "大平原北西港新城持续扩建，区域内建筑总数达到 8 座。"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "date": "2025-02-11",
+      "displayYear": "2025年",
+      "displayDate": "2月11日",
+      "era": "era-2025-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 建成高速自动熔炉并成功开机投入使用。"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "date": "2025-02-13",
+      "displayYear": "2025年",
+      "displayDate": "2月13日",
+      "era": "era-2025-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "服务端跟进更新至最新基岩版；此后至 3 月底因高一下学期开学，生存服进入阶段性低活跃期（3 月 30 日起成员倡议回归复兴）。"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "date": "2025-04-18",
+      "displayYear": "2025年",
+      "displayDate": "4月18日",
+      "era": "era-2025-2",
+      "events": [
+        {
+          "cat": "event",
+          "text": "经历开学后休整期，xyb 倡议回归主生存服，lxy 重启并更新服务端恢复正常联机。"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "date": "2025-04-20",
+      "displayYear": "2025年",
+      "displayDate": "4月20日",
+      "era": "era-2025-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 宣布海畔村站正式竣工。"
+        },
+        {
+          "cat": "event",
+          "text": "xyb 邀请新成员 jizai 加入「好好van」小群，jizai 开始活跃参与服务器建设。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-04-20-haipan-station.jpg",
+          "caption": "海畔村站竣工实景",
+          "width": 1472,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "date": "2025-04-26",
+      "displayYear": "2025年",
+      "displayDate": "4月26日",
+      "era": "era-2025-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 在前一日河流群系试错后，于鬼城站外海面方向建成二号火药塔并正式投产（原计划在其基础上继续扩建，最终未扩建，而是于 6 月 8 日另建“火药塔(真)”）。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 绘制发布 2025 年 4 月新版城区图；丰豪同日上线与 jizai 互动。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-04-26-city-map-2025-04.jpg",
+          "caption": "2025年4月新版城区图",
+          "width": 1504,
+          "height": 1006
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "date": "2025-05-02",
+      "displayYear": "2025年",
+      "displayDate": "5月2日",
+      "era": "era-2025-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "主城旧城区老家遭雷击引发火灾，标志性吉祥物“旋转熊猫”在火灾中逝世；经全服讨论决议不回档并立为警戒（xyb 置顶群公告悼念）。"
+        },
+        {
+          "cat": "build",
+          "text": "主城老家在火灾后原地保留修复：丰豪当天即抢修完成 90% 建筑主体，lxy 吸取教训为全服大型木制建筑全面加装避雷针；1c39f49769 提及已在平原北建成一座基地。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-05-02-home-fire.jpg",
+          "caption": "主城老家雷击火灾现场及全貌",
+          "width": 1472,
+          "height": 967
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "date": "2025-05-03",
+      "displayYear": "2025年",
+      "displayDate": "5月3日",
+      "era": "era-2025-2",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 正式邀请 jizai 加入「研制丸」主群。"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "date": "2025-05-10",
+      "displayYear": "2025年",
+      "displayDate": "5月10日",
+      "era": "era-2025-2",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 将服务器升级至 MC 基岩版 1.21.80。"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "date": "2025-05-17",
+      "displayYear": "2025年",
+      "displayDate": "5月17日",
+      "era": "era-2025-2",
+      "events": [
+        {
+          "cat": "build",
+          "text": "晨曦酒庄屋顶因避雷针附近引雷起火局部受损（后续历经三次失火均已完成修复）。"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "date": "2025-06-01",
+      "displayYear": "2025年",
+      "displayDate": "6月1日",
+      "era": "era-2025-2",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 为筹备火药塔挂件前置产业链先行建成珊瑚机。"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "date": "2025-06-08",
+      "displayYear": "2025年",
+      "displayDate": "6月8日",
+      "era": "era-2025-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 耗时约 6 小时建成大型正式版“火药塔(真)”并正式投产，接替担任全服主力火药生产设施（原二号火药塔未在其上扩建）。"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "date": "2025-06-22",
+      "displayYear": "2025年",
+      "displayDate": "6月22日",
+      "era": "era-2025-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "基岩版“快乐恶魂”版本上线，lxy 同步更新服务端（同晚 1c39f49769 挂机险丢随身信标后全额找回，xyb 提议禁止随身携带信标）；6 月 28 日 1c39f49769 自下界带回首批两只快乐恶魂并成功孵化。"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "date": "2025-06-29",
+      "displayYear": "2025年",
+      "displayDate": "6月29日",
+      "era": "era-2025-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 凌晨拆除旧海带机，下午至晚间克服新版本生物经末地折跃门坠入虚空的机制特性，建成潜影贝繁殖模块并投入运用。"
+        },
+        {
+          "cat": "transport",
+          "text": "1c39f49769 对铁路进行局部改线调整。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 远程向 1c39f49769 开放服务器远程桌面及开关服维护权限。"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "date": "2025-07-22",
+      "displayYear": "2025年",
+      "displayDate": "7月22日",
+      "era": "era-2025-3",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 完成基岩版主生存服最新版本更新，暑期建设热潮前夕各核心玩家陆续回归联机。"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "date": "2025-07-23",
+      "displayYear": "2025年",
+      "displayDate": "7月23日",
+      "era": "era-2025-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "fbw 重返基岩主生存服，邀 xyb 规划暑期合建大型建筑项目。"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "date": "2025-08-01",
+      "displayYear": "2025年",
+      "displayDate": "8月1日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "因旧树场被拆，1c39f49769 宣布在新工业区重建全自动树场并升级火药塔 3.0，同日开工多核骨粉机并顺带建成蜂蜜机（8 月 2 日多核骨粉机排障投产，效率约每秒 2 个骨粉）。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy、jizai、xyb 在主服搭建“读博机”竞速娱乐装置，但仅作为临时娱乐装置使用后很快拆除。"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "date": "2025-08-03",
+      "displayYear": "2025年",
+      "displayDate": "8月3日",
+      "era": "era-2025-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 整修主城市容，填补地面坑洞、修补桥面，同时推进晨曦酒庄受损屋顶修复工作。"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "date": "2025-08-06",
+      "displayYear": "2025年",
+      "displayDate": "8月6日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 宣告新工业区新猪人塔（配备潜影盒打包机直出盒装金块，5 分钟产 21 块金块）与猪灵交易机完工，并修复误挖树场。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 联合 xyb、jizai 实测基岩版灵魂沙光速船动力学并正式立项建设光速船特快网络（弃用蓝冰改采高性价比灵魂沙方案）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-08-06-boat-plan.jpg",
+          "caption": "光速船一期线路手绘规划图",
+          "width": 1554,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "date": "2025-08-07",
+      "displayYear": "2025年",
+      "displayDate": "8月7日",
+      "era": "era-2025-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 在新工业区建成白桦木专供全自动树场（含树木重组与 TNT 炸树系统，9 日延后 1gt 时序后稳定量产）。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy、xyb、jizai 全天推进光速船隧道与并道装置施工。"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "date": "2025-08-08",
+      "displayYear": "2025年",
+      "displayDate": "8月8日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 建成红沙南站地上站台，采用直线加 90 度折角人工中转方案实现红沙南至折角段双向贯通。"
+        },
+        {
+          "cat": "event",
+          "text": "YzwCraft 迎来开服两周年纪念（按 8 月 8 日庆祝），当晚成员集结并在次日凌晨举行两周年大型烟花庆典（丰豪因断网遗憾缺席）；jizai 同步见证记录游戏内累计天数逼近 30,000 天。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-08-09-anniv2-fireworks-1.jpg",
+          "caption": "两周年庆典现场烟花实景（一）",
+          "width": 1472,
+          "height": 780
+        },
+        {
+          "src": "images/history/2025-08-09-anniv2-fireworks-2.jpg",
+          "caption": "两周年庆典现场烟花实景（二）",
+          "width": 1472,
+          "height": 780
+        },
+        {
+          "src": "images/history/2025-08-09-anniv2-fireworks-3.jpg",
+          "caption": "两周年庆典全员观赏烟花",
+          "width": 1472,
+          "height": 780
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "date": "2025-08-10",
+      "displayYear": "2025年",
+      "displayDate": "8月10日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "jizai 将市集南站改造为 1 号线与光速船双层换乘站；lxy 正式定名并全线开通三条光速船特快线：E10 线（家—红沙南）、E11 线（红沙南—新工业区，E10 与 E11 相加约 1200 格）与 E20 线（市集南—新工业区，约 1000 格创全图最长站距纪录，三条光速船线总长约 2200 格）。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修复投产新海带机（燃料机），每小时产出 120 组海带块；同日全服潜影壳库存接近两大箱。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 核实主生存服存档大小达到 430 MB。"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "date": "2025-08-11",
+      "displayYear": "2025年",
+      "displayDate": "8月11日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "针对基岩版 1.21.100 背包强退刷物品漏洞，全服成员展开原则讨论并一致决议严禁刷物品（后彻底清除涉事绿宝石块）；同晚 fbw 完工展览馆正门主体。"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "date": "2025-08-13",
+      "displayYear": "2025年",
+      "displayDate": "8月13日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 凌晨正式将主生存服切换为 LeviLamina 插件服务端，搭载假人、地图画、反作弊与版本兼容四大核心插件，封堵刷物品漏洞并在服内首次实现“10 人同时在线”与假人挂机刷机时代。"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "date": "2025-08-16",
+      "displayYear": "2025年",
+      "displayDate": "8月16日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 建成并投产 128 高速自动熔炉（实测约 4 分钟烧制一潜影盒物品），并规划溺尸塔、海晶灯塔与 40 人交易+刷铁一体机。"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "date": "2025-08-17",
+      "displayYear": "2025年",
+      "displayDate": "8月17日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 重排绘制并发布新版轨道交通导览图，将 E10/E11/E20 光速船线纳入图面，同时为 3 号线更换新标识色。"
+        },
+        {
+          "cat": "build",
+          "text": "icu、xyb、jizai 接力推进展览馆主体建设并修缮正门；1c39f49769 发现 xyb 早期“天路”直抵海底神殿。"
+        },
+        {
+          "cat": "event",
+          "text": "晨曦酒庄屋顶再度引雷失火（8 月 20 日复燃后均已完成修复）；确认服务器吉祥物旋转熊猫 2.0 逝世；深夜服内误召 35 个假人致 TPS 跌至 12，次日后台逐一清除恢复。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-08-17-metro-map-2025-08.jpg",
+          "caption": "2025年8月新版轨道交通导览图（含光速船线）",
+          "width": 1600,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "date": "2025-08-21",
+      "displayYear": "2025年",
+      "displayDate": "8月21日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 注册新一级域名 yimiwu.icu 并跑通本地主机建服方案；jizai 正式立项兴建超大型双用途建筑（监狱/金库），lxy 筹备“西湖印象”。"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "date": "2025-08-22",
+      "displayYear": "2025年",
+      "displayDate": "8月22日",
+      "era": "era-2025-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "jizai 凌晨破土动工建设超大型监狱/金库（以黑石与黑曜石为主材，规划长周期施工）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-08-22-prison-start.jpg",
+          "caption": "监狱/金库初期动工现场",
+          "width": 1472,
+          "height": 828
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "date": "2025-08-23",
+      "displayYear": "2025年",
+      "displayDate": "8月23日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "为彻底解决云服务器性能瓶颈，lxy 发起 530 元本地 NAS 服务器硬件永久升级众筹（目标升级至 12 代 i5），获 jizai、1c39f49769、icu、xyb 当晚踊跃认捐达标。"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "date": "2025-08-26",
+      "displayYear": "2025年",
+      "displayDate": "8月26日",
+      "era": "era-2025-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "由 fbw、xyb、icu、jizai 等多人接力兴建的大型地标建筑——展览馆确认正式完工。"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "date": "2025-08-29",
+      "displayYear": "2025年",
+      "displayDate": "8月29日",
+      "era": "era-2025-3",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 探明可用刷黑曜石机方案，随后规划 12 门猪人塔、多倍速猪灵交易机与新版溺尸塔选址。"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "date": "2025-09-03",
+      "displayYear": "2025年",
+      "displayDate": "9月3日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "开学后 jizai 持续挂机猪人塔，黄金产能井喷，9 月上旬累计金锭储备突破 45 个大箱子（14 日突破 104 个大箱子）。"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "date": "2025-09-07",
+      "displayYear": "2025年",
+      "displayDate": "9月7日",
+      "era": "era-2025-4",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 更新建成自动潜影盒机，并确立工业区后续机器升级优先级。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 决定在迁移至本地 NAS 后放弃维护繁琐的 LeviLamina 插件服，改由群晖 Docker + MCSManager 托管纯原版基岩服务端。"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "date": "2025-09-09",
+      "displayYear": "2025年",
+      "displayDate": "9月9日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 家用本地 NAS 服务器硬件升级圆满装机完毕，展开高负荷生电压力测试。"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "date": "2025-09-19",
+      "displayYear": "2025年",
+      "displayDate": "9月19日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "jizai 报告监狱/金库主体外壳施工接近尾声（建筑总长 222 格）。"
+        },
+        {
+          "cat": "industry",
+          "text": "jizai 手头积攒 30 潜影盒金块，规划在周末自建 9 倍速猪灵交易机（即后续建成的猪灵交易所二号计划）。"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "date": "2025-09-20",
+      "displayYear": "2025年",
+      "displayDate": "9月20日",
+      "era": "era-2025-4",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "主生存服正式停服迁移至 lxy 家中本地 NAS 托管完毕，彻底结束云服务器与 LeviLamina 插件阶段，升级最新纯原版基岩服务端并正式启用域名 yimiwu.icu（24 日外网带宽与加载流畅度调优完成）。"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "date": "2025-10-07",
+      "displayYear": "2025年",
+      "displayDate": "10月7日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 排查并修复旧工业区刷铁机停产故障（此前机内职业方块遭误挖）。"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "date": "2025-11-04",
+      "displayYear": "2025年",
+      "displayDate": "11月4日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 将群公告中的 MC 生存服连接域名正式同步更新为 yimiwu.icu（默认端口 19132）。"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "date": "2025-11-23",
+      "displayYear": "2025年",
+      "displayDate": "11月23日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 办理升级家中 1500M 宽带，因光猫拨号切换暂停外网数日；11 月 26 日改回路由器拨号后恢复外网畅连并完成服务端版本升级，上行带宽大幅提升。"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "date": "2025-11-29",
+      "displayYear": "2025年",
+      "displayDate": "11月29日",
+      "era": "era-2025-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 启动市集南自主设计建筑“西湖印象”施工。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 公布海晶灯塔选址坐标（750, 1150），该用于刷取海晶碎片的生电设施并于 2025 年底顺利完工（此外其规划的溺尸塔亦确认建成）。"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "date": "2025-11-30",
+      "displayYear": "2025年",
+      "displayDate": "11月30日",
+      "era": "era-2025-4",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 历时 9 小时圆满建成自主设计建筑“西湖印象”；同日 fbw 立项并选址晨曦酒庄后身、jizai 别墅山下修建 miku（初音未来）雕塑。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 推进新版村民交易机完善与配职繁殖。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-11-30-westlake-done.jpg",
+          "caption": "西湖印象竣工实景",
+          "width": 1472,
+          "height": 874
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "date": "2025-12-14",
+      "displayYear": "2025年",
+      "displayDate": "12月14日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 宣布市集南“万民堂”正式竣工，并发起“建筑内饰补完计划”。"
+        },
+        {
+          "cat": "transport",
+          "text": "1c39f49769 在地铁空间试验应用“藏灯法”以保持站台及隧道照明整齐。"
+        }
+      ]
+    },
+    {
+      "id": 119,
       "date": "2025-12-15",
       "displayYear": "2025年",
       "displayDate": "12月中旬",
@@ -38,20 +1950,107 @@
       "events": [
         {
           "cat": "build",
-          "text": "启动竹林沙樱花庄园项目，举全服之力修建；fbw 修建 miku 雕塑，1c39f49769 修建万民堂，lxy 修建西湖印象。"
+          "text": "icu 发起 120x80 超大体量合作建筑“竹林沙樱花庄园”项目，xyb、jizai、lxy 陆续响应合力修建。"
         },
         {
           "cat": "transport",
-          "text": "1c39f49769 改道 2 号线教堂前一段路线至地下；lxy 顺势修建三号桥。"
+          "text": "1c39f49769 改道 2 号线教堂前一段路线至地下。"
         },
         {
           "cat": "industry",
-          "text": "1c39f49769 启修凋零骷髅塔、海龟场。"
+          "text": "1c39f49769 启修海龟场。"
         }
       ]
     },
     {
-      "id": 2,
+      "id": 120,
+      "date": "2025-12-20",
+      "displayYear": "2025年",
+      "displayDate": "12月20日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 完成三号桥桥面铺设，并着手调整窄河面桥墩间距。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 查明并修复旧工业区竹子机漏斗卡滞导致的爆箱故障。"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "date": "2025-12-21",
+      "displayYear": "2025年",
+      "displayDate": "12月21日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "icu 等人为竹林沙樱花庄园正式铺设地基并公布布局规划；fbw 全力赶工宣布 miku（初音未来）雕塑整体完工。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 完成三号桥细节修饰并发布成品实景。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2025-12-21-bridge-3.jpg",
+          "caption": "三号桥建成实景",
+          "width": 1472,
+          "height": 1096
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "date": "2025-12-22",
+      "displayYear": "2025年",
+      "displayDate": "12月22日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 推进凋零骷髅塔主体施工（并于 12 月 27 日确定优化建设方案）。"
+        },
+        {
+          "cat": "event",
+          "text": "全服接龙筹备 2026 元旦 MC 跨年线上活动。"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "date": "2025-12-26",
+      "displayYear": "2025年",
+      "displayDate": "12月26日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "丰豪时隔约三个月重登生存服（改连 yimiwu.icu），游览近期落成的西湖印象、万民堂与 miku 雕塑。"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "date": "2025-12-31",
+      "displayYear": "2025年",
+      "displayDate": "12月31日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "核心成员晚间在线语音连夜赶制烟花，筹备 2026 元旦跨年烟花庆典活动。"
+        }
+      ]
+    },
+    {
+      "id": 125,
       "date": "2026-01-01",
       "displayYear": "2026年",
       "displayDate": "1月元旦",
@@ -64,11 +2063,23 @@
         {
           "cat": "build",
           "text": "jizai 重启监狱项目，开始炸山工程。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 宣布樱花庄园主楼外饰完工，xyb 接手后续内饰工程。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-01-01-sakura-manor-ext.jpg",
+          "caption": "樱花庄园主楼外饰完工实景",
+          "width": 1472,
+          "height": 787
         }
       ]
     },
     {
-      "id": 3,
+      "id": 126,
       "date": "2026-01-14",
       "displayYear": "2026年",
       "displayDate": "1月14日",
@@ -82,7 +2093,20 @@
       ]
     },
     {
-      "id": 4,
+      "id": 127,
+      "date": "2026-01-15",
+      "displayYear": "2026年",
+      "displayDate": "1月15日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 为防范存档炸服风险开展安全运维处置并调整服务器端口（经 19131 后最终定为 19130）。"
+        }
+      ]
+    },
+    {
+      "id": 128,
       "date": "2026-01-18",
       "displayYear": "2026年",
       "displayDate": "1月18日",
@@ -95,7 +2119,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 129,
       "date": "2026-01-19",
       "displayYear": "2026年",
       "displayDate": "1月19日",
@@ -116,7 +2140,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 130,
       "date": "2026-01-20",
       "displayYear": "2026年",
       "displayDate": "1月20日",
@@ -125,11 +2149,29 @@
         {
           "cat": "industry",
           "text": "市集南村民设施修建完毕，划入工业地图。"
+        },
+        {
+          "cat": "event",
+          "text": "服务器游戏内累计运行天数突破 40,000 天。"
         }
       ]
     },
     {
-      "id": 7,
+      "id": 131,
+      "date": "2026-01-22",
+      "displayYear": "2026年",
+      "displayDate": "1月22日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 以 Linux Docker + Wine 架构成功重部署 LeviLamina 插件服务端并实装假人插件，恢复假人挂机生产力。"
+        }
+      ]
+    },
+    {
+      "id": 132,
       "date": "2026-01-23",
       "displayYear": "2026年",
       "displayDate": "1月23日",
@@ -147,10 +2189,18 @@
           "cat": "build",
           "text": "恢复旧工业区蛰式骨粉机沿岸景观。"
         }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-01-23-sakura-bridge.jpg",
+          "caption": "樱花庄园连接桥完工实景",
+          "width": 1472,
+          "height": 787
+        }
       ]
     },
     {
-      "id": 8,
+      "id": 133,
       "date": "2026-01-24",
       "displayYear": "2026年",
       "displayDate": "1月24日",
@@ -167,7 +2217,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 134,
       "date": "2026-01-25",
       "displayYear": "2026年",
       "displayDate": "1月25日",
@@ -180,7 +2230,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 135,
       "date": "2026-01-26",
       "displayYear": "2026年",
       "displayDate": "1月26日",
@@ -198,7 +2248,20 @@
       ]
     },
     {
-      "id": 11,
+      "id": 136,
+      "date": "2026-01-27",
+      "displayYear": "2026年",
+      "displayDate": "1月27日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 建成新猪灵交易所（9 倍速猪灵交易所二号）。"
+        }
+      ]
+    },
+    {
+      "id": 137,
       "date": "2026-01-28",
       "displayYear": "2026年",
       "displayDate": "1月28日",
@@ -209,13 +2272,13 @@
           "text": "xyb 修成市集南光速船站台。"
         },
         {
-          "cat": "industry",
-          "text": "1c39f49769 修建新猪灵交易所。"
+          "cat": "build",
+          "text": "lxy 宣布弃用“监狱”名称，正式定名为“皇室竞技场”并交由 fish 等人改建；同时规划将村民交易所二至四楼作为陶土与羊毛工坊。"
         }
       ]
     },
     {
-      "id": 12,
+      "id": 138,
       "date": "2026-01-29",
       "displayYear": "2026年",
       "displayDate": "1月29日",
@@ -223,12 +2286,12 @@
       "events": [
         {
           "cat": "build",
-          "text": "瓜哥和 fish 启动“竞技场——监狱改造工程”。"
+          "text": "icu 和 fish 启动“竞技场——监狱改造工程”；fish 整理木头工坊并将“肯基鸡”改造为美食制作工坊。"
         }
       ]
     },
     {
-      "id": 13,
+      "id": 139,
       "date": "2026-01-30",
       "displayYear": "2026年",
       "displayDate": "1月30日",
@@ -245,7 +2308,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 140,
       "date": "2026-01-31",
       "displayYear": "2026年",
       "displayDate": "1月31日",
@@ -258,7 +2321,7 @@
       ]
     },
     {
-      "id": 15,
+      "id": 141,
       "date": "2026-02-01",
       "displayYear": "2026年",
       "displayDate": "2月1日",
@@ -266,12 +2329,29 @@
       "events": [
         {
           "cat": "build",
-          "text": "瓜哥同 fish 建设竞技场内部设施。"
+          "text": "icu 同 fish 建设竞技场内部设施。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 停服维护并初次试装自动备份功能。"
         }
       ]
     },
     {
-      "id": 16,
+      "id": 142,
+      "date": "2026-02-06",
+      "displayYear": "2026年",
+      "displayDate": "2月6日",
+      "era": "era-1",
+      "events": [
+        {
+          "cat": "build",
+          "text": "fish 建成竞技场内公主塔。"
+        }
+      ]
+    },
+    {
+      "id": 143,
       "date": "2026-02-07",
       "displayYear": "2026年",
       "displayDate": "2月7日",
@@ -284,7 +2364,29 @@
       ]
     },
     {
-      "id": 17,
+      "id": 144,
+      "date": "2026-02-08",
+      "displayYear": "2026年",
+      "displayDate": "2月8日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 部署上线网页实时在线大地图插件（yimiwu.icu:5110），支持在线浏览地形与实时标点。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-02-08-web-map-launch.jpg",
+          "caption": "网页实时在线大地图初次上线截图",
+          "width": 1600,
+          "height": 1395
+        }
+      ]
+    },
+    {
+      "id": 145,
       "date": "2026-02-09",
       "displayYear": "2026年",
       "displayDate": "2月9日前后",
@@ -292,12 +2394,12 @@
       "events": [
         {
           "cat": "build",
-          "text": "樱花庄园外部樱花小建筑主体完工。"
+          "text": "xyb 建成樱花庄园外部樱花小建筑主体。"
         }
       ]
     },
     {
-      "id": 18,
+      "id": 146,
       "date": "2026-02-16",
       "displayYear": "2026年",
       "displayDate": "2月16日",
@@ -307,11 +2409,15 @@
         {
           "cat": "build",
           "text": "xyb、lxy、1c39f49769 共同建成烟花广场。"
+        },
+        {
+          "cat": "event",
+          "text": "除夕夜燃放约 7 分钟跨年烟花秀；全服通知改用 LeviLauncher 启动器锁定 1.21.132 客户端版本进服。"
         }
       ]
     },
     {
-      "id": 19,
+      "id": 147,
       "date": "2026-02-18",
       "displayYear": "2026年",
       "displayDate": "2月18日",
@@ -319,12 +2425,12 @@
       "events": [
         {
           "cat": "build",
-          "text": "樱花小建筑内饰完工；lxy 开凿烟花广场下部；瓜哥同学（以下称 xr）于主城河道沿岸修建别墅。"
+          "text": "icu 完工樱花小建筑内饰；lxy 开凿烟花广场下部；icu 同学（以下称 xr）于主城河道沿岸修建别墅。"
         }
       ]
     },
     {
-      "id": 20,
+      "id": 148,
       "date": "2026-02-19",
       "displayYear": "2026年",
       "displayDate": "2月19日",
@@ -333,11 +2439,41 @@
         {
           "cat": "industry",
           "text": "1c39f49769 修补新交易所。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 宣布自动备份机制正式实装。"
         }
       ]
     },
     {
-      "id": 21,
+      "id": 149,
+      "date": "2026-02-20",
+      "displayYear": "2026年",
+      "displayDate": "2月20日",
+      "era": "era-1",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 正式发布《服务器建成区导览图 1.0》，并归档早期服务器规则。"
+        },
+        {
+          "cat": "transport",
+          "text": "lxy 发布《地铁图 4.3》，将小白笼、竹林沙更名为“小白笼·烟火广场”“竹林沙·樱花庄园”，调整 8 号线与 3 号线区段，并新增 11 号线猪人塔—金沙滩支线。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-02-20-built-area-map-1.jpg",
+          "caption": "服务器建成区导览图 1.0",
+          "width": 1600,
+          "height": 1039
+        }
+      ]
+    },
+    {
+      "id": 150,
       "date": "2026-02-21",
       "displayYear": "2026年",
       "displayDate": "2月21日",
@@ -346,12 +2482,16 @@
       "events": [
         {
           "cat": "industry",
-          "text": "深色橡木农场建成；但由于不可抗力树场无法正常使用，此后不再有新树场，原树场计划全部取消。"
+          "text": "1c39f49769 建成深色橡木农场；但由于服务器延迟导致活塞递归炸缸、树场无法正常使用，此后不再有新树场，原树场计划全部取消。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 完成烟花广场地下展厅内饰，并开放“烟火展”。"
         }
       ]
     },
     {
-      "id": 22,
+      "id": 151,
       "date": "2026-02-22",
       "displayYear": "2026年",
       "displayDate": "2月22日",
@@ -360,12 +2500,12 @@
       "events": [
         {
           "cat": "event",
-          "text": "1c39f49769 在刷沙机刷取过多混凝土引发炸服，反作弊插件发力清空 1c39f49769 背包；lxy 借此改进自动备份插件。"
+          "text": "1c39f49769 在刷沙机刷取过多混凝土粉末引发炸服，反作弊插件发力清空 1c39f49769 背包（次日凌晨 lxy 正式卸载该反作弊插件）；lxy 借此改进自动备份插件。"
         }
       ]
     },
     {
-      "id": 23,
+      "id": 152,
       "date": "2026-02-23",
       "displayYear": "2026年",
       "displayDate": "2月23日",
@@ -382,7 +2522,7 @@
       ]
     },
     {
-      "id": 24,
+      "id": 153,
       "date": "2026-02-25",
       "displayYear": "2026年",
       "displayDate": "2月25日",
@@ -403,7 +2543,7 @@
       ]
     },
     {
-      "id": 25,
+      "id": 154,
       "date": "2026-03-02",
       "displayYear": "2026年",
       "displayDate": "3月2日",
@@ -412,7 +2552,7 @@
       "events": [
         {
           "cat": "event",
-          "text": "lxy 启动第一和第二个五周计划（附计划剪影照片）。"
+          "text": "lxy 提出并启动第一和第二个五周计划构想（3+2 制），并于 3 月 12 日正式手写落笔一、二期计划（附计划剪影照片）。"
         }
       ],
       "images": [
@@ -425,7 +2565,7 @@
       ]
     },
     {
-      "id": 26,
+      "id": 155,
       "date": "2026-03-08",
       "displayYear": "2026年",
       "displayDate": "3月8日",
@@ -438,7 +2578,7 @@
       ]
     },
     {
-      "id": 27,
+      "id": 156,
       "date": "2026-03-15",
       "displayYear": "2026年",
       "displayDate": "3月15日",
@@ -446,7 +2586,7 @@
       "events": [
         {
           "cat": "build",
-          "text": "lxy、xyb 启动图书馆项目。"
+          "text": "lxy、xyb 于市集南南侧正式开工建设图书馆项目。"
         },
         {
           "cat": "transport",
@@ -455,7 +2595,7 @@
       ]
     },
     {
-      "id": 28,
+      "id": 157,
       "date": "2026-03-20",
       "displayYear": "2026年",
       "displayDate": "3月20日",
@@ -463,12 +2603,38 @@
       "events": [
         {
           "cat": "transport",
-          "text": "lxy 启动市集南光速船线路改造计划，拆除原光速船站。"
+          "text": "lxy 启动市集南光速船地下化上下坡改造研发测试。"
         }
       ]
     },
     {
-      "id": 29,
+      "id": 158,
+      "date": "2026-03-25",
+      "displayYear": "2026年",
+      "displayDate": "3月25日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "光速船地下化改造全线实现稳定通车（市集南去程约 26 秒、回程约 30 秒）。"
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "date": "2026-03-26",
+      "displayYear": "2026年",
+      "displayDate": "3月26日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 彻底拆除原市集南地铁站与原光速船站完成清场，并公布仿沈阳站砖石风格的新综合枢纽站规划；1c39f49769 完成地狱猪灵交易连廊建设并整修完毕新猪灵交易所。"
+        }
+      ]
+    },
+    {
+      "id": 160,
       "date": "2026-04-12",
       "displayYear": "2026年",
       "displayDate": "4月12日",
@@ -485,7 +2651,41 @@
       ]
     },
     {
-      "id": 30,
+      "id": 161,
+      "date": "2026-04-19",
+      "displayYear": "2026年",
+      "displayDate": "4月19日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "新市集南站外壳设计定型并完成备材筹备（推进服务器轨道交通景观化改造）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-04-19-shijinan-shell.jpg",
+          "caption": "新市集南站外壳设计与施工筹备",
+          "width": 1472,
+          "height": 787
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "date": "2026-04-25",
+      "displayYear": "2026年",
+      "displayDate": "4月25日",
+      "era": "era-2",
+      "events": [
+        {
+          "cat": "industry",
+          "text": "1c39f49769 修复岩浆河，并于深夜更新牧场顶端照明设施。"
+        }
+      ]
+    },
+    {
+      "id": 163,
       "date": "2026-04-26",
       "displayYear": "2026年",
       "displayDate": "4月26日",
@@ -493,7 +2693,7 @@
       "events": [
         {
           "cat": "industry",
-          "text": "1c39f49769 更新牧场顶端照明设施，修建深色橡木树场。"
+          "text": "1c39f49769 修建深色橡木树场。"
         },
         {
           "cat": "transport",
@@ -502,7 +2702,7 @@
       ]
     },
     {
-      "id": 31,
+      "id": 164,
       "date": "2026-05-01",
       "displayYear": "2026年",
       "displayDate": "5月1日",
@@ -511,11 +2711,15 @@
         {
           "cat": "transport",
           "text": "lxy 完成新市集南光速船站外壳建造工程，设计光速船地下站台大厅。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 将服务器由 1.21.132 升级至基岩版 26.10.04。"
         }
       ]
     },
     {
-      "id": 32,
+      "id": 165,
       "date": "2026-05-02",
       "displayYear": "2026年",
       "displayDate": "5月2日",
@@ -532,10 +2736,24 @@
       ]
     },
     {
-      "id": 33,
-      "date": "2026-05-10",
+      "id": 166,
+      "date": "2026-05-03",
       "displayYear": "2026年",
-      "displayDate": "5月10日",
+      "displayDate": "5月3日",
+      "era": "era-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 与 1c39f49769 发起“基岩版转 Java 版（Paper 端）”存档转换实测并组织全服公投，因工业区与光速船受损及移动/iPad 端进服门槛等问题，最终决定放弃迁移、坚守基岩版。"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "date": "2026-05-07",
+      "displayYear": "2026年",
+      "displayDate": "5月7日",
       "era": "era-2",
       "events": [
         {
@@ -546,14 +2764,14 @@
       "images": [
         {
           "src": "images/history/city-road-plan.jpg",
-          "caption": "城区道路改造工程计划图",
+          "caption": "城区道路系统改造计划图",
           "width": 1600,
           "height": 1199
         }
       ]
     },
     {
-      "id": 34,
+      "id": 168,
       "date": "2026-05-16",
       "displayYear": "2026年",
       "displayDate": "5月16日",
@@ -575,7 +2793,7 @@
       ]
     },
     {
-      "id": 35,
+      "id": 169,
       "date": "2026-05-17",
       "displayYear": "2026年",
       "displayDate": "5月17日",
@@ -588,7 +2806,7 @@
       ]
     },
     {
-      "id": 36,
+      "id": 170,
       "date": "2026-05-24",
       "displayYear": "2026年",
       "displayDate": "5月24日",
@@ -601,7 +2819,7 @@
       ]
     },
     {
-      "id": 85,
+      "id": 171,
       "date": "2026-05-25",
       "displayYear": "2026年",
       "displayDate": "5月25日",
@@ -609,12 +2827,26 @@
       "events": [
         {
           "cat": "build",
-          "text": "fish与1c39f49769 建成樱花庄园木栈道"
+          "text": "fish 与 1c39f49769 建成樱花庄园木栈道。"
         }
       ]
     },
     {
-      "id": 37,
+      "id": 172,
+      "date": "2026-05-30",
+      "displayYear": "2026年",
+      "displayDate": "5月30日",
+      "era": "era-2",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "transport",
+          "text": "lxy 自研成功光速船直落式下坡与高延迟宽容 90 度转弯系统，正式确立光速船 S 编号体系并双向全线开通 S1、S2 线（旧工业区至新工业区）。"
+        }
+      ]
+    },
+    {
+      "id": 173,
       "date": "2026-05-31",
       "displayYear": "2026年",
       "displayDate": "5月31日",
@@ -627,7 +2859,7 @@
       ]
     },
     {
-      "id": 38,
+      "id": 174,
       "date": "2026-06-07",
       "displayYear": "2026年",
       "displayDate": "6月7日",
@@ -640,7 +2872,24 @@
       ]
     },
     {
-      "id": 39,
+      "id": 175,
+      "date": "2026-06-15",
+      "displayYear": "2026年",
+      "displayDate": "6月15日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "完成烟花广场南侧与樱花庄园沿湖生态恢复。"
+        },
+        {
+          "cat": "event",
+          "text": "主城南侧片区正式定名为“ojolm”，并划定主城道路系统试验区与中式建筑群规划分工；网页大地图切换新 IP 访问。"
+        }
+      ]
+    },
+    {
+      "id": 176,
       "date": "2026-06-19",
       "displayYear": "2026年",
       "displayDate": "6月19日",
@@ -648,33 +2897,34 @@
       "events": [
         {
           "cat": "transport",
-          "text": "1c39f49769 改道三号线家至樱花庄园路段，修葺木栈道。"
-        },
-        {
-          "cat": "build",
-          "text": "恢复烟花广场南侧、樱花庄园沿湖生态。"
+          "text": "1c39f49769 改道三号线家至樱花庄园路段，修葺木栈道并加装照明。"
         },
         {
           "cat": "industry",
-          "text": "修建伪和平设施。"
+          "text": "1c39f49769 修建并上线伪和平设施。"
         }
       ]
     },
     {
-      "id": 40,
+      "id": 177,
       "date": "2026-06-20",
       "displayYear": "2026年",
       "displayDate": "6月20日",
       "era": "era-3",
+      "milestone": true,
       "events": [
         {
           "cat": "transport",
           "text": "lxy 开始修建主城新道路系统。"
+        },
+        {
+          "cat": "event",
+          "text": "lxy 翻查 2023 年原始聊天记录，考证确认服务器真实创世开图日期为 2023 年 8 月 6 日。"
         }
       ]
     },
     {
-      "id": 41,
+      "id": 178,
       "date": "2026-06-21",
       "displayYear": "2026年",
       "displayDate": "6月21日",
@@ -683,7 +2933,7 @@
       "events": [
         {
           "cat": "industry",
-          "text": "1c39f49769 建成新凋零骷髅塔。"
+          "text": "1c39f49769 改造并投产新凋零骷髅塔；旧工业区爆发“卡服鸡”指数增长事故（由 lxy 岩浆清场处置），当晚 lxy 建成新鸡蛋机。"
         },
         {
           "cat": "event",
@@ -692,7 +2942,7 @@
       ]
     },
     {
-      "id": 42,
+      "id": 179,
       "date": "2026-06-27",
       "displayYear": "2026年",
       "displayDate": "6月27日",
@@ -705,33 +2955,52 @@
       ]
     },
     {
-      "id": 43,
+      "id": 180,
       "date": "2026-06-28",
       "displayYear": "2026年",
       "displayDate": "6月28日",
       "era": "era-3",
       "events": [
         {
-          "cat": "industry",
-          "text": "1c39f49769 修成 gudman 樱花晶塔与主城丛林晶塔。"
-        },
-        {
           "cat": "build",
-          "text": "lxy 修成 ojolm 广场；xyb 修成古曼寺。"
+          "text": "1c39f49769 修成 gudman 樱花晶塔（含 9 座信标）与主城丛林晶塔；lxy 修成 ojolm 广场；xyb 修成古漫寺。"
         }
       ]
     },
     {
-      "id": 44,
+      "id": 181,
+      "date": "2026-07-05",
+      "displayYear": "2026年",
+      "displayDate": "7月5日",
+      "era": "era-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "服务器上线 TPS 监控插件，官网 ojolm.icu 初版正式上线（7 月 8 日新增地图室提供导览图下载，7 月 11 日发布首篇新闻）。"
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "date": "2026-07-11",
+      "displayYear": "2026年",
+      "displayDate": "7月11日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "1c39f49769 启动晨曦酒庄区东部半下沉式“农耕控制枢纽”建设。"
+        }
+      ]
+    },
+    {
+      "id": 183,
       "date": "2026-07-12",
       "displayYear": "2026年",
       "displayDate": "7月12日",
       "era": "era-3",
       "events": [
-        {
-          "cat": "build",
-          "text": "1c39f49769 启动农业中枢建设。"
-        },
         {
           "cat": "transport",
           "text": "lxy 进行 ojolm 区域的道路杂化及装潢工程。"
@@ -739,7 +3008,20 @@
       ]
     },
     {
-      "id": 45,
+      "id": 184,
+      "date": "2026-07-14",
+      "displayYear": "2026年",
+      "displayDate": "7月14日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 拆除烟花广场门口不符合 ojolm 风貌的旧信标，筹划改建平原晶塔。"
+        }
+      ]
+    },
+    {
+      "id": 185,
       "date": "2026-07-18",
       "displayYear": "2026年",
       "displayDate": "7月18日",
@@ -748,12 +3030,12 @@
       "events": [
         {
           "cat": "build",
-          "text": "1c39f49769 完成农业中枢建设工程，并与 lxy 一同完成周边地形修正。"
+          "text": "1c39f49769 完成农耕控制枢纽建设工程，并与 lxy 一同完成周边地形修正及山体改造。"
         }
       ]
     },
     {
-      "id": 46,
+      "id": 186,
       "date": "2026-07-19",
       "displayYear": "2026年",
       "displayDate": "7月19日",
@@ -766,7 +3048,7 @@
       ]
     },
     {
-      "id": 47,
+      "id": 187,
       "date": "2026-07-21",
       "displayYear": "2026年",
       "displayDate": "7月21日",
@@ -783,7 +3065,7 @@
       ]
     },
     {
-      "id": 48,
+      "id": 188,
       "date": "2026-07-23",
       "displayYear": "2026年",
       "displayDate": "7月23日",
@@ -800,7 +3082,7 @@
       ]
     },
     {
-      "id": 49,
+      "id": 189,
       "date": "2026-07-24",
       "displayYear": "2026年",
       "displayDate": "7月24日",
@@ -813,7 +3095,7 @@
       ]
     },
     {
-      "id": 50,
+      "id": 190,
       "date": "2026-07-25",
       "displayYear": "2026年",
       "displayDate": "7月25日",
@@ -826,20 +3108,33 @@
       ]
     },
     {
-      "id": 51,
+      "id": 191,
+      "date": "2026-07-26",
+      "displayYear": "2026年",
+      "displayDate": "7月26日",
+      "era": "era-3",
+      "events": [
+        {
+          "cat": "event",
+          "text": "1c39f49769 于 The Cube 安装活体苦力怕手办“炮哥”（次日越狱爆炸）。"
+        }
+      ]
+    },
+    {
+      "id": 192,
       "date": "2026-07-27",
       "displayYear": "2026年",
       "displayDate": "7月27日",
       "era": "era-3",
       "events": [
         {
-          "cat": "industry",
+          "cat": "build",
           "text": "1c39f49769 修建平原晶塔。"
         }
       ]
     },
     {
-      "id": 52,
+      "id": 193,
       "date": "2026-07-28",
       "displayYear": "2026年",
       "displayDate": "7月28日",
@@ -852,24 +3147,47 @@
       ]
     },
     {
-      "id": 53,
+      "id": 194,
+      "date": "2026-07-30",
+      "displayYear": "2026年",
+      "displayDate": "7月30日",
+      "era": "era-3",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "伴随滨海酒店立项，金沙滩正式设区成为服务器第 10 个建成区。"
+        },
+        {
+          "cat": "industry",
+          "text": "1c39f49769 搬迁并于地下通道建成新蜂场（修复烤蜂漏洞）。"
+        }
+      ]
+    },
+    {
+      "id": 195,
       "date": "2026-08-01",
       "displayYear": "2026年",
       "displayDate": "8月1日",
       "era": "era-4",
+      "milestone": true,
       "events": [
+        {
+          "cat": "event",
+          "text": "lxy 查明并清除占用 11GB 内存的云服务器监控插件，根治服务器长期卡顿；官网新闻板块面向全员征稿。"
+        },
         {
           "cat": "transport",
           "text": "lxy 开建五号桥，连接园林区与 ojolm 区。"
         },
         {
           "cat": "build",
-          "text": "开发金沙滩区域，icu 开建滨海酒店，fbw 修建 svv 小屋；fish 主持监狱项目迈入新阶段。"
+          "text": "开发金沙滩区域，icu 开建滨海酒店，fbw 修建 svv 小屋；fish 主持竞技场项目迈入新阶段；1c39f49769 于大棚旁正式动工彩虹信标。"
         }
       ]
     },
     {
-      "id": 54,
+      "id": 196,
       "date": "2026-08-02",
       "displayYear": "2026年",
       "displayDate": "8月2日",
@@ -882,7 +3200,7 @@
       ]
     },
     {
-      "id": 55,
+      "id": 197,
       "date": "2026-08-03",
       "displayYear": "2026年",
       "displayDate": "8月3日",
@@ -890,16 +3208,24 @@
       "events": [
         {
           "cat": "transport",
-          "text": "lxy 修成五号桥；1c39f49769 完成改造地狱门。"
+          "text": "lxy 修成五号桥；1c39f49769 与 lxy 协同完成改造地狱门。"
         },
         {
           "cat": "build",
           "text": "fbw 修成 svv 小屋。"
         }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-08-03-bridge-5.jpg",
+          "caption": "五号桥完工与园林区中式建筑群实景",
+          "width": 1472,
+          "height": 787
+        }
       ]
     },
     {
-      "id": 56,
+      "id": 198,
       "date": "2026-08-04",
       "displayYear": "2026年",
       "displayDate": "8月4日",
@@ -911,13 +3237,17 @@
           "text": "lxy 注册新域名 ojolm.dog。"
         },
         {
+          "cat": "build",
+          "text": "1c39f49769 拆除开服首个村庄合欢村腾出开发空间；主城区落成教堂公园，fish 与 1c39f49769 联合建成竞技场观景台。"
+        },
+        {
           "cat": "transport",
           "text": "1c39f49769 拆除烟花广场站站台，拆除 8 号线家至沙湖站线路；lxy 与 1c39f49769 联合完成主城区道路铺设。"
         }
       ]
     },
     {
-      "id": 57,
+      "id": 199,
       "date": "2026-08-05",
       "displayYear": "2026年",
       "displayDate": "8月5日",
@@ -926,7 +3256,7 @@
       "events": [
         {
           "cat": "build",
-          "text": "1c39f49769 修成彩虹信标；竞技场更名潘多拉区。"
+          "text": "1c39f49769 修成彩虹信标；竞技场更名潘多拉城。"
         },
         {
           "cat": "transport",
@@ -935,7 +3265,7 @@
       ]
     },
     {
-      "id": 58,
+      "id": 200,
       "date": "2026-08-06",
       "displayYear": "2026年",
       "displayDate": "8月6日",
@@ -948,7 +3278,7 @@
       ]
     },
     {
-      "id": 59,
+      "id": 201,
       "date": "2026-08-07",
       "displayYear": "2026年",
       "displayDate": "8月7日",
@@ -957,12 +3287,20 @@
       "events": [
         {
           "cat": "event",
-          "text": "服务器三周年庆典，各部欣赏了烟花，并举办找宝藏大赛，海蜇摘得桂冠。"
+          "text": "服务器三周年庆典，各部欣赏了烟花，并举办找宝藏大赛，xyb 摘得桂冠。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-08-07-anniv3-fireworks.jpg",
+          "caption": "服务器三周年庆典烟花留念",
+          "width": 1472,
+          "height": 789
         }
       ]
     },
     {
-      "id": 60,
+      "id": 202,
       "date": "2026-08-09",
       "displayYear": "2026年",
       "displayDate": "8月9日",
@@ -975,7 +3313,7 @@
       ]
     },
     {
-      "id": 61,
+      "id": 203,
       "date": "2026-08-13",
       "displayYear": "2026年",
       "displayDate": "8月13日",
@@ -984,11 +3322,15 @@
         {
           "cat": "build",
           "text": "lxy 设计并于 ojolm 起建瞭望塔；1c39f49769 于晨曦酒庄区开建 warm 信标塔。"
+        },
+        {
+          "cat": "transport",
+          "text": "1c39f49769 经 xyb 同意拆除 5 号线合欢村至金沙滩段（计划改道，目前尚未重建）。"
         }
       ]
     },
     {
-      "id": 62,
+      "id": 204,
       "date": "2026-08-14",
       "displayYear": "2026年",
       "displayDate": "8月14日",
@@ -996,7 +3338,7 @@
       "events": [
         {
           "cat": "build",
-          "text": "1c39f49769 完成建设 warm 信标塔；lxy 完成建设瞭望塔。"
+          "text": "1c39f49769 完成建设 warm 信标塔。"
         },
         {
           "cat": "industry",
@@ -1005,7 +3347,28 @@
       ]
     },
     {
-      "id": 63,
+      "id": 205,
+      "date": "2026-08-15",
+      "displayYear": "2026年",
+      "displayDate": "8月15日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 完成建设 ojolm 瞭望塔（含电梯、观光平台与直通樱花庄园湖面的木栈道）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-08-15-ojolm-tower.jpg",
+          "caption": "ojolm 瞭望塔竣工实景",
+          "width": 1472,
+          "height": 801
+        }
+      ]
+    },
+    {
+      "id": 206,
       "date": "2026-08-16",
       "displayYear": "2026年",
       "displayDate": "8月16日",
@@ -1018,7 +3381,7 @@
       ]
     },
     {
-      "id": 64,
+      "id": 207,
       "date": "2026-08-18",
       "displayYear": "2026年",
       "displayDate": "8月18日",
@@ -1031,7 +3394,7 @@
       ]
     },
     {
-      "id": 65,
+      "id": 208,
       "date": "2026-08-19",
       "displayYear": "2026年",
       "displayDate": "8月19日",
@@ -1044,7 +3407,7 @@
       ]
     },
     {
-      "id": 66,
+      "id": 209,
       "date": "2026-08-20",
       "displayYear": "2026年",
       "displayDate": "8月20日",
@@ -1057,7 +3420,7 @@
       ]
     },
     {
-      "id": 67,
+      "id": 210,
       "date": "2026-08-22",
       "displayYear": "2026年",
       "displayDate": "8月22日",
@@ -1070,7 +3433,7 @@
       ]
     },
     {
-      "id": 68,
+      "id": 211,
       "date": "2026-08-23",
       "displayYear": "2026年",
       "displayDate": "8月23日",
@@ -1083,7 +3446,7 @@
       ]
     },
     {
-      "id": 69,
+      "id": 212,
       "date": "2026-08-24",
       "displayYear": "2026年",
       "displayDate": "8月24日",
@@ -1096,7 +3459,7 @@
       ]
     },
     {
-      "id": 70,
+      "id": 213,
       "date": "2026-08-25",
       "displayYear": "2026年",
       "displayDate": "8月25日",
@@ -1109,7 +3472,7 @@
       ]
     },
     {
-      "id": 71,
+      "id": 214,
       "date": "2026-08-26",
       "displayYear": "2026年",
       "displayDate": "8月26日",
@@ -1122,20 +3485,20 @@
       ]
     },
     {
-      "id": 72,
-      "date": "2026-08-29",
+      "id": 215,
+      "date": "2026-08-28",
       "displayYear": "2026年",
-      "displayDate": "8月29日",
+      "displayDate": "8月28日",
       "era": "era-4",
       "events": [
         {
-          "cat": "build",
-          "text": "lxy 开始建设微软广场。"
+          "cat": "event",
+          "text": "服务器游戏内累计运行天数突破 55,555 天。"
         }
       ]
     },
     {
-      "id": 73,
+      "id": 216,
       "date": "2026-08-30",
       "displayYear": "2026年",
       "displayDate": "8月30日",
@@ -1144,11 +3507,15 @@
         {
           "cat": "build",
           "text": "1c39f49769 完成建设盘龙哨塔。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 正式开始建设微软广场（市集广场）。"
         }
       ]
     },
     {
-      "id": 74,
+      "id": 217,
       "date": "2026-09-06",
       "displayYear": "2026年",
       "displayDate": "9月6日",
@@ -1156,12 +3523,12 @@
       "events": [
         {
           "cat": "build",
-          "text": "1c39f49769 修建承影塔。"
+          "text": "1c39f49769 修建地标高塔（后于 10 月 23 日定名为承影塔）。"
         }
       ]
     },
     {
-      "id": 75,
+      "id": 218,
       "date": "2026-10-01",
       "displayYear": "2026年",
       "displayDate": "10月1日",
@@ -1170,20 +3537,20 @@
       "events": [
         {
           "cat": "event",
-          "text": "lxy 更新 MC 服务器版本。"
+          "text": "lxy 将 MC 服务器升级至基岩版 1.26.51.01。"
         },
         {
           "cat": "build",
-          "text": "拆卸全图部分地区地图画。"
+          "text": "清理铁路展览馆全部地图画与烟花广场一半地图画，解决新版加载卡顿问题。"
         },
         {
           "cat": "transport",
-          "text": "修成光速船站地下部分。"
+          "text": "完成市集中心广场与光速船站地下层整修。"
         }
       ]
     },
     {
-      "id": 76,
+      "id": 219,
       "date": "2026-10-02",
       "displayYear": "2026年",
       "displayDate": "10月2日",
@@ -1191,12 +3558,33 @@
       "events": [
         {
           "cat": "build",
-          "text": "lxy 修成微软广场。"
+          "text": "lxy 修成微软广场（市集广场）。"
         }
       ]
     },
     {
-      "id": 77,
+      "id": 220,
+      "date": "2026-10-23",
+      "displayYear": "2026年",
+      "displayDate": "10月23日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 为 1c39f49769 建成的主城地标塔正式定名为“承影塔”。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-10-23-chengying-tower.jpg",
+          "caption": "承影塔定名实景",
+          "width": 1472,
+          "height": 857
+        }
+      ]
+    },
+    {
+      "id": 221,
       "date": "2026-10-24",
       "displayYear": "2026年",
       "displayDate": "10月24日",
@@ -1209,7 +3597,7 @@
       ]
     },
     {
-      "id": 78,
+      "id": 222,
       "date": "2026-11-01",
       "displayYear": "2026年",
       "displayDate": "11月1日",
@@ -1217,12 +3605,12 @@
       "events": [
         {
           "cat": "build",
-          "text": "1c39f49769 起建绯烟楼。"
+          "text": "1c39f49769 起建绯烟楼（中式塔楼，目前尚在施工中）。"
         }
       ]
     },
     {
-      "id": 79,
+      "id": 223,
       "date": "2026-11-02",
       "displayYear": "2026年",
       "displayDate": "11月2日",
@@ -1235,20 +3623,28 @@
       ]
     },
     {
-      "id": 80,
-      "date": "2026-11-03",
+      "id": 224,
+      "date": "2026-11-05",
       "displayYear": "2026年",
-      "displayDate": "11月3日",
+      "displayDate": "11月5日",
       "era": "era-5",
       "events": [
         {
           "cat": "build",
-          "text": "lxy 修成图书馆前的音乐盒装修。"
+          "text": "lxy 完成图书馆前市集音乐盒地下装修，并连通图书馆门口与市集南站地下通道。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-11-05-musicbox-under.jpg",
+          "caption": "市集音乐盒地下装修完工实景",
+          "width": 1472,
+          "height": 813
         }
       ]
     },
     {
-      "id": 81,
+      "id": 225,
       "date": "2026-11-11",
       "displayYear": "2026年",
       "displayDate": "11月11日",
@@ -1261,20 +3657,49 @@
       ]
     },
     {
-      "id": 82,
-      "date": "2026-11-15",
+      "id": 226,
+      "date": "2026-11-14",
       "displayYear": "2026年",
-      "displayDate": "11月15日",
+      "displayDate": "11月14日",
       "era": "era-5",
+      "milestone": true,
       "events": [
         {
-          "cat": "build",
-          "text": "icu 完工酒店。"
+          "cat": "event",
+          "text": "lxy 将服务器升级至基岩版 26.60.05，因新版网络协议与国内未备案域名信令拦截问题停用 ojolm.dog，改为裸 IP 111.228.37.161（默认端口 19132）直连。"
         }
       ]
     },
     {
-      "id": 83,
+      "id": 227,
+      "date": "2026-11-15",
+      "displayYear": "2026年",
+      "displayDate": "11月15日",
+      "era": "era-5",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "build",
+          "text": "icu 完工海滨酒店；lxy 完成市集西地形整理并跑通基岩版加载 Java 光影（11 月 16–17 日完成全服 10 个区 63 处建筑地标普查）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-11-15-java-shader-city.jpg",
+          "caption": "基岩版加载 Java 光影后的主城区实景",
+          "width": 1472,
+          "height": 916
+        },
+        {
+          "src": "images/history/2026-11-15-java-shader-market.jpg",
+          "caption": "基岩版加载 Java 光影后的市集区实景",
+          "width": 1197,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "id": 228,
       "date": "2026-11-19",
       "displayYear": "2026年",
       "displayDate": "11月19日",
@@ -1282,12 +3707,65 @@
       "events": [
         {
           "cat": "transport",
-          "text": "lxy 修成市集南道路系统。"
+          "text": "lxy 完成市集区铺路工程，随后转入分区杂化阶段。"
         }
       ]
     },
     {
-      "id": 84,
+      "id": 229,
+      "date": "2026-11-22",
+      "displayYear": "2026年",
+      "displayDate": "11月22日",
+      "era": "era-5",
+      "events": [
+        {
+          "cat": "transport",
+          "text": "1c39f49769 与 icu 清理 11 号线对应海域堆积的大量溺尸，彻底根治光速船卡顿问题。"
+        },
+        {
+          "cat": "build",
+          "text": "lxy 完工红石工坊装饰水池。"
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "date": "2026-11-29",
+      "displayYear": "2026年",
+      "displayDate": "11月29日",
+      "era": "era-5",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "lxy 上线新版高德式交互网页实时大地图（111.228.37.161:5110）。"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/history/2026-11-29-web-map-v2.jpg",
+          "caption": "新版高德式交互网页大地图截图",
+          "width": 687,
+          "height": 562
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "date": "2026-12-03",
+      "displayYear": "2026年",
+      "displayDate": "12月3日",
+      "era": "era-5",
+      "milestone": true,
+      "events": [
+        {
+          "cat": "event",
+          "text": "Yzw 综合官网（整合 MC 区与 PUBG 区）上线并绑定域名 ojolm.icu（12 月 4 日正式生效，12 月 5 日上线在线史记编年史、历史与新闻管理后台并发布新闻 #6）。"
+        }
+      ]
+    },
+    {
+      "id": 232,
       "date": "2026-12-05",
       "displayYear": "2026年",
       "displayDate": "12月5日",
@@ -1295,7 +3773,7 @@
       "events": [
         {
           "cat": "transport",
-          "text": "lxy开启晨曦酒庄区杂化工程"
+          "text": "lxy 开启晨曦酒庄区杂化工程。"
         }
       ]
     }

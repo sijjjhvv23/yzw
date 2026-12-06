@@ -28,11 +28,11 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | news-detail.html | 完成 | 新闻详情，内联 NEWS_DATA 兜底并自动读取 `data/mc-news.json` |
 | mc-admin.html | 完成 | MC 区统一管理后台（MC 各页顶栏右上角提供入口）：管理员密码登录，支持“新闻管理”与“历史编年史”双标签页，覆盖新闻排版与历史日期节点/时期/事件/附录图增删改、自动图片压缩、原版实时预览、GitHub API 在线直推与 JSON 导入导出 |
 | data/mc-news.json | 数据 | MC 区新闻统一数据源，供 news.html 与 news-detail.html 实时读取 |
-| data/mc-history.json | 数据 | MC 区历史编年史统一数据源，供 history.html 实时读取 |
+| data/mc-history.json | 数据 | MC 区历史编年史统一数据源（2023.08 — 2026.12 共 12 阶段 28 张附录图），供 history.html 实时读取 |
 | intro.html | 完成 | 介绍总览，6 张卡片链接到尚未创建的子页 |
 | map.html | 完成 | 地图室：实时地图区块 + 3 张导览图，各带"下载原图"按钮 |
 | faq.html | 完成 | 分类手风琴 FAQ（.faq-category > .faq-item，点击展开） |
-| history.html | 完成 | MC 历史编年史，内联 HISTORY_ENTRIES 兜底并自动读取 `data/mc-history.json`：5 阶段横幅 + 4 领域筛选 + 默认倒序时间线 + 史料附录图弹窗查看 |
+| history.html | 完成 | MC 历史编年史（2023.08 — 2026.12），内联 HISTORY_ENTRIES 兜底并自动读取 `data/mc-history.json`：12 阶段横幅 + 4 领域筛选 + 默认倒序时间线 + 28 张史料附录图弹窗查看 |
 | gallery.html | 占位符 | 仅"此页面尚未完成"，待建 |
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
 | docs/news1.md ~ news6.md | 源稿 | 已发布新闻的原始 markdown |
