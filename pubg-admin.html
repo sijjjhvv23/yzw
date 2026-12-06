@@ -2325,6 +2325,70 @@
             }
         });
 
+        const lastPublishedShaMap = new Map();
+
+        async function publishFileToGitHub(cfg, filePath, jsonContent, commitMsg) {
+            const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${filePath}`;
+            const cacheKey = `${cfg.repo}/${cfg.branch}/${filePath}`;
+            const readHeaders = {
+                Authorization: 'Bearer ' + cfg.token,
+                Accept: 'application/vnd.github+json'
+            };
+            const writeHeaders = {
+                Authorization: 'Bearer ' + cfg.token,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            let lastFailedSha = '';
+            for (let attempt = 0; attempt < 3; attempt++) {
+                let sha = undefined;
+                const getUrl = `${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&_ts=${Date.now()}_${attempt}`;
+                const getRes = await fetch(getUrl, { headers: readHeaders });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                } else if (getRes.status !== 404) {
+                    throw new Error(`读取原文件失败（HTTP ${getRes.status}）`);
+                }
+
+                const knownSha = lastPublishedShaMap.get(cacheKey);
+                if (attempt > 0 && lastFailedSha && sha === lastFailedSha && knownSha && knownSha !== lastFailedSha) {
+                    sha = knownSha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: writeHeaders,
+                    body: JSON.stringify({
+                        message: commitMsg,
+                        content: utf8ToBase64(jsonContent),
+                        branch: cfg.branch,
+                        sha
+                    })
+                });
+                if (putRes.ok) {
+                    const result = await putRes.json();
+                    if (result.content && result.content.sha) {
+                        lastPublishedShaMap.set(cacheKey, result.content.sha);
+                    }
+                    return result.commit && result.commit.html_url ? result.commit.html_url : '';
+                }
+
+                const errBody = await putRes.json().catch(() => ({}));
+                if (putRes.status === 409 && attempt < 2) {
+                    lastFailedSha = sha || '';
+                    await new Promise(resolve => setTimeout(resolve, 450));
+                    continue;
+                }
+                if (putRes.status === 409) {
+                    throw new Error(`远端 ${filePath} 刚被更新导致版本冲突，请先点击“导出 JSON”备份或刷新页面后重试（${errBody.message || 'HTTP 409'}）`);
+                }
+                throw new Error(errBody.message || ('HTTP ' + putRes.status));
+            }
+            return '';
+        }
+
         document.getElementById('btnPublish').addEventListener('click', async () => {
             const cfg = getGhConfig();
             if (!cfg.repo || !cfg.token) {
@@ -2336,38 +2400,10 @@
             btn.disabled = true;
             btn.textContent = '正在保存...';
             try {
-                const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
-                const headers = {
-                    Authorization: 'Bearer ' + cfg.token,
-                    Accept: 'application/vnd.github+json',
-                    'Content-Type': 'application/json'
-                };
-                let sha = undefined;
-                const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers });
-                if (getRes.ok) {
-                    const existing = await getRes.json();
-                    sha = existing.sha;
-                } else if (getRes.status !== 404) {
-                    throw new Error('读取原文件失败（HTTP ' + getRes.status + '）');
-                }
-                const putRes = await fetch(apiUrl, {
-                    method: 'PUT',
-                    headers,
-                    body: JSON.stringify({
-                        message: 'Update PUBG data via admin console (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')',
-                        content: utf8ToBase64(buildOutputJSON()),
-                        branch: cfg.branch,
-                        sha
-                    })
-                });
-                if (!putRes.ok) {
-                    const errBody = await putRes.json().catch(() => ({}));
-                    throw new Error(errBody.message || ('HTTP ' + putRes.status));
-                }
-                const result = await putRes.json();
+                const commitMsg = 'Update PUBG data via admin console (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')';
+                const commitUrl = await publishFileToGitHub(cfg, cfg.path || 'data/pubg-data.json', buildOutputJSON(), commitMsg);
                 localStorage.removeItem(DRAFT_KEY);
                 setDirty(false);
-                const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : '';
                 showToast(
                     '已成功保存到服务器！GitHub Pages 通常在 1 分钟内生效。' +
                     (commitUrl ? ` <a href="${escapeHTML(commitUrl)}" target="_blank" rel="noopener noreferrer">查看提交记录</a>` : '')

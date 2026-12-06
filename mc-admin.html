@@ -4027,37 +4027,68 @@
             return cfg;
         }
 
+        const lastPublishedShaMap = new Map();
+
         async function publishFileToGitHub(cfg, filePath, jsonContent, commitMsg) {
             const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${filePath}`;
-            const headers = {
+            const cacheKey = `${cfg.repo}/${cfg.branch}/${filePath}`;
+            const readHeaders = {
+                Authorization: 'Bearer ' + cfg.token,
+                Accept: 'application/vnd.github+json'
+            };
+            const writeHeaders = {
                 Authorization: 'Bearer ' + cfg.token,
                 Accept: 'application/vnd.github+json',
                 'Content-Type': 'application/json'
             };
-            let sha = undefined;
-            const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers });
-            if (getRes.ok) {
-                const existing = await getRes.json();
-                sha = existing.sha;
-            } else if (getRes.status !== 404) {
-                throw new Error(`读取远端 ${filePath} 失败（HTTP ${getRes.status}）`);
-            }
-            const putRes = await fetch(apiUrl, {
-                method: 'PUT',
-                headers,
-                body: JSON.stringify({
-                    message: commitMsg,
-                    content: utf8ToBase64(jsonContent),
-                    branch: cfg.branch,
-                    sha
-                })
-            });
-            if (!putRes.ok) {
+
+            let lastFailedSha = '';
+            for (let attempt = 0; attempt < 3; attempt++) {
+                let sha = undefined;
+                const getUrl = `${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&_ts=${Date.now()}_${attempt}`;
+                const getRes = await fetch(getUrl, { headers: readHeaders });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                } else if (getRes.status !== 404) {
+                    throw new Error(`读取远端 ${filePath} 失败（HTTP ${getRes.status}）`);
+                }
+
+                const knownSha = lastPublishedShaMap.get(cacheKey);
+                if (attempt > 0 && lastFailedSha && sha === lastFailedSha && knownSha && knownSha !== lastFailedSha) {
+                    sha = knownSha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: writeHeaders,
+                    body: JSON.stringify({
+                        message: commitMsg,
+                        content: utf8ToBase64(jsonContent),
+                        branch: cfg.branch,
+                        sha
+                    })
+                });
+                if (putRes.ok) {
+                    const result = await putRes.json();
+                    if (result.content && result.content.sha) {
+                        lastPublishedShaMap.set(cacheKey, result.content.sha);
+                    }
+                    return result.commit && result.commit.html_url ? result.commit.html_url : '';
+                }
+
                 const errBody = await putRes.json().catch(() => ({}));
+                if (putRes.status === 409 && attempt < 2) {
+                    lastFailedSha = sha || '';
+                    await new Promise(resolve => setTimeout(resolve, 450));
+                    continue;
+                }
+                if (putRes.status === 409) {
+                    throw new Error(`远端 ${filePath} 刚被更新导致版本冲突，请先点击“导出 JSON”备份或刷新页面后重试（${errBody.message || 'HTTP 409'}）`);
+                }
                 throw new Error(errBody.message || ('HTTP ' + putRes.status));
             }
-            const result = await putRes.json();
-            return result.commit && result.commit.html_url ? result.commit.html_url : '';
+            return '';
         }
 
         function utf8ToBase64(str) {
