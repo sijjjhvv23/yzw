@@ -37,6 +37,7 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
 | docs/news1.md ~ news6.md | 源稿 | 已发布新闻的原始 markdown |
 | tools/publish.cmd / .ps1 | 工具 | 一键安全发布脚本（保护 GitHub 上的在线 `data/pubg-data.json`、`data/mc-news.json` 与 `data/mc-history.json` 不被本地覆盖） |
+| tools/sync-history.cmd / .ps1 | 工具 | 一键从线上服务器（GitHub 远端优先、HTTPS 兜底）拉取最新 `data/mc-history.json` 及缺失史料图到本地（含本地改动备份保护，可选 `-SyncHtml` 同步 `history.html` 内联数据） |
 | images/ | 资源 | icons/ intro/ maps/ news/ history/ pubg/ 六个子目录 |
 
 **死链**：intro.html 及所有 MC 页面导航下拉菜单指向的 intro-industry.html、intro-build.html、intro-transport.html、intro-region.html、intro-plugin.html、intro-culture.html 六个文件**尚未创建**。
