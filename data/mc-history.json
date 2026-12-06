@@ -3,64 +3,24 @@
   "updatedAt": "2026-12-06",
   "eras": [
     {
-      "id": "era-5",
-      "span": "2026.09 — 2026.12",
-      "title": "地标落成与细节完善期"
-    },
-    {
       "id": "era-4",
-      "span": "2026.08",
-      "title": "三周年暑期建设高潮期"
+      "span": "2026.03 — 现在",
+      "title": "统筹规划 · 十区都会"
     },
     {
       "id": "era-3",
-      "span": "2026.06 — 2026.07",
-      "title": "大信标时代与城区焕新期"
+      "span": "2025.06 — 2026.02",
+      "title": "光速通途 · 巨构崛起"
     },
     {
       "id": "era-2",
-      "span": "2026.03 — 2026.05",
-      "title": "五周计划与交通革新期"
+      "span": "2024.10 — 2025.05",
+      "title": "社群复兴 · 工业腾飞"
     },
     {
       "id": "era-1",
-      "span": "2025.12 — 2026.02",
-      "title": "樱花庄园与工业奠基期"
-    },
-    {
-      "id": "era-2025-4",
-      "span": "2025.09 — 2025.11",
-      "title": "本地 NAS 迁服与年末复苏期"
-    },
-    {
-      "id": "era-2025-3",
-      "span": "2025.07 — 2025.08",
-      "title": "两周年庆典、光速船与插件服高潮期"
-    },
-    {
-      "id": "era-2025-2",
-      "span": "2025.04 — 2025.06",
-      "title": "回暖重建、火灾事故与乐魂潜影期"
-    },
-    {
-      "id": "era-2025-1",
-      "span": "2025.01 — 2025.03",
-      "title": "西港新城启动与第三次工业革命期"
-    },
-    {
-      "id": "era-2024-2",
-      "span": "2024.07 — 2024.12",
-      "title": "研制丸定名、MMGA 复兴与满员跨年期"
-    },
-    {
-      "id": "era-2024-1",
-      "span": "2024.01 — 2024.06",
-      "title": "二次工业革命、晨曦酒庄与社群合并期"
-    },
-    {
-      "id": "era-2023",
-      "span": "2023.08 — 2023.12",
-      "title": "创世建档、早期路网与工业启蒙期"
+      "span": "2023.08 — 2024.08",
+      "title": "创世开疆 · 路网初成"
     }
   ],
   "entries": [
@@ -69,7 +29,7 @@
       "date": "2023-08-06",
       "displayYear": "2023年",
       "displayDate": "8月6日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -83,7 +43,7 @@
       "date": "2023-08-08",
       "displayYear": "2023年",
       "displayDate": "8月8日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -97,7 +57,7 @@
       "date": "2023-08-10",
       "displayYear": "2023年",
       "displayDate": "8月10日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -111,7 +71,7 @@
       "date": "2023-08-13",
       "displayYear": "2023年",
       "displayDate": "8月13日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -125,7 +85,7 @@
       "date": "2023-08-14",
       "displayYear": "2023年",
       "displayDate": "8月14日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -143,7 +103,7 @@
       "date": "2023-08-15",
       "displayYear": "2023年",
       "displayDate": "8月15日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "industry",
@@ -156,7 +116,7 @@
       "date": "2023-08-21",
       "displayYear": "2023年",
       "displayDate": "8月21日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -170,7 +130,7 @@
       "date": "2023-09-15",
       "displayYear": "2023年",
       "displayDate": "9月—10月中旬",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -188,7 +148,7 @@
       "date": "2023-10-24",
       "displayYear": "2023年",
       "displayDate": "10月24日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -201,7 +161,7 @@
       "date": "2023-10-27",
       "displayYear": "2023年",
       "displayDate": "10月27日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -219,7 +179,7 @@
       "date": "2023-10-28",
       "displayYear": "2023年",
       "displayDate": "10月28日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -232,7 +192,7 @@
       "date": "2023-10-29",
       "displayYear": "2023年",
       "displayDate": "10月29日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -246,7 +206,7 @@
       "date": "2023-11-05",
       "displayYear": "2023年",
       "displayDate": "11月5日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "build",
@@ -259,7 +219,7 @@
       "date": "2023-11-12",
       "displayYear": "2023年",
       "displayDate": "11月12日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -277,7 +237,7 @@
       "date": "2023-11-18",
       "displayYear": "2023年",
       "displayDate": "11月18日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -295,7 +255,7 @@
       "date": "2023-11-19",
       "displayYear": "2023年",
       "displayDate": "11月19日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -309,7 +269,7 @@
       "date": "2023-11-23",
       "displayYear": "2023年",
       "displayDate": "11月23日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -322,7 +282,7 @@
       "date": "2023-11-25",
       "displayYear": "2023年",
       "displayDate": "11月25日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -335,7 +295,7 @@
       "date": "2023-12-02",
       "displayYear": "2023年",
       "displayDate": "12月2日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -356,7 +316,7 @@
       "date": "2023-12-03",
       "displayYear": "2023年",
       "displayDate": "12月3日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -369,7 +329,7 @@
       "date": "2023-12-09",
       "displayYear": "2023年",
       "displayDate": "12月9日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -387,7 +347,7 @@
       "date": "2023-12-10",
       "displayYear": "2023年",
       "displayDate": "12月10日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -400,7 +360,7 @@
       "date": "2023-12-14",
       "displayYear": "2023年",
       "displayDate": "12月14日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -418,7 +378,7 @@
       "date": "2023-12-16",
       "displayYear": "2023年",
       "displayDate": "12月16日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -436,7 +396,7 @@
       "date": "2023-12-17",
       "displayYear": "2023年",
       "displayDate": "12月17日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "event",
@@ -457,7 +417,7 @@
       "date": "2023-12-22",
       "displayYear": "2023年",
       "displayDate": "12月22日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -471,7 +431,7 @@
       "date": "2023-12-23",
       "displayYear": "2023年",
       "displayDate": "12月23日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -489,7 +449,7 @@
       "date": "2023-12-24",
       "displayYear": "2023年",
       "displayDate": "12月24日",
-      "era": "era-2023",
+      "era": "era-1",
       "events": [
         {
           "cat": "event",
@@ -502,7 +462,7 @@
       "date": "2023-12-30",
       "displayYear": "2023年",
       "displayDate": "12月30日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -516,7 +476,7 @@
       "date": "2023-12-31",
       "displayYear": "2023年",
       "displayDate": "12月31日",
-      "era": "era-2023",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -534,7 +494,7 @@
       "date": "2024-01-01",
       "displayYear": "2024年",
       "displayDate": "1月1日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -552,7 +512,7 @@
       "date": "2024-01-03",
       "displayYear": "2024年",
       "displayDate": "1月3日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "events": [
         {
           "cat": "event",
@@ -565,7 +525,7 @@
       "date": "2024-01-06",
       "displayYear": "2024年",
       "displayDate": "1月6日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -583,7 +543,7 @@
       "date": "2024-01-07",
       "displayYear": "2024年",
       "displayDate": "1月7日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -601,7 +561,7 @@
       "date": "2024-01-25",
       "displayYear": "2024年",
       "displayDate": "1月25日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -615,7 +575,7 @@
       "date": "2024-02-02",
       "displayYear": "2024年",
       "displayDate": "2月2日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -633,7 +593,7 @@
       "date": "2024-02-06",
       "displayYear": "2024年",
       "displayDate": "2月6日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "events": [
         {
           "cat": "build",
@@ -646,7 +606,7 @@
       "date": "2024-02-21",
       "displayYear": "2024年",
       "displayDate": "2月21日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -660,7 +620,7 @@
       "date": "2024-05-03",
       "displayYear": "2024年",
       "displayDate": "5月3日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "events": [
         {
           "cat": "event",
@@ -673,7 +633,7 @@
       "date": "2024-05-12",
       "displayYear": "2024年",
       "displayDate": "5月12日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -687,7 +647,7 @@
       "date": "2024-05-26",
       "displayYear": "2024年",
       "displayDate": "5月26日",
-      "era": "era-2024-1",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -701,7 +661,7 @@
       "date": "2024-07-28",
       "displayYear": "2024年",
       "displayDate": "7月28日",
-      "era": "era-2024-2",
+      "era": "era-1",
       "events": [
         {
           "cat": "transport",
@@ -714,7 +674,7 @@
       "date": "2024-08-08",
       "displayYear": "2024年",
       "displayDate": "8月8日",
-      "era": "era-2024-2",
+      "era": "era-1",
       "milestone": true,
       "events": [
         {
@@ -728,7 +688,7 @@
       "date": "2024-10-05",
       "displayYear": "2024年",
       "displayDate": "10月5日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -742,7 +702,7 @@
       "date": "2024-10-27",
       "displayYear": "2024年",
       "displayDate": "10月27日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "event",
@@ -755,7 +715,7 @@
       "date": "2024-11-15",
       "displayYear": "2024年",
       "displayDate": "11月15日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "event",
@@ -768,7 +728,7 @@
       "date": "2024-11-17",
       "displayYear": "2024年",
       "displayDate": "11月17日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -794,7 +754,7 @@
       "date": "2024-11-21",
       "displayYear": "2024年",
       "displayDate": "11月21日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -808,7 +768,7 @@
       "date": "2024-11-23",
       "displayYear": "2024年",
       "displayDate": "11月23日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -822,7 +782,7 @@
       "date": "2024-11-24",
       "displayYear": "2024年",
       "displayDate": "11月24日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "industry",
@@ -839,7 +799,7 @@
       "date": "2024-11-26",
       "displayYear": "2024年",
       "displayDate": "11月26日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -856,7 +816,7 @@
       "date": "2024-12-01",
       "displayYear": "2024年",
       "displayDate": "12月1日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -878,7 +838,7 @@
       "date": "2024-12-05",
       "displayYear": "2024年",
       "displayDate": "12月5日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -891,7 +851,7 @@
       "date": "2024-12-06",
       "displayYear": "2024年",
       "displayDate": "12月6日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -904,7 +864,7 @@
       "date": "2024-12-08",
       "displayYear": "2024年",
       "displayDate": "12月8日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -918,7 +878,7 @@
       "date": "2024-12-15",
       "displayYear": "2024年",
       "displayDate": "12月15日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -932,7 +892,7 @@
       "date": "2024-12-16",
       "displayYear": "2024年",
       "displayDate": "12月16日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -946,7 +906,7 @@
       "date": "2024-12-18",
       "displayYear": "2024年",
       "displayDate": "12月18日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -959,7 +919,7 @@
       "date": "2024-12-22",
       "displayYear": "2024年",
       "displayDate": "12月22日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -977,7 +937,7 @@
       "date": "2024-12-29",
       "displayYear": "2024年",
       "displayDate": "12月29日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -990,7 +950,7 @@
       "date": "2024-12-31",
       "displayYear": "2024年",
       "displayDate": "12月31日",
-      "era": "era-2024-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1004,7 +964,7 @@
       "date": "2025-01-04",
       "displayYear": "2025年",
       "displayDate": "1月4日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "events": [
         {
           "cat": "event",
@@ -1017,7 +977,7 @@
       "date": "2025-01-11",
       "displayYear": "2025年",
       "displayDate": "1月11日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1031,7 +991,7 @@
       "date": "2025-01-25",
       "displayYear": "2025年",
       "displayDate": "1月25日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "events": [
         {
           "cat": "transport",
@@ -1044,7 +1004,7 @@
       "date": "2025-01-27",
       "displayYear": "2025年",
       "displayDate": "1月27日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1062,7 +1022,7 @@
       "date": "2025-01-31",
       "displayYear": "2025年",
       "displayDate": "1月31日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1080,7 +1040,7 @@
       "date": "2025-02-01",
       "displayYear": "2025年",
       "displayDate": "2月1日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1098,7 +1058,7 @@
       "date": "2025-02-04",
       "displayYear": "2025年",
       "displayDate": "2月4日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1112,7 +1072,7 @@
       "date": "2025-02-05",
       "displayYear": "2025年",
       "displayDate": "2月5日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1126,7 +1086,7 @@
       "date": "2025-02-09",
       "displayYear": "2025年",
       "displayDate": "2月9日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -1139,7 +1099,7 @@
       "date": "2025-02-11",
       "displayYear": "2025年",
       "displayDate": "2月11日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1153,7 +1113,7 @@
       "date": "2025-02-13",
       "displayYear": "2025年",
       "displayDate": "2月13日",
-      "era": "era-2025-1",
+      "era": "era-2",
       "events": [
         {
           "cat": "event",
@@ -1166,7 +1126,7 @@
       "date": "2025-04-20",
       "displayYear": "2025年",
       "displayDate": "4月20日",
-      "era": "era-2025-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1192,7 +1152,7 @@
       "date": "2025-04-26",
       "displayYear": "2025年",
       "displayDate": "4月26日",
-      "era": "era-2025-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1218,7 +1178,7 @@
       "date": "2025-05-02",
       "displayYear": "2025年",
       "displayDate": "5月2日",
-      "era": "era-2025-2",
+      "era": "era-2",
       "milestone": true,
       "events": [
         {
@@ -1244,7 +1204,7 @@
       "date": "2025-05-10",
       "displayYear": "2025年",
       "displayDate": "5月10日",
-      "era": "era-2025-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "event",
@@ -1257,7 +1217,7 @@
       "date": "2025-05-17",
       "displayYear": "2025年",
       "displayDate": "5月17日",
-      "era": "era-2025-2",
+      "era": "era-2",
       "events": [
         {
           "cat": "build",
@@ -1270,7 +1230,7 @@
       "date": "2025-06-01",
       "displayYear": "2025年",
       "displayDate": "6月1日",
-      "era": "era-2025-2",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1283,7 +1243,7 @@
       "date": "2025-06-08",
       "displayYear": "2025年",
       "displayDate": "6月8日",
-      "era": "era-2025-2",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1297,7 +1257,7 @@
       "date": "2025-06-22",
       "displayYear": "2025年",
       "displayDate": "6月22日",
-      "era": "era-2025-2",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1311,7 +1271,7 @@
       "date": "2025-06-29",
       "displayYear": "2025年",
       "displayDate": "6月29日",
-      "era": "era-2025-2",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1333,7 +1293,7 @@
       "date": "2025-08-01",
       "displayYear": "2025年",
       "displayDate": "8月1日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1351,7 +1311,7 @@
       "date": "2025-08-06",
       "displayYear": "2025年",
       "displayDate": "8月6日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1377,7 +1337,7 @@
       "date": "2025-08-07",
       "displayYear": "2025年",
       "displayDate": "8月7日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1394,7 +1354,7 @@
       "date": "2025-08-08",
       "displayYear": "2025年",
       "displayDate": "8月8日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1432,7 +1392,7 @@
       "date": "2025-08-10",
       "displayYear": "2025年",
       "displayDate": "8月10日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1454,7 +1414,7 @@
       "date": "2025-08-11",
       "displayYear": "2025年",
       "displayDate": "8月11日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1468,7 +1428,7 @@
       "date": "2025-08-13",
       "displayYear": "2025年",
       "displayDate": "8月13日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1482,7 +1442,7 @@
       "date": "2025-08-16",
       "displayYear": "2025年",
       "displayDate": "8月16日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1496,7 +1456,7 @@
       "date": "2025-08-17",
       "displayYear": "2025年",
       "displayDate": "8月17日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1526,7 +1486,7 @@
       "date": "2025-08-21",
       "displayYear": "2025年",
       "displayDate": "8月21日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1540,7 +1500,7 @@
       "date": "2025-08-22",
       "displayYear": "2025年",
       "displayDate": "8月22日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -1561,7 +1521,7 @@
       "date": "2025-08-23",
       "displayYear": "2025年",
       "displayDate": "8月23日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1575,7 +1535,7 @@
       "date": "2025-08-26",
       "displayYear": "2025年",
       "displayDate": "8月26日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1589,7 +1549,7 @@
       "date": "2025-08-29",
       "displayYear": "2025年",
       "displayDate": "8月29日",
-      "era": "era-2025-3",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1602,7 +1562,7 @@
       "date": "2025-09-03",
       "displayYear": "2025年",
       "displayDate": "9月3日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1615,7 +1575,7 @@
       "date": "2025-09-07",
       "displayYear": "2025年",
       "displayDate": "9月7日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1633,7 +1593,7 @@
       "date": "2025-09-09",
       "displayYear": "2025年",
       "displayDate": "9月9日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "events": [
         {
           "cat": "event",
@@ -1646,7 +1606,7 @@
       "date": "2025-09-19",
       "displayYear": "2025年",
       "displayDate": "9月19日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -1663,7 +1623,7 @@
       "date": "2025-09-20",
       "displayYear": "2025年",
       "displayDate": "9月20日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1677,7 +1637,7 @@
       "date": "2025-11-23",
       "displayYear": "2025年",
       "displayDate": "11月23日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "events": [
         {
           "cat": "event",
@@ -1690,7 +1650,7 @@
       "date": "2025-11-29",
       "displayYear": "2025年",
       "displayDate": "11月29日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -1707,7 +1667,7 @@
       "date": "2025-11-30",
       "displayYear": "2025年",
       "displayDate": "11月30日",
-      "era": "era-2025-4",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1733,7 +1693,7 @@
       "date": "2025-12-14",
       "displayYear": "2025年",
       "displayDate": "12月14日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1751,7 +1711,7 @@
       "date": "2025-12-15",
       "displayYear": "2025年",
       "displayDate": "12月中旬",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1773,7 +1733,7 @@
       "date": "2025-12-20",
       "displayYear": "2025年",
       "displayDate": "12月20日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "transport",
@@ -1790,7 +1750,7 @@
       "date": "2025-12-21",
       "displayYear": "2025年",
       "displayDate": "12月21日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1816,7 +1776,7 @@
       "date": "2025-12-22",
       "displayYear": "2025年",
       "displayDate": "12月22日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1829,7 +1789,7 @@
       "date": "2025-12-31",
       "displayYear": "2025年",
       "displayDate": "12月31日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1843,7 +1803,7 @@
       "date": "2026-01-01",
       "displayYear": "2026年",
       "displayDate": "1月元旦",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1872,7 +1832,7 @@
       "date": "2026-01-14",
       "displayYear": "2026年",
       "displayDate": "1月14日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1886,7 +1846,7 @@
       "date": "2026-01-18",
       "displayYear": "2026年",
       "displayDate": "1月18日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -1899,7 +1859,7 @@
       "date": "2026-01-19",
       "displayYear": "2026年",
       "displayDate": "1月19日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -1920,7 +1880,7 @@
       "date": "2026-01-20",
       "displayYear": "2026年",
       "displayDate": "1月20日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1937,7 +1897,7 @@
       "date": "2026-01-22",
       "displayYear": "2026年",
       "displayDate": "1月22日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -1951,7 +1911,7 @@
       "date": "2026-01-23",
       "displayYear": "2026年",
       "displayDate": "1月23日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "transport",
@@ -1980,7 +1940,7 @@
       "date": "2026-01-24",
       "displayYear": "2026年",
       "displayDate": "1月24日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -1997,7 +1957,7 @@
       "date": "2026-01-25",
       "displayYear": "2026年",
       "displayDate": "1月25日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -2010,7 +1970,7 @@
       "date": "2026-01-26",
       "displayYear": "2026年",
       "displayDate": "1月26日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -2020,6 +1980,10 @@
         {
           "cat": "transport",
           "text": "xyb 建设市集南光速船站。"
+        },
+        {
+          "cat": "event",
+          "text": "服务器迁至京东云服务器，借助 Windows Server 环境直接运行 LeviLamina 插件服务端。"
         }
       ]
     },
@@ -2028,7 +1992,7 @@
       "date": "2026-01-27",
       "displayYear": "2026年",
       "displayDate": "1月27日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -2041,7 +2005,7 @@
       "date": "2026-01-28",
       "displayYear": "2026年",
       "displayDate": "1月28日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "transport",
@@ -2058,7 +2022,7 @@
       "date": "2026-01-29",
       "displayYear": "2026年",
       "displayDate": "1月29日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -2071,7 +2035,7 @@
       "date": "2026-01-30",
       "displayYear": "2026年",
       "displayDate": "1月30日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -2088,7 +2052,7 @@
       "date": "2026-01-31",
       "displayYear": "2026年",
       "displayDate": "1月31日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -2101,7 +2065,7 @@
       "date": "2026-02-01",
       "displayYear": "2026年",
       "displayDate": "2月1日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -2118,7 +2082,7 @@
       "date": "2026-02-06",
       "displayYear": "2026年",
       "displayDate": "2月6日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -2131,7 +2095,7 @@
       "date": "2026-02-07",
       "displayYear": "2026年",
       "displayDate": "2月7日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -2144,7 +2108,7 @@
       "date": "2026-02-08",
       "displayYear": "2026年",
       "displayDate": "2月8日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -2166,7 +2130,7 @@
       "date": "2026-02-09",
       "displayYear": "2026年",
       "displayDate": "2月9日前后",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -2179,7 +2143,7 @@
       "date": "2026-02-16",
       "displayYear": "2026年",
       "displayDate": "2月16日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -2197,7 +2161,7 @@
       "date": "2026-02-18",
       "displayYear": "2026年",
       "displayDate": "2月18日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "build",
@@ -2210,7 +2174,7 @@
       "date": "2026-02-19",
       "displayYear": "2026年",
       "displayDate": "2月19日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -2227,7 +2191,7 @@
       "date": "2026-02-20",
       "displayYear": "2026年",
       "displayDate": "2月20日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -2253,7 +2217,7 @@
       "date": "2026-02-21",
       "displayYear": "2026年",
       "displayDate": "2月21日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -2271,7 +2235,7 @@
       "date": "2026-02-22",
       "displayYear": "2026年",
       "displayDate": "2月22日",
-      "era": "era-1",
+      "era": "era-3",
       "milestone": true,
       "events": [
         {
@@ -2285,7 +2249,7 @@
       "date": "2026-02-23",
       "displayYear": "2026年",
       "displayDate": "2月23日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "industry",
@@ -2302,7 +2266,7 @@
       "date": "2026-02-25",
       "displayYear": "2026年",
       "displayDate": "2月25日",
-      "era": "era-1",
+      "era": "era-3",
       "events": [
         {
           "cat": "transport",
@@ -2323,7 +2287,7 @@
       "date": "2026-03-02",
       "displayYear": "2026年",
       "displayDate": "3月2日",
-      "era": "era-2",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2345,7 +2309,7 @@
       "date": "2026-03-08",
       "displayYear": "2026年",
       "displayDate": "3月8日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "industry",
@@ -2358,7 +2322,7 @@
       "date": "2026-03-15",
       "displayYear": "2026年",
       "displayDate": "3月15日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2375,7 +2339,7 @@
       "date": "2026-03-20",
       "displayYear": "2026年",
       "displayDate": "3月20日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2388,7 +2352,7 @@
       "date": "2026-03-25",
       "displayYear": "2026年",
       "displayDate": "3月25日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2401,7 +2365,7 @@
       "date": "2026-03-26",
       "displayYear": "2026年",
       "displayDate": "3月26日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2414,7 +2378,7 @@
       "date": "2026-04-12",
       "displayYear": "2026年",
       "displayDate": "4月12日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2431,7 +2395,7 @@
       "date": "2026-04-19",
       "displayYear": "2026年",
       "displayDate": "4月19日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2452,7 +2416,7 @@
       "date": "2026-04-25",
       "displayYear": "2026年",
       "displayDate": "4月25日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "industry",
@@ -2465,7 +2429,7 @@
       "date": "2026-04-26",
       "displayYear": "2026年",
       "displayDate": "4月26日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "industry",
@@ -2482,7 +2446,7 @@
       "date": "2026-05-01",
       "displayYear": "2026年",
       "displayDate": "5月1日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2499,7 +2463,7 @@
       "date": "2026-05-02",
       "displayYear": "2026年",
       "displayDate": "5月2日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2516,7 +2480,7 @@
       "date": "2026-05-03",
       "displayYear": "2026年",
       "displayDate": "5月3日",
-      "era": "era-2",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2530,7 +2494,7 @@
       "date": "2026-05-07",
       "displayYear": "2026年",
       "displayDate": "5月7日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2551,7 +2515,7 @@
       "date": "2026-05-16",
       "displayYear": "2026年",
       "displayDate": "5月16日",
-      "era": "era-2",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2573,7 +2537,7 @@
       "date": "2026-05-17",
       "displayYear": "2026年",
       "displayDate": "5月17日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2586,7 +2550,7 @@
       "date": "2026-05-24",
       "displayYear": "2026年",
       "displayDate": "5月24日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2599,7 +2563,7 @@
       "date": "2026-05-25",
       "displayYear": "2026年",
       "displayDate": "5月25日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2612,7 +2576,7 @@
       "date": "2026-05-30",
       "displayYear": "2026年",
       "displayDate": "5月30日",
-      "era": "era-2",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2626,7 +2590,7 @@
       "date": "2026-05-31",
       "displayYear": "2026年",
       "displayDate": "5月31日",
-      "era": "era-2",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2639,7 +2603,7 @@
       "date": "2026-06-07",
       "displayYear": "2026年",
       "displayDate": "6月7日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2652,7 +2616,7 @@
       "date": "2026-06-15",
       "displayYear": "2026年",
       "displayDate": "6月15日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2669,7 +2633,7 @@
       "date": "2026-06-19",
       "displayYear": "2026年",
       "displayDate": "6月19日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2686,7 +2650,7 @@
       "date": "2026-06-20",
       "displayYear": "2026年",
       "displayDate": "6月20日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2699,7 +2663,7 @@
       "date": "2026-06-21",
       "displayYear": "2026年",
       "displayDate": "6月21日",
-      "era": "era-3",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2717,7 +2681,7 @@
       "date": "2026-06-27",
       "displayYear": "2026年",
       "displayDate": "6月27日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "industry",
@@ -2730,7 +2694,7 @@
       "date": "2026-06-28",
       "displayYear": "2026年",
       "displayDate": "6月28日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2743,7 +2707,7 @@
       "date": "2026-07-05",
       "displayYear": "2026年",
       "displayDate": "7月5日",
-      "era": "era-3",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2757,7 +2721,7 @@
       "date": "2026-07-11",
       "displayYear": "2026年",
       "displayDate": "7月11日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2770,7 +2734,7 @@
       "date": "2026-07-12",
       "displayYear": "2026年",
       "displayDate": "7月12日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2783,7 +2747,7 @@
       "date": "2026-07-14",
       "displayYear": "2026年",
       "displayDate": "7月14日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2796,7 +2760,7 @@
       "date": "2026-07-18",
       "displayYear": "2026年",
       "displayDate": "7月18日",
-      "era": "era-3",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -2810,7 +2774,7 @@
       "date": "2026-07-19",
       "displayYear": "2026年",
       "displayDate": "7月19日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2823,7 +2787,7 @@
       "date": "2026-07-21",
       "displayYear": "2026年",
       "displayDate": "7月21日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -2840,7 +2804,7 @@
       "date": "2026-07-23",
       "displayYear": "2026年",
       "displayDate": "7月23日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "industry",
@@ -2857,7 +2821,7 @@
       "date": "2026-07-24",
       "displayYear": "2026年",
       "displayDate": "7月24日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2870,7 +2834,7 @@
       "date": "2026-07-25",
       "displayYear": "2026年",
       "displayDate": "7月25日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "industry",
@@ -2883,7 +2847,7 @@
       "date": "2026-07-26",
       "displayYear": "2026年",
       "displayDate": "7月26日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "event",
@@ -2896,7 +2860,7 @@
       "date": "2026-07-27",
       "displayYear": "2026年",
       "displayDate": "7月27日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2909,7 +2873,7 @@
       "date": "2026-07-28",
       "displayYear": "2026年",
       "displayDate": "7月28日",
-      "era": "era-3",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -2922,7 +2886,7 @@
       "date": "2026-07-30",
       "displayYear": "2026年",
       "displayDate": "7月30日",
-      "era": "era-3",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -3290,7 +3254,7 @@
       "date": "2026-09-06",
       "displayYear": "2026年",
       "displayDate": "9月6日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3303,7 +3267,7 @@
       "date": "2026-10-01",
       "displayYear": "2026年",
       "displayDate": "10月1日",
-      "era": "era-5",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -3325,7 +3289,7 @@
       "date": "2026-10-02",
       "displayYear": "2026年",
       "displayDate": "10月2日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3338,7 +3302,7 @@
       "date": "2026-10-23",
       "displayYear": "2026年",
       "displayDate": "10月23日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3359,7 +3323,7 @@
       "date": "2026-10-24",
       "displayYear": "2026年",
       "displayDate": "10月24日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3372,7 +3336,7 @@
       "date": "2026-11-01",
       "displayYear": "2026年",
       "displayDate": "11月1日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3385,7 +3349,7 @@
       "date": "2026-11-02",
       "displayYear": "2026年",
       "displayDate": "11月2日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3398,7 +3362,7 @@
       "date": "2026-11-05",
       "displayYear": "2026年",
       "displayDate": "11月5日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3419,7 +3383,7 @@
       "date": "2026-11-11",
       "displayYear": "2026年",
       "displayDate": "11月11日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "build",
@@ -3432,7 +3396,7 @@
       "date": "2026-11-14",
       "displayYear": "2026年",
       "displayDate": "11月14日",
-      "era": "era-5",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -3446,7 +3410,7 @@
       "date": "2026-11-15",
       "displayYear": "2026年",
       "displayDate": "11月15日",
-      "era": "era-5",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -3474,7 +3438,7 @@
       "date": "2026-11-19",
       "displayYear": "2026年",
       "displayDate": "11月19日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -3487,7 +3451,7 @@
       "date": "2026-11-22",
       "displayYear": "2026年",
       "displayDate": "11月22日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",
@@ -3504,7 +3468,7 @@
       "date": "2026-11-29",
       "displayYear": "2026年",
       "displayDate": "11月29日",
-      "era": "era-5",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -3526,7 +3490,7 @@
       "date": "2026-12-03",
       "displayYear": "2026年",
       "displayDate": "12月3日",
-      "era": "era-5",
+      "era": "era-4",
       "milestone": true,
       "events": [
         {
@@ -3540,7 +3504,7 @@
       "date": "2026-12-05",
       "displayYear": "2026年",
       "displayDate": "12月5日",
-      "era": "era-5",
+      "era": "era-4",
       "events": [
         {
           "cat": "transport",

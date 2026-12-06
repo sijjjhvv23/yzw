@@ -1572,18 +1572,10 @@
         const HISTORY_CAT_MAP = Object.fromEntries(HISTORY_CATEGORIES.map(c => [c.id, c]));
 
         const DEFAULT_ERAS = [
-            { id: 'era-5',      span: '2026.09 — 2026.12', title: '地标落成与细节完善期' },
-            { id: 'era-4',      span: '2026.08',           title: '三周年暑期建设高潮期' },
-            { id: 'era-3',      span: '2026.06 — 2026.07', title: '大信标时代与城区焕新期' },
-            { id: 'era-2',      span: '2026.03 — 2026.05', title: '五周计划与交通革新期' },
-            { id: 'era-1',      span: '2025.12 — 2026.02', title: '樱花庄园与工业奠基期' },
-            { id: 'era-2025-4', span: '2025.09 — 2025.11', title: '本地 NAS 迁服与年末复苏期' },
-            { id: 'era-2025-3', span: '2025.07 — 2025.08', title: '两周年庆典、光速船与插件服高潮期' },
-            { id: 'era-2025-2', span: '2025.04 — 2025.06', title: '回暖重建、火灾事故与乐魂潜影期' },
-            { id: 'era-2025-1', span: '2025.01 — 2025.03', title: '西港新城启动与第三次工业革命期' },
-            { id: 'era-2024-2', span: '2024.07 — 2024.12', title: '研制丸定名、MMGA 复兴与满员跨年期' },
-            { id: 'era-2024-1', span: '2024.01 — 2024.06', title: '二次工业革命、晨曦酒庄与社群合并期' },
-            { id: 'era-2023',   span: '2023.08 — 2023.12', title: '创世建档、早期路网与工业启蒙期' }
+            { id: 'era-4', span: '2026.03 — 现在',    title: '统筹规划 · 十区都会' },
+            { id: 'era-3', span: '2025.06 — 2026.02', title: '光速通途 · 巨构崛起' },
+            { id: 'era-2', span: '2024.10 — 2025.05', title: '社群复兴 · 工业腾飞' },
+            { id: 'era-1', span: '2023.08 — 2024.08', title: '创世开疆 · 路网初成' }
         ];
 
         const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
@@ -3002,7 +2994,7 @@
                     eras.push(item);
                 }
             });
-            const defaultEraId = eras[0]?.id || 'era-5';
+            const defaultEraId = eras[0]?.id || 'era-4';
 
             const rawEntries = Array.isArray(rawData?.entries) ? rawData.entries : [];
             const usedIds = new Set();
@@ -3404,7 +3396,7 @@
             const derived = deriveDisplayDate(today);
             const defaultEra = (historyFilterEra !== 'all' && historyState.eras.some(e => e.id === historyFilterEra))
                 ? historyFilterEra
-                : (historyState.eras[0]?.id || 'era-5');
+                : (historyState.eras[0]?.id || 'era-4');
             const defaultCat = historyFilterCat !== 'all' && HISTORY_CAT_MAP[historyFilterCat] ? historyFilterCat : 'build';
 
             const newEntry = {

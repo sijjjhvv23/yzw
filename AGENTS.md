@@ -28,11 +28,11 @@ YzwCraft 基岩版生存服务器宣传主页。纯静态 HTML：CSS/JS 全部�
 | news-detail.html | 完成 | 新闻详情，内联 NEWS_DATA 兜底并自动读取 `data/mc-news.json` |
 | mc-admin.html | 完成 | MC 区统一管理后台（MC 各页顶栏右上角提供入口）：管理员密码登录，支持“新闻管理”与“历史编年史”双标签页，覆盖新闻排版与历史日期节点/时期/事件/附录图增删改、自动图片压缩、原版实时预览、GitHub API 在线直推与 JSON 导入导出 |
 | data/mc-news.json | 数据 | MC 区新闻统一数据源，供 news.html 与 news-detail.html 实时读取 |
-| data/mc-history.json | 数据 | MC 区历史编年史统一数据源（2023.08 — 2026.12 共 12 阶段 28 张附录图），供 history.html 实时读取 |
+| data/mc-history.json | 数据 | MC 区历史编年史统一数据源（2023.08 — 2026.12 共 4 阶段 28 张附录图），供 history.html 实时读取 |
 | intro.html | 完成 | 介绍总览，6 张卡片链接到尚未创建的子页 |
 | map.html | 完成 | 地图室：实时地图区块 + 3 张导览图，各带"下载原图"按钮 |
 | faq.html | 完成 | 分类手风琴 FAQ（.faq-category > .faq-item，点击展开） |
-| history.html | 完成 | MC 历史编年史（2023.08 — 2026.12），内联 HISTORY_ENTRIES 兜底并自动读取 `data/mc-history.json`：12 阶段横幅 + 4 领域筛选 + 默认倒序时间线 + 28 张史料附录图弹窗查看 |
+| history.html | 完成 | MC 历史编年史（2023.08 — 2026.12），内联 ERAS/HISTORY_ENTRIES 兜底并自动读取 `data/mc-history.json`：4 时期总览切换 + 精选大事/完整年表/史料图集三视角 + 穿透搜索 + 桌面端左侧年月目录 + 28 张史料灯箱 |
 | gallery.html | 占位符 | 仅"此页面尚未完成"，待建 |
 | docs/how-to-add-news.md | 文档 | 添加新闻的标准流程，已在上方导入 |
 | docs/news1.md ~ news6.md | 源稿 | 已发布新闻的原始 markdown |
@@ -100,6 +100,10 @@ MC 区 8 个主项：主站（返回 index.html）·首页（mc.html）·新闻�
 - **新闻安全与环境兼容**：列表与详情文本必须通过 `escapeHTML` 渲染，避免纯文字被当作 HTML；`news-detail.html` 异步拉取 `data/mc-news.json` 须守卫 `typeof fetch === 'function'` 与协议 `['http:', 'https:', 'file:']`，并为本地 `file://` 预览提供 GitHub Raw 图片回退监听（置于 `const NEWS_DATA` 之前）。
 - **Windows PowerShell 5.1 规范**：包含中文的 `.ps1` 文件（如 `tools/publish.ps1`）必须带 UTF-8 BOM（`EF BB BF`）保存；检测 Git 跟踪状态避免在 `$ErrorActionPreference = 'Stop'` 下使用会输出 stderr 的 `--error-unmatch`；Node 多行内联脚本用 here-string 通过标准输入 `| node -` 执行。
 - **UI 与图片性能护栏**：管理后台禁止在 `input` 事件中重渲染当前输入框 DOM（防止丢焦点）；宽表格用 `table-layout: auto` 配横向滚动容器；MC 顶栏 8 项导航在 `769px–960px` 须避让右上角 `.nav-admin`；卡片信息优先精简展示，不重复堆叠标签；非原图下载场景按展示尺寸封顶压缩图片（不透明截图优先转 `.jpg`），超大导览图保留原图作下载，页面内联轻量 `*-preview.jpg`。
+- **线上后台推送冲突无损合并**：若线上后台直推导致 `tools/publish.cmd` 的 `git pull --rebase` 冲突中止，严禁 `--force` 或覆盖远端；须先用 `git diff <base>..origin/main -- data/<file>.json` 提取远端有效改动合入本地并同步对应前台内联 HTML，再于沙盒外执行 `git reset --mixed origin/main` 对齐基线（保留合并后工作区），校验通过后提示用户重跑 `tools/publish.cmd` 并输入 `K`。
+- **批量审阅与选图交互**：向用户提交大批条目审阅或删改清单时，仅罗列拟改动项（分必删 / 建议整条删 / 建议删子句），禁止将上百条未改动条目全量刷屏；批量选图时先生成带编号的缩略图拼版供用户按编号勾选或剔除。
+- **高密度长内容页设计**：面对上百条历史记录等长列表内容，避免堆叠整页高卡片；采用“顶层少而准的分期总览 + 默认精选/全量/图集切换 + 穿透搜索 + 左侧目录 + 去卡片化紧凑条目”的分层阅读结构。
+- **内置浏览器本地核验约束**：内置 `browser` 子代理禁止访问 `file://` URL；进行本地页面视觉与交互核验时，须在沙盒外启动临时本地静态 HTTP 服务（如 `127.0.0.1:4173`），完成桌面与移动端检查后立即终止该临时服务。
 
 ## 验证方式
 
