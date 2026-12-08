@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; command -v node >/dev/null && command -v python3 >/dev/null; pkgs=(); command -v jq >/dev/null 2>&1 || pkgs+=(jq); (command -v fc-list >/dev/null 2>&1 && [ -n \"$(fc-list :lang=zh 2>/dev/null)\" ]) || pkgs+=(fontconfig fonts-noto-cjk); if [ ${#pkgs[@]} -gt 0 ]; then DEBIAN_FRONTEND=noninteractive sudo apt-get update -qq && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq \"${pkgs[@]}\"; fi; python3 -c 'import PIL' 2>/dev/null || python3 -m pip install --no-input --quiet pillow; git config core.quotepath false; python3 -c 'import PIL; print(\"Pillow\", PIL.__version__)' && node -v && jq --version",
+  "terminals": [
+    {
+      "name": "static-preview",
+      "command": "python3 -m http.server 4173 --bind 127.0.0.1"
+    }
+  ]
+}
