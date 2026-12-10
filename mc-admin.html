@@ -1159,6 +1159,192 @@
             border-top: 1px solid var(--hairline);
         }
 
+        /* 百科预览与编辑区样式 */
+        .wiki-infobox-row-edit {
+            display: grid;
+            grid-template-columns: 140px 1fr auto auto auto;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .wiki-table-editor-scroll {
+            overflow-x: auto;
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 8px;
+            background-color: var(--bg-input);
+        }
+
+        .wiki-table-editor {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        .wiki-table-editor th,
+        .wiki-table-editor td {
+            padding: 4px;
+            border: 1px solid var(--hairline);
+            min-width: 120px;
+            vertical-align: top;
+        }
+
+        .wiki-table-editor th {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .pv-wiki-wrap {
+            color: var(--ink-secondary);
+            font-size: var(--text-sm);
+            line-height: 1.75;
+        }
+
+        .pv-wiki-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--hairline-strong);
+            margin-bottom: 8px;
+        }
+
+        .pv-wiki-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+
+        .pv-wiki-infobox {
+            border: 1px solid var(--hairline-strong);
+            border-radius: 4px;
+            background-color: var(--bg-input);
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .pv-wiki-infobox-head {
+            padding: 8px 12px;
+            background-color: var(--bg-surface-hover);
+            border-bottom: 1px solid var(--hairline);
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-align: center;
+        }
+
+        .pv-wiki-infobox-img {
+            width: 100%;
+            max-height: 160px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .pv-wiki-infobox-cap {
+            padding: 6px 10px;
+            font-size: 12px;
+            color: var(--ink-muted);
+            text-align: center;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .pv-wiki-infobox-row {
+            display: grid;
+            grid-template-columns: 108px 1fr;
+            border-top: 1px solid var(--hairline);
+            font-size: 12px;
+        }
+
+        .pv-wiki-infobox-row:first-child {
+            border-top: 0;
+        }
+
+        .pv-wiki-infobox-row > div {
+            padding: 6px 10px;
+        }
+
+        .pv-wiki-infobox-label {
+            color: var(--ink-muted);
+            font-weight: 600;
+            border-right: 1px solid var(--hairline);
+        }
+
+        .pv-wiki-h2 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--hairline);
+            margin: 18px 0 8px;
+        }
+
+        .pv-wiki-h3 {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin: 12px 0 6px;
+        }
+
+        .pv-wiki-p {
+            margin-bottom: 10px;
+        }
+
+        .pv-wiki-ul {
+            margin: 6px 0 12px 18px;
+            list-style: disc;
+        }
+
+        .pv-wiki-ul li {
+            margin-bottom: 4px;
+        }
+
+        .pv-wiki-quote {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-left: 3px solid var(--accent);
+            background-color: var(--bg-input);
+            color: var(--ink-primary);
+        }
+
+        .pv-wiki-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            margin: 10px 0 14px;
+        }
+
+        .pv-wiki-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            font-size: 12px;
+        }
+
+        .pv-wiki-table th,
+        .pv-wiki-table td {
+            padding: 6px 8px;
+            border: 1px solid var(--hairline);
+            text-align: left;
+        }
+
+        .pv-wiki-table th {
+            background-color: var(--bg-surface-hover);
+            color: var(--ink-primary);
+        }
+
+        .pv-wiki-link {
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent-border);
+        }
+
+        .pv-wiki-link-missing {
+            color: var(--danger);
+            border-bottom: 1px dashed var(--danger-border);
+        }
+
         @media (max-width: 1050px) {
             .editor-workspace {
                 grid-template-columns: 1fr;
@@ -1256,6 +1442,7 @@
                     <span class="status-pill" id="dirtyPill">已同步</span>
                     <a href="news.html" class="btn btn-sm">查看新闻页</a>
                     <a href="history.html" class="btn btn-sm">查看历史页</a>
+                    <a href="wiki.html" class="btn btn-sm">查看百科页</a>
                     <a href="mc.html" class="btn btn-sm">MC 首页</a>
                 </div>
                 <div class="topbar-actions">
@@ -1275,6 +1462,7 @@
             <nav class="tabs" aria-label="后台功能区" role="tablist">
                 <button type="button" class="tab-btn active" data-tab="news" role="tab" aria-selected="true">新闻管理</button>
                 <button type="button" class="tab-btn" data-tab="history" role="tab" aria-selected="false">历史编年史</button>
+                <button type="button" class="tab-btn" data-tab="wiki" role="tab" aria-selected="false">百科管理</button>
                 <button type="button" class="tab-btn" data-tab="settings" role="tab" aria-selected="false">服务器与密码设置</button>
             </nav>
 
@@ -1372,14 +1560,50 @@
                 </div>
             </section>
 
-            <!-- Tab 3: 服务器与密码设置 -->
+            <!-- Tab 3: 服务器百科管理 -->
+            <section id="tab-wiki" class="tab-panel hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <div class="inline-actions">
+                            <h2 class="panel-title">百科词条目录</h2>
+                            <span class="hist-summary-pill" id="wikiSummaryBadge">0 篇词条</span>
+                        </div>
+                        <div class="inline-actions">
+                            <button type="button" class="btn btn-accent btn-sm" id="btnAddWikiEntry">+ 新建词条</button>
+                        </div>
+                    </div>
+                    <p class="panel-hint">
+                        编辑或新增 YzwCraft 维基百科词条（同步写入 data/mc-wiki.json，wiki.html 打开后会自动拉取最新内容）。正文中支持用 [[词条名]] 或 [[词条名|显示文字]] 插入维基内部交叉链接。
+                    </p>
+                    <div class="hist-filter-bar">
+                        <select id="wikiFilterCat" aria-label="按百科分类筛选"></select>
+                        <input type="search" id="wikiSearchInput" placeholder="搜索词条标题、slug、别称或标签...">
+                    </div>
+                    <div class="hist-list-scroll" id="wikiEntryList"></div>
+                </div>
+
+                <div id="wikiWorkspace" class="editor-workspace">
+                    <div class="editor-col" id="wikiEditorColumn"></div>
+
+                    <aside class="preview-col">
+                        <div class="preview-card">
+                            <div class="panel-head" style="margin-bottom: 12px;">
+                                <h2 class="panel-title">维基百科词条实时预览</h2>
+                            </div>
+                            <div class="preview-scroll" id="wikiLivePreview"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Tab 4: 服务器与密码设置 -->
             <section id="tab-settings" class="tab-panel hidden">
                 <div class="panel-card">
                     <div class="panel-head">
                         <h2 class="panel-title">GitHub Pages 在线直推设置</h2>
                     </div>
                     <p class="panel-hint">
-                        配置 GitHub 仓库与 Fine-Grained Personal Access Token（需对当前仓库开启 Contents: Read and write 权限）后，可直接在线上传图片并发布 data/mc-news.json 与 data/mc-history.json。凭据仅保存在当前浏览器的 localStorage 中；若已在同浏览器的 PUBG 管理后台配置过仓库与 Token，首次进入本后台会自动沿用连接凭据。
+                        配置 GitHub 仓库与 Fine-Grained Personal Access Token（需对当前仓库开启 Contents: Read and write 权限）后，可直接在线上传图片并发布 data/mc-news.json、data/mc-history.json 与 data/mc-wiki.json。凭据仅保存在当前浏览器的 localStorage 中；若已在同浏览器的 PUBG 管理后台配置过仓库与 Token，首次进入本后台会自动沿用连接凭据。
                     </p>
                     <div class="grid-2">
                         <div class="field">
@@ -1402,6 +1626,10 @@
                         </div>
                     </div>
                     <div class="field">
+                        <label for="ghWikiPath">百科数据文件路径</label>
+                        <input type="text" id="ghWikiPath" placeholder="data/mc-wiki.json">
+                    </div>
+                    <div class="field">
                         <label for="ghToken">GitHub Personal Access Token</label>
                         <input type="password" id="ghToken" placeholder="github_pat_...">
                     </div>
@@ -1417,7 +1645,7 @@
                         <h2 class="panel-title">本地直接编辑与安全发布说明</h2>
                     </div>
                     <p class="panel-hint" style="margin-bottom: 0;">
-                        如在无 Token 的环境下使用，可在对应标签页点击顶栏“导出 JSON”下载 mc-news.json 或 mc-history.json，覆盖保存到网站根目录 data/ 下并随图片一同提交推送。使用仓库自带的 tools/publish.cmd 一键发布工具时，脚本会自动保护 GitHub 上已在线发布的新闻与历史 JSON 不被本地旧版本覆盖。
+                        如在无 Token 的环境下使用，可在对应标签页点击顶栏“导出 JSON”下载 mc-news.json、mc-history.json 或 mc-wiki.json，覆盖保存到网站根目录 data/ 下并随图片一同提交推送。使用仓库自带的 tools/publish.cmd 一键发布工具时，脚本会自动保护 GitHub 上已在线发布的新闻、历史与百科 JSON 不被本地旧版本覆盖。
                     </p>
                 </div>
 
@@ -1450,6 +1678,7 @@
         const PUBG_GH_CONFIG_KEY = 'yzw_pubg_gh_config_v1';
         const DRAFT_KEY = 'yzw_mc_admin_draft_v1';
         const HISTORY_DRAFT_KEY = 'yzw_mc_history_draft_v1';
+        const WIKI_DRAFT_KEY = 'yzw_mc_wiki_draft_v1';
 
         const TYPE_LABELS = {
             achievement: '成就',
@@ -1473,6 +1702,21 @@
             'https://ojolm.icu/data/mc-history.json',
             'https://sijjjhvv23.github.io/yzw/data/mc-history.json',
             'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-history.json'
+        ];
+
+        const REMOTE_WIKI_URLS = [
+            'https://ojolm.icu/data/mc-wiki.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-wiki.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-wiki.json'
+        ];
+
+        const DEFAULT_WIKI_CATEGORIES = [
+            { id: 'industry', label: '工业', desc: '生电设施、自动仓库与三次工业革命', image: 'images/intro/industry.jpg' },
+            { id: 'build', label: '建筑', desc: '地标建筑、景观美学与杂化工程', image: 'images/intro/build.jpg' },
+            { id: 'transport', label: '交通', desc: '地铁线路网、光速船与枢纽站点', image: 'images/intro/transport.jpg' },
+            { id: 'region', label: '区域', desc: '十大建成区划与片区地理风貌', image: 'images/intro/region.jpg' },
+            { id: 'plugin', label: '插件', desc: '服务端生态、辅助工具与进服规范', image: 'images/intro/plugin.jpg' },
+            { id: 'culture', label: '文化', desc: '研制丸社群传统、命名梗与大事件', image: 'images/intro/culture.jpg' }
         ];
 
         const HISTORY_CATEGORIES = [
@@ -1610,6 +1854,12 @@
             entries: []
         };
 
+        const DEFAULT_WIKI_DATA = {
+            updatedAt: '',
+            categories: structuredClone(DEFAULT_WIKI_CATEGORIES),
+            entries: []
+        };
+
         let activeTab = 'news';
         let state = structuredClone(DEFAULT_DATA);
         let selectedArticleIdx = 0;
@@ -1618,6 +1868,7 @@
         let bulkPanelOpen = false;
         let isNewsDirty = false;
         let isHistoryDirty = false;
+        let isWikiDirty = false;
         let isDirty = false;
 
         let historyState = structuredClone(DEFAULT_HISTORY_DATA);
@@ -1627,6 +1878,11 @@
         let historySearchQuery = '';
         let historySortOrder = 'desc';
         let erasPanelOpen = false;
+
+        let wikiState = structuredClone(DEFAULT_WIKI_DATA);
+        let selectedWikiSlug = '';
+        let wikiFilterCat = 'all';
+        let wikiSearchQuery = '';
 
         const mediaPreviewMap = new Map();
 
@@ -1708,17 +1964,14 @@
 
         function updateDirtyPill() {
             const pill = document.getElementById('dirtyPill');
-            const anyDirty = isNewsDirty || isHistoryDirty;
-            pill.classList.toggle('dirty', anyDirty);
-            if (isNewsDirty && isHistoryDirty) {
-                pill.textContent = '新闻与历史有未保存修改';
-            } else if (isNewsDirty) {
-                pill.textContent = '新闻有未保存修改';
-            } else if (isHistoryDirty) {
-                pill.textContent = '历史有未保存修改';
-            } else {
-                pill.textContent = '已同步';
-            }
+            const dirtyParts = [];
+            if (isNewsDirty) dirtyParts.push('新闻');
+            if (isHistoryDirty) dirtyParts.push('历史');
+            if (isWikiDirty) dirtyParts.push('百科');
+            pill.classList.toggle('dirty', dirtyParts.length > 0);
+            pill.textContent = dirtyParts.length > 0
+                ? dirtyParts.join('、') + '有未保存修改'
+                : '已同步';
         }
 
         function setNewsDirty(flag) {
@@ -1738,6 +1991,14 @@
             isHistoryDirty = Boolean(flag);
             if (isHistoryDirty) {
                 try { localStorage.setItem(HISTORY_DRAFT_KEY, JSON.stringify(historyState)); } catch (_) {}
+            }
+            updateDirtyPill();
+        }
+
+        function setWikiDirty(flag) {
+            isWikiDirty = Boolean(flag);
+            if (isWikiDirty) {
+                try { localStorage.setItem(WIKI_DRAFT_KEY, JSON.stringify(wikiState)); } catch (_) {}
             }
             updateDirtyPill();
         }
@@ -1794,7 +2055,9 @@
             });
             const exportBtn = document.getElementById('btnExport');
             if (exportBtn) {
-                exportBtn.textContent = activeTab === 'history' ? '导出 mc-history.json' : '导出 mc-news.json';
+                exportBtn.textContent = activeTab === 'history'
+                    ? '导出 mc-history.json'
+                    : (activeTab === 'wiki' ? '导出 mc-wiki.json' : '导出 mc-news.json');
             }
         }
 
@@ -1846,10 +2109,48 @@
             return false;
         }
 
+        async function fetchWikiServerData() {
+            const urls = (typeof location !== 'undefined' && location.protocol === 'file:')
+                ? REMOTE_WIKI_URLS
+                : ['data/mc-wiki.json', ...REMOTE_WIKI_URLS];
+            const data = await fetchJsonFromUrls(urls, d => d && Array.isArray(d.entries));
+            if (data) {
+                normalizeWikiState(data);
+                renderWikiAll();
+                setWikiDirty(false);
+                return true;
+            }
+            return false;
+        }
+
+        function applyWikiQueryIntent() {
+            if (typeof location === 'undefined') return;
+            const params = new URLSearchParams(location.search || '');
+            const tab = params.get('tab');
+            const slug = params.get('slug') || '';
+            const createTitle = (params.get('createTitle') || '').trim();
+            const isNew = params.get('new') === '1';
+
+            if (tab === 'wiki' || slug || createTitle || isNew) {
+                switchTab('wiki');
+            }
+            if (slug) {
+                const match = wikiState.entries.find(e => e.slug === slug || e.title === slug);
+                if (match) {
+                    selectedWikiSlug = match.slug;
+                    renderWikiAll();
+                }
+            } else if (createTitle || isNew) {
+                const title = createTitle || '新建百科词条';
+                createNewWikiEntry(title);
+            }
+        }
+
         async function initData() {
-            const [newsLoaded, histLoaded] = await Promise.all([
+            const [newsLoaded, histLoaded, wikiLoaded] = await Promise.all([
                 fetchServerData(),
-                fetchHistoryServerData()
+                fetchHistoryServerData(),
+                fetchWikiServerData()
             ]);
 
             let restoredDrafts = 0;
@@ -1897,30 +2198,56 @@
                 }
             }
 
-            if (newsLoaded && histLoaded) {
-                showToast(`已从服务器加载最新数据（新闻 ${state.articles.length} 篇 · 历史 ${historyState.entries.length} 个节点）。`);
-            } else if (restoredDrafts > 0 && !newsLoaded && !histLoaded) {
+            if (!wikiLoaded) {
+                let recovered = false;
+                try {
+                    const draft = localStorage.getItem(WIKI_DRAFT_KEY);
+                    if (draft) {
+                        const parsed = JSON.parse(draft);
+                        if (parsed && Array.isArray(parsed.entries)) {
+                            normalizeWikiState(parsed);
+                            renderWikiAll();
+                            setWikiDirty(true);
+                            recovered = true;
+                            restoredDrafts += 1;
+                        }
+                    }
+                } catch (_) {}
+                if (!recovered) {
+                    normalizeWikiState(DEFAULT_WIKI_DATA);
+                    renderWikiAll();
+                    setWikiDirty(false);
+                }
+            }
+
+            applyWikiQueryIntent();
+
+            if (newsLoaded && histLoaded && wikiLoaded) {
+                showToast(`已从服务器加载最新数据（新闻 ${state.articles.length} 篇 · 历史 ${historyState.entries.length} 个节点 · 百科 ${wikiState.entries.length} 篇）。`);
+            } else if (restoredDrafts > 0 && !newsLoaded && !histLoaded && !wikiLoaded) {
                 showToast('当前为本地离线模式，已恢复上次未发布的本地草稿。');
-            } else if (newsLoaded || histLoaded) {
+            } else if (newsLoaded || histLoaded || wikiLoaded) {
                 const okParts = [];
                 const missParts = [];
                 if (newsLoaded) okParts.push(`新闻 ${state.articles.length} 篇`); else missParts.push('data/mc-news.json');
                 if (histLoaded) okParts.push(`历史 ${historyState.entries.length} 个节点`); else missParts.push('data/mc-history.json');
+                if (wikiLoaded) okParts.push(`百科 ${wikiState.entries.length} 篇`); else missParts.push('data/mc-wiki.json');
                 showToast(`已加载 ${okParts.join('、')}；${missParts.join('、')} 未能自动读取（可点击“导入 JSON”载入）。`, true);
             } else {
-                showToast('未能自动读取远程 data/mc-news.json 与 data/mc-history.json（可点击“导入 JSON”载入，或直接新建内容）。', true);
+                showToast('未能自动读取远程 JSON 数据（可点击“导入 JSON”载入，或直接新建内容）。', true);
             }
         }
 
         document.getElementById('btnReload').addEventListener('click', async () => {
-            const [newsOk, histOk] = await Promise.all([
+            const [newsOk, histOk, wikiOk] = await Promise.all([
                 fetchServerData(),
-                fetchHistoryServerData()
+                fetchHistoryServerData(),
+                fetchWikiServerData()
             ]);
-            if (newsOk && histOk) {
-                showToast(`已从服务器重新加载最新数据（新闻 ${state.articles.length} 篇 · 历史 ${historyState.entries.length} 个节点）。`);
-            } else if (newsOk || histOk) {
-                showToast(`已重新加载部分数据（新闻：${newsOk ? state.articles.length + ' 篇' : '失败'}；历史：${histOk ? historyState.entries.length + ' 个节点' : '失败'}）。`, true);
+            if (newsOk && histOk && wikiOk) {
+                showToast(`已从服务器重新加载最新数据（新闻 ${state.articles.length} 篇 · 历史 ${historyState.entries.length} 个节点 · 百科 ${wikiState.entries.length} 篇）。`);
+            } else if (newsOk || histOk || wikiOk) {
+                showToast(`已重新加载部分数据（新闻：${newsOk ? state.articles.length + ' 篇' : '失败'}；历史：${histOk ? historyState.entries.length + ' 个节点' : '失败'}；百科：${wikiOk ? wikiState.entries.length + ' 篇' : '失败'}）。`, true);
             } else {
                 showToast('未能拉取服务器 JSON 数据（本地离线预览时请使用“导入 JSON”选择对应文件）。', true);
             }
@@ -2411,6 +2738,16 @@
                 files,
                 (stamp, ext) => `images/history/history-${safeDate}-${stamp}.${ext}`,
                 'Upload MC history image'
+            );
+        }
+
+        async function uploadWikiImages(files, entry) {
+            if (!entry) return [];
+            const safeSlug = String(entry.slug || 'entry').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'entry';
+            return uploadImagesToGitHub(
+                files,
+                (stamp, ext) => `images/wiki/wiki-${safeSlug}-${stamp}.${ext}`,
+                'Upload MC wiki image'
             );
         }
 
@@ -3831,13 +4168,1055 @@
             return JSON.stringify(historyState, null, 2) + '\n';
         }
 
+        // ==================== 百科词条：数据规范化、编辑与预览 ====================
+        function makeUniqueWikiSlug(baseRaw) {
+            let base = String(baseRaw || '')
+                .trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            if (!base) base = 'entry';
+            const used = new Set((wikiState.entries || []).map(e => e.slug));
+            if (!used.has(base)) return base;
+            let n = 2;
+            while (used.has(`${base}-${n}`)) n++;
+            return `${base}-${n}`;
+        }
+
+        function normalizeWikiBlock(block) {
+            if (!block || typeof block !== 'object') return { type: 'p', text: String(block ?? '') };
+            if (block.type === 'h2' || block.type === 'h3') {
+                return { type: block.type, text: String(block.text ?? '') };
+            }
+            if (block.type === 'ul') {
+                return {
+                    type: 'ul',
+                    items: Array.isArray(block.items) ? block.items.map(x => String(x ?? '')) : ['']
+                };
+            }
+            if (block.type === 'quote') {
+                const out = { type: 'quote', text: String(block.text ?? '') };
+                if (block.cite) out.cite = String(block.cite);
+                return out;
+            }
+            if (block.type === 'table') {
+                const headers = Array.isArray(block.headers) && block.headers.length
+                    ? block.headers.map(h => String(h ?? ''))
+                    : ['列 1', '列 2'];
+                const rows = Array.isArray(block.rows) && block.rows.length
+                    ? block.rows.map(r => headers.map((_, idx) => String((Array.isArray(r) ? r[idx] : '') ?? '')))
+                    : [headers.map(() => '')];
+                return { type: 'table', headers, rows };
+            }
+            if (block.type === 'img') {
+                return {
+                    type: 'img',
+                    src: String(block.src ?? '').trim(),
+                    caption: String(block.caption ?? '').trim()
+                };
+            }
+            return { type: 'p', text: String(block.text ?? '') };
+        }
+
+        function normalizeWikiEntry(raw, fallbackIdx, validCatIds, defaultCatId) {
+            const slug = String(raw?.slug || '').trim() || `entry-${fallbackIdx + 1}`;
+            const catRaw = String(raw?.category || '').trim();
+            const category = validCatIds.has(catRaw) ? catRaw : defaultCatId;
+            const ibRaw = raw?.infobox && typeof raw.infobox === 'object' ? raw.infobox : {};
+            const infobox = {
+                title: String(ibRaw.title ?? raw?.title ?? ''),
+                image: String(ibRaw.image ?? '').trim(),
+                caption: String(ibRaw.caption ?? '').trim(),
+                rows: Array.isArray(ibRaw.rows)
+                    ? ibRaw.rows.map(r => ({ label: String(r?.label ?? ''), value: String(r?.value ?? '') }))
+                    : []
+            };
+            return {
+                slug,
+                title: String(raw?.title ?? ''),
+                aliases: Array.isArray(raw?.aliases) ? raw.aliases.map(x => String(x ?? '').trim()).filter(Boolean) : [],
+                category,
+                tags: Array.isArray(raw?.tags) ? raw.tags.map(x => String(x ?? '').trim()).filter(Boolean) : [],
+                summary: String(raw?.summary ?? ''),
+                updatedAt: String(raw?.updatedAt || todayString()),
+                author: String(raw?.author ?? ''),
+                featured: Boolean(raw?.featured),
+                infobox,
+                blocks: Array.isArray(raw?.blocks) ? raw.blocks.map(normalizeWikiBlock) : [{ type: 'p', text: '' }],
+                related: Array.isArray(raw?.related) ? raw.related.map(x => String(x ?? '').trim()).filter(Boolean) : [],
+                references: Array.isArray(raw?.references)
+                    ? raw.references.map(rf => ({ label: String(rf?.label ?? ''), url: String(rf?.url ?? '') }))
+                    : []
+            };
+        }
+
+        function normalizeWikiState(rawData) {
+            const rawCats = Array.isArray(rawData?.categories) && rawData.categories.length > 0
+                ? rawData.categories
+                : DEFAULT_WIKI_CATEGORIES;
+            const usedCatIds = new Set();
+            const categories = [];
+            rawCats.forEach((c, idx) => {
+                const id = String(c?.id || '').trim() || `cat-${idx + 1}`;
+                if (usedCatIds.has(id)) return;
+                usedCatIds.add(id);
+                categories.push({
+                    id,
+                    label: String(c?.label || id),
+                    desc: String(c?.desc || ''),
+                    image: String(c?.image || `images/intro/${id}.jpg`)
+                });
+            });
+            const defaultCatId = categories[0]?.id || 'build';
+            const usedSlugs = new Set();
+            const rawEntries = Array.isArray(rawData?.entries) ? rawData.entries : [];
+            const entries = [];
+            rawEntries.forEach((raw, idx) => {
+                const norm = normalizeWikiEntry(raw, idx, usedCatIds, defaultCatId);
+                let slug = norm.slug;
+                let suffix = 2;
+                while (usedSlugs.has(slug)) {
+                    slug = `${norm.slug}-${suffix++}`;
+                }
+                usedSlugs.add(slug);
+                norm.slug = slug;
+                entries.push(norm);
+            });
+            wikiState = {
+                updatedAt: String(rawData?.updatedAt || ''),
+                categories,
+                entries
+            };
+            if (wikiState.entries.length === 0) {
+                selectedWikiSlug = '';
+            } else if (!wikiState.entries.some(e => e.slug === selectedWikiSlug)) {
+                selectedWikiSlug = wikiState.entries[0].slug;
+            }
+        }
+
+        function getCurrentWikiEntry() {
+            if (!selectedWikiSlug) return null;
+            return wikiState.entries.find(e => e.slug === selectedWikiSlug) || null;
+        }
+
+        function getWikiCategoryLabel(catId) {
+            const c = (wikiState.categories || []).find(x => x.id === catId);
+            return c ? c.label : (catId || '未分类');
+        }
+
+        function renderWikiRichPreview(rawText) {
+            const str = String(rawText ?? '');
+            const re = /\[\[([^\[\]]+?)\]\]/g;
+            let out = '';
+            let lastIdx = 0;
+            let m;
+            while ((m = re.exec(str)) !== null) {
+                if (m.index > lastIdx) out += escapeHTML(str.slice(lastIdx, m.index));
+                const inner = m[1];
+                const pipeIdx = inner.indexOf('|');
+                const targetRaw = (pipeIdx >= 0 ? inner.slice(0, pipeIdx) : inner).trim();
+                const displayRaw = (pipeIdx >= 0 ? inner.slice(pipeIdx + 1) : inner).trim();
+                const key = targetRaw.toLowerCase();
+                const matched = (wikiState.entries || []).find(e =>
+                    String(e.slug || '').toLowerCase() === key ||
+                    String(e.title || '').toLowerCase() === key ||
+                    (e.aliases || []).some(a => String(a || '').toLowerCase() === key)
+                );
+                if (matched) {
+                    out += `<span class="pv-wiki-link">${escapeHTML(displayRaw || matched.title)}</span>`;
+                } else {
+                    out += `<span class="pv-wiki-link-missing" title="目标词条尚未创建">${escapeHTML(displayRaw || targetRaw)}</span>`;
+                }
+                lastIdx = re.lastIndex;
+            }
+            if (lastIdx < str.length) out += escapeHTML(str.slice(lastIdx));
+            return out;
+        }
+
+        function renderWikiFilterOptions() {
+            const sel = document.getElementById('wikiFilterCat');
+            if (!sel) return;
+            const prev = wikiFilterCat;
+            sel.innerHTML = `<option value="all">全部分类 (${wikiState.entries.length})</option>` +
+                (wikiState.categories || []).map(c => `<option value="${escapeHTML(c.id)}">${escapeHTML(c.label)}</option>`).join('');
+            sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : 'all';
+        }
+
+        function getFilteredWikiEntries() {
+            const q = String(wikiSearchQuery || '').trim().toLowerCase();
+            return (wikiState.entries || []).filter(entry => {
+                if (wikiFilterCat !== 'all' && entry.category !== wikiFilterCat) return false;
+                if (!q) return true;
+                return String(entry.title || '').toLowerCase().includes(q)
+                    || String(entry.slug || '').toLowerCase().includes(q)
+                    || (entry.aliases || []).join(' ').toLowerCase().includes(q)
+                    || (entry.tags || []).join(' ').toLowerCase().includes(q)
+                    || String(entry.summary || '').toLowerCase().includes(q);
+            });
+        }
+
+        function renderWikiEntryList() {
+            const badge = document.getElementById('wikiSummaryBadge');
+            const listEl = document.getElementById('wikiEntryList');
+            if (!listEl) return;
+            const filtered = getFilteredWikiEntries();
+            if (badge) badge.textContent = `${wikiState.entries.length} 篇词条`;
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">没有符合条件的百科词条，请调整筛选条件或新建词条。</p>';
+                return;
+            }
+            listEl.innerHTML = filtered.map(entry => {
+                const isAct = entry.slug === selectedWikiSlug;
+                const catLabel = getWikiCategoryLabel(entry.category);
+                const featTag = entry.featured ? ' · 推荐' : '';
+                return `
+                    <div class="article-row${isAct ? ' active' : ''}" data-wiki-row="${escapeHTML(entry.slug)}">
+                        <div class="article-row-main" data-select-wiki="${escapeHTML(entry.slug)}">
+                            <span class="article-id-badge">${escapeHTML(catLabel)}</span>
+                            <div class="article-row-info">
+                                <div class="article-row-title">${escapeHTML(entry.title || '（未命名词条）')}${featTag}</div>
+                                <div class="article-row-meta">${escapeHTML(entry.slug)} · 更新：${escapeHTML(entry.updatedAt || '未填')} · ${(entry.blocks || []).length} 段内容</div>
+                            </div>
+                        </div>
+                        <div class="article-row-actions">
+                            <button type="button" class="btn btn-xs" data-select-wiki="${escapeHTML(entry.slug)}">编辑</button>
+                            <button type="button" class="btn btn-danger btn-xs" data-del-wiki="${escapeHTML(entry.slug)}">删除</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateActiveWikiRowSummary() {
+            const entry = getCurrentWikiEntry();
+            if (!entry) return;
+            const row = document.querySelector(`#wikiEntryList [data-wiki-row="${CSS.escape ? CSS.escape(entry.slug) : entry.slug}"]`) ||
+                Array.from(document.querySelectorAll('#wikiEntryList [data-wiki-row]')).find(el => el.getAttribute('data-wiki-row') === entry.slug);
+            if (!row) return;
+            const badge = row.querySelector('.article-id-badge');
+            const titleEl = row.querySelector('.article-row-title');
+            const metaEl = row.querySelector('.article-row-meta');
+            if (badge) badge.textContent = getWikiCategoryLabel(entry.category);
+            if (titleEl) titleEl.textContent = (entry.title || '（未命名词条）') + (entry.featured ? ' · 推荐' : '');
+            if (metaEl) metaEl.textContent = `${entry.slug} · 更新：${entry.updatedAt || '未填'} · ${(entry.blocks || []).length} 段内容`;
+        }
+
+        function renderWikiBlockCard(block, bIdx, total) {
+            const typeMap = {
+                h2: '二级标题 (H2)',
+                h3: '三级标题 (H3)',
+                p: '正文段落',
+                ul: '无序列表',
+                quote: '引用框',
+                table: '表格',
+                img: '正文插图'
+            };
+            const label = typeMap[block.type] || '正文段落';
+            let bodyHtml = '';
+
+            if (block.type === 'h2' || block.type === 'h3') {
+                bodyHtml = `<input type="text" value="${escapeHTML(block.text || '')}" data-wblock-idx="${bIdx}" data-wblock-field="text" placeholder="输入章节标题（自动生成左侧目录，禁止 emoji）">`;
+            } else if (block.type === 'p') {
+                bodyHtml = `<textarea data-wblock-idx="${bIdx}" data-wblock-field="text" placeholder="输入正文段落（可用 [[词条名]] 插入维基内链，禁止 emoji）">${escapeHTML(block.text || '')}</textarea>`;
+            } else if (block.type === 'ul') {
+                bodyHtml = `<textarea data-wblock-idx="${bIdx}" data-wblock-field="itemsText" placeholder="每行代表一条列表项（支持 [[词条名]] 内链）">${escapeHTML((block.items || []).join('\n'))}</textarea>`;
+            } else if (block.type === 'quote') {
+                bodyHtml = `
+                    <textarea data-wblock-idx="${bIdx}" data-wblock-field="text" placeholder="引用正文">${escapeHTML(block.text || '')}</textarea>
+                    <input type="text" style="margin-top:8px;" value="${escapeHTML(block.cite || '')}" data-wblock-idx="${bIdx}" data-wblock-field="cite" placeholder="出处署名（可选）">
+                `;
+            } else if (block.type === 'table') {
+                const headers = Array.isArray(block.headers) ? block.headers : ['列 1', '列 2'];
+                const rows = Array.isArray(block.rows) ? block.rows : [];
+                bodyHtml = `
+                    <div class="inline-actions" style="margin-bottom:8px;">
+                        <button type="button" class="btn btn-xs" data-wtable-addcol="${bIdx}">+ 加一列</button>
+                        <button type="button" class="btn btn-xs" data-wtable-delcol="${bIdx}" ${headers.length <= 1 ? 'disabled' : ''}>- 删末列</button>
+                        <button type="button" class="btn btn-xs" data-wtable-addrow="${bIdx}">+ 加一行</button>
+                    </div>
+                    <div class="wiki-table-editor-scroll">
+                        <table class="wiki-table-editor">
+                            <thead>
+                                <tr>
+                                    ${headers.map((h, cIdx) => `<th><input type="text" value="${escapeHTML(h)}" data-wtable-head="${bIdx}:${cIdx}" placeholder="表头"></th>`).join('')}
+                                    <th style="min-width:60px;">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rows.map((row, rIdx) => `
+                                    <tr>
+                                        ${headers.map((_, cIdx) => `<td><input type="text" value="${escapeHTML(row[cIdx] || '')}" data-wtable-cell="${bIdx}:${rIdx}:${cIdx}" placeholder="单元格"></td>`).join('')}
+                                        <td><button type="button" class="btn btn-danger btn-xs" data-wtable-delrow="${bIdx}:${rIdx}">删行</button></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (block.type === 'img') {
+                const previewSrc = resolveAdminImagePreview(block.src);
+                const origAttr = block.src ? ` data-orig-src="${escapeHTML(normalizeImageSrc(block.src))}"` : '';
+                const thumb = previewSrc
+                    ? `<img class="img-block-thumb" src="${escapeHTML(previewSrc)}"${origAttr} alt="">`
+                    : `<div class="img-block-empty">未设图片</div>`;
+                bodyHtml = `
+                    <div class="img-block-grid">
+                        ${thumb}
+                        <div class="img-block-fields">
+                            <div class="inline-actions">
+                                <button type="button" class="btn btn-accent btn-xs" data-upload-wblock-img="${bIdx}">上传图片</button>
+                                <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" class="hidden" data-wblock-img-input="${bIdx}">
+                                <span style="font-size:12px; color:var(--ink-muted);">上传到仓库 images/wiki/ 或填写现有路径</span>
+                            </div>
+                            <input type="text" value="${escapeHTML(block.src || '')}" data-wblock-idx="${bIdx}" data-wblock-field="src" placeholder="images/...">
+                            <input type="text" value="${escapeHTML(block.caption || '')}" data-wblock-idx="${bIdx}" data-wblock-field="caption" placeholder="图片说明（可选）">
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="block-card" data-wblock-card="${bIdx}">
+                    <div class="block-card-head">
+                        <span class="block-tag-pill block-tag-p">#${bIdx + 1} · ${label}</span>
+                        <div class="block-actions">
+                            <button type="button" class="btn btn-xs" data-move-wblock="${bIdx}:-1" ${bIdx === 0 ? 'disabled' : ''}>上移</button>
+                            <button type="button" class="btn btn-xs" data-move-wblock="${bIdx}:1" ${bIdx === total - 1 ? 'disabled' : ''}>下移</button>
+                            <button type="button" class="btn btn-danger btn-xs" data-del-wblock="${bIdx}">删</button>
+                        </div>
+                    </div>
+                    ${bodyHtml}
+                </div>
+            `;
+        }
+
+        function renderWikiEditorColumn() {
+            const col = document.getElementById('wikiEditorColumn');
+            if (!col) return;
+            const entry = getCurrentWikiEntry();
+            if (!entry) {
+                col.innerHTML = '<div class="panel-card"><p class="panel-hint" style="margin-bottom:0;">请在上方选择或新建一篇百科词条。</p></div>';
+                return;
+            }
+
+            const catOptions = (wikiState.categories || []).map(c =>
+                `<option value="${escapeHTML(c.id)}"${entry.category === c.id ? ' selected' : ''}>${escapeHTML(c.label)}</option>`
+            ).join('');
+
+            const ib = entry.infobox || { title: '', image: '', caption: '', rows: [] };
+            const ibThumbSrc = resolveAdminImagePreview(ib.image);
+            const ibOrigAttr = ib.image ? ` data-orig-src="${escapeHTML(normalizeImageSrc(ib.image))}"` : '';
+            const ibThumbHtml = ibThumbSrc
+                ? `<img id="wikiCoverThumb" class="cover-thumb" src="${escapeHTML(ibThumbSrc)}"${ibOrigAttr} alt="信息框配图">`
+                : `<div id="wikiCoverThumb" class="cover-thumb-empty">暂无配图</div>`;
+
+            const ibRowsHtml = (ib.rows || []).map((r, rIdx) => `
+                <div class="wiki-infobox-row-edit">
+                    <input type="text" value="${escapeHTML(r.label || '')}" data-ib-row="${rIdx}" data-ib-field="label" placeholder="属性名（如 别称）">
+                    <input type="text" value="${escapeHTML(r.value || '')}" data-ib-row="${rIdx}" data-ib-field="value" placeholder="属性值（支持 [[内链]]）">
+                    <button type="button" class="btn btn-xs" data-move-ib-row="${rIdx}:-1" ${rIdx === 0 ? 'disabled' : ''}>上</button>
+                    <button type="button" class="btn btn-xs" data-move-ib-row="${rIdx}:1" ${rIdx === ib.rows.length - 1 ? 'disabled' : ''}>下</button>
+                    <button type="button" class="btn btn-danger btn-xs" data-del-ib-row="${rIdx}">删</button>
+                </div>
+            `).join('') || '<p class="panel-hint">暂无信息框属性行，可点击下方按钮添加。</p>';
+
+            const blocks = Array.isArray(entry.blocks) ? entry.blocks : [];
+            const blocksHtml = blocks.map((b, i) => renderWikiBlockCard(b, i, blocks.length)).join('')
+                || '<p class="panel-hint">正文暂无内容块。</p>';
+
+            const refs = Array.isArray(entry.references) ? entry.references : [];
+            const refsHtml = refs.map((rf, i) => `
+                <div class="wiki-infobox-row-edit" style="grid-template-columns: 1fr 1fr auto;">
+                    <input type="text" value="${escapeHTML(rf.label || '')}" data-ref-idx="${i}" data-ref-field="label" placeholder="参考资料名称">
+                    <input type="text" value="${escapeHTML(rf.url || '')}" data-ref-idx="${i}" data-ref-field="url" placeholder="链接（如 history.html 或 https://...）">
+                    <button type="button" class="btn btn-danger btn-xs" data-del-ref="${i}">删</button>
+                </div>
+            `).join('') || '<p class="panel-hint" style="margin-bottom:6px;">暂无参考资料条目。</p>';
+
+            col.innerHTML = `
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">词条基础信息</h2>
+                        <a href="wiki.html?slug=${encodeURIComponent(entry.slug)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">打开百科页</a>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="wikiTitleInput">词条标题</label>
+                            <input type="text" id="wikiTitleInput" value="${escapeHTML(entry.title)}" data-wiki-field="title" placeholder="例如：杂化工程">
+                        </div>
+                        <div class="field">
+                            <label for="wikiSlugInput">URL Slug（英文/数字/连字符）</label>
+                            <input type="text" id="wikiSlugInput" value="${escapeHTML(entry.slug)}" data-wiki-field="slug" placeholder="例如：hybridization">
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="wikiCatSelect">所属分类</label>
+                            <select id="wikiCatSelect" data-wiki-field="category">${catOptions}</select>
+                        </div>
+                        <div class="field">
+                            <label for="wikiDateInput">更新日期</label>
+                            <input type="date" id="wikiDateInput" value="${escapeHTML(entry.updatedAt)}" data-wiki-field="updatedAt">
+                        </div>
+                        <div class="field">
+                            <label for="wikiAuthorInput">整理者 / 作者</label>
+                            <input type="text" id="wikiAuthorInput" value="${escapeHTML(entry.author)}" data-wiki-field="author" placeholder="例如：lxy, 1c39f49769">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="wikiAliasesInput">别称 / 搜索别名（英文逗号分隔）</label>
+                            <input type="text" id="wikiAliasesInput" value="${escapeHTML((entry.aliases || []).join(', '))}" data-wiki-field="aliasesText" placeholder="例如：sp3, sp3学">
+                        </div>
+                        <div class="field">
+                            <label for="wikiTagsInput">标签（英文逗号分隔）</label>
+                            <input type="text" id="wikiTagsInput" value="${escapeHTML((entry.tags || []).join(', '))}" data-wiki-field="tagsText" placeholder="例如：城市规划, 2026">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="wikiSummaryInput">导语摘要（显示在目录与正文开头，支持 [[词条名]] 内链）</label>
+                        <textarea id="wikiSummaryInput" data-wiki-field="summary" placeholder="简要概括该词条的核心定义、背景与地位...">${escapeHTML(entry.summary)}</textarea>
+                    </div>
+                    <label class="check-row">
+                        <input type="checkbox" id="wikiFeaturedChk"${entry.featured ? ' checked' : ''}>
+                        <span>设为百科首页“推荐词条”展示</span>
+                    </label>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">右侧维基信息框（Infobox）</h2>
+                    </div>
+                    <div class="field">
+                        <label for="wikiIbTitleInput">信息框顶部标题</label>
+                        <input type="text" id="wikiIbTitleInput" value="${escapeHTML(ib.title || '')}" data-ib-meta="title" placeholder="留空则默认使用词条标题">
+                    </div>
+                    <div class="cover-editor-box" style="margin-bottom:14px;">
+                        ${ibThumbHtml}
+                        <div class="cover-controls">
+                            <input type="text" id="wikiIbImgInput" value="${escapeHTML(ib.image || '')}" data-ib-meta="image" placeholder="信息框图片路径（如 images/history/...）">
+                            <input type="text" id="wikiIbCapInput" value="${escapeHTML(ib.caption || '')}" data-ib-meta="caption" placeholder="图片注释（可选）">
+                            <div class="inline-actions">
+                                <button type="button" class="btn btn-accent btn-xs" id="btnUploadWikiCover">上传配图</button>
+                                <input type="file" id="wikiCoverInput" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" class="hidden">
+                                <button type="button" class="btn btn-xs" id="btnClearWikiCover">清空配图</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field" style="margin-bottom:8px;">
+                        <label>关键属性键值对（右侧表格展示）</label>
+                    </div>
+                    <div id="wikiIbRowsContainer">${ibRowsHtml}</div>
+                    <button type="button" class="btn btn-sm" id="btnAddIbRow">+ 添加信息框属性行</button>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">正文章节与多模态区块（共 ${blocks.length} 块）</h2>
+                    </div>
+                    <div class="blocks-container">${blocksHtml}</div>
+                    <div class="blocks-footer-bar">
+                        <button type="button" class="btn btn-sm" data-add-wblock="h2">+ 二级标题 (H2)</button>
+                        <button type="button" class="btn btn-sm" data-add-wblock="h3">+ 三级标题 (H3)</button>
+                        <button type="button" class="btn btn-sm" data-add-wblock="p">+ 正文段落</button>
+                        <button type="button" class="btn btn-sm" data-add-wblock="ul">+ 列表</button>
+                        <button type="button" class="btn btn-sm" data-add-wblock="quote">+ 引用</button>
+                        <button type="button" class="btn btn-sm" data-add-wblock="table">+ 表格</button>
+                        <button type="button" class="btn btn-sm" data-add-wblock="img">+ 插图</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2 class="panel-title">参见与参考资料</h2>
+                    </div>
+                    <div class="field">
+                        <label for="wikiRelatedInput">参见相关词条 Slug 或标题（英文逗号分隔）</label>
+                        <input type="text" id="wikiRelatedInput" value="${escapeHTML((entry.related || []).join(', '))}" data-wiki-field="relatedText" placeholder="例如：landmarks, regions-overview">
+                    </div>
+                    <div class="field" style="margin-bottom:8px;"><label>参考资料列表</label></div>
+                    <div>${refsHtml}</div>
+                    <button type="button" class="btn btn-sm" id="btnAddWikiRef">+ 添加参考资料</button>
+                </div>
+            `;
+        }
+
+        function renderWikiLivePreview() {
+            const wrap = document.getElementById('wikiLivePreview');
+            if (!wrap) return;
+            const entry = getCurrentWikiEntry();
+            if (!entry) {
+                wrap.innerHTML = '<p class="panel-hint" style="margin-bottom:0;">暂无可预览的百科词条。</p>';
+                return;
+            }
+            const ib = entry.infobox || {};
+            const ibImgSrc = resolveAdminImagePreview(ib.image);
+            const ibImgOrig = ib.image ? ` data-orig-src="${escapeHTML(normalizeImageSrc(ib.image))}"` : '';
+            const ibHtml = (ib.title || ibImgSrc || (ib.rows && ib.rows.length)) ? `
+                <div class="pv-wiki-infobox">
+                    <div class="pv-wiki-infobox-head">${escapeHTML(ib.title || entry.title || '信息框')}</div>
+                    ${ibImgSrc ? `<img class="pv-wiki-infobox-img" src="${escapeHTML(ibImgSrc)}"${ibImgOrig} alt="">` : ''}
+                    ${ib.caption ? `<div class="pv-wiki-infobox-cap">${escapeHTML(ib.caption)}</div>` : ''}
+                    ${(ib.rows || []).filter(r => r.label || r.value).map(r => `
+                        <div class="pv-wiki-infobox-row">
+                            <div class="pv-wiki-infobox-label">${escapeHTML(r.label)}</div>
+                            <div>${renderWikiRichPreview(r.value)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            let h2Num = 0;
+            const blocksHtml = (entry.blocks || []).map(b => {
+                if (b.type === 'h2') {
+                    h2Num++;
+                    return `<div class="pv-wiki-h2">${h2Num}. ${escapeHTML(b.text)}</div>`;
+                }
+                if (b.type === 'h3') return `<div class="pv-wiki-h3">${escapeHTML(b.text)}</div>`;
+                if (b.type === 'p') return `<p class="pv-wiki-p">${renderWikiRichPreview(b.text)}</p>`;
+                if (b.type === 'ul') return `<ul class="pv-wiki-ul">${(b.items || []).map(it => `<li>${renderWikiRichPreview(it)}</li>`).join('')}</ul>`;
+                if (b.type === 'quote') return `<blockquote class="pv-wiki-quote">${renderWikiRichPreview(b.text)}${b.cite ? `<div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">— ${escapeHTML(b.cite)}</div>` : ''}</blockquote>`;
+                if (b.type === 'table') {
+                    const hs = b.headers || [];
+                    const rs = b.rows || [];
+                    return `<div class="pv-wiki-table-wrap"><table class="pv-wiki-table"><thead><tr>${hs.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead><tbody>${rs.map(r => `<tr>${hs.map((_, i) => `<td>${renderWikiRichPreview(r[i] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+                }
+                if (b.type === 'img') {
+                    const src = resolveAdminImagePreview(b.src);
+                    const orig = b.src ? ` data-orig-src="${escapeHTML(normalizeImageSrc(b.src))}"` : '';
+                    return src ? `<div style="margin:10px 0;"><img style="width:100%; border-radius:4px; border:1px solid var(--hairline);" src="${escapeHTML(src)}"${orig} alt="">${b.caption ? `<div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">${escapeHTML(b.caption)}</div>` : ''}</div>` : '';
+                }
+                return '';
+            }).join('');
+
+            wrap.innerHTML = `
+                <div class="pv-wiki-wrap">
+                    <div class="pv-wiki-title">${escapeHTML(entry.title || '（未命名词条）')}</div>
+                    <div class="pv-wiki-meta">
+                        <span>分类：${escapeHTML(getWikiCategoryLabel(entry.category))}</span>
+                        ${(entry.aliases || []).length ? `<span>别称：${escapeHTML(entry.aliases.join(' / '))}</span>` : ''}
+                        <span>更新：${escapeHTML(entry.updatedAt || '')}</span>
+                    </div>
+                    ${ibHtml}
+                    <p class="pv-wiki-p" style="color:var(--ink-primary);">${renderWikiRichPreview(entry.summary)}</p>
+                    ${blocksHtml}
+                </div>
+            `;
+        }
+
+        function renderWikiAll() {
+            renderWikiFilterOptions();
+            renderWikiEntryList();
+            renderWikiEditorColumn();
+            renderWikiLivePreview();
+        }
+
+        function createNewWikiEntry(initialTitle) {
+            const title = String(initialTitle || '新建百科词条').trim() || '新建百科词条';
+            const slug = makeUniqueWikiSlug(title);
+            const defaultCat = wikiState.categories[1]?.id || wikiState.categories[0]?.id || 'build';
+            const newEntry = {
+                slug,
+                title,
+                aliases: [],
+                category: defaultCat,
+                tags: [],
+                summary: '',
+                updatedAt: todayString(),
+                author: '',
+                featured: false,
+                infobox: {
+                    title,
+                    image: '',
+                    caption: '',
+                    rows: [{ label: '所属类别', value: getWikiCategoryLabel(defaultCat) }]
+                },
+                blocks: [
+                    { type: 'h2', text: '概述' },
+                    { type: 'p', text: '' }
+                ],
+                related: [],
+                references: []
+            };
+            wikiState.entries.unshift(newEntry);
+            selectedWikiSlug = slug;
+            renderWikiAll();
+            setWikiDirty(true);
+            showToast(`已新建词条「${escapeHTML(title)}」（slug: ${escapeHTML(slug)}）。`);
+        }
+
+        function validateAndPrepareWiki() {
+            const errors = [];
+            const usedSlugs = new Set();
+            const catIds = new Set((wikiState.categories || []).map(c => c.id));
+            const prepared = (wikiState.entries || []).map((raw, idx) => {
+                const slug = String(raw.slug || '').trim().toLowerCase();
+                const title = String(raw.title || '').trim();
+                const summary = String(raw.summary || '').trim();
+                if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+                    errors.push(`第 ${idx + 1} 篇词条 slug「${slug || '空'}」格式无效（仅支持小写字母、数字和连字符）`);
+                } else if (usedSlugs.has(slug)) {
+                    errors.push(`词条 slug「${slug}」重复`);
+                }
+                usedSlugs.add(slug);
+                if (!title) errors.push(`词条（${slug || '未命名'}）缺少标题`);
+                if (!summary) errors.push(`词条「${title || slug}」缺少导语摘要`);
+                if (EMOJI_REGEX.test(title) || EMOJI_REGEX.test(summary)) {
+                    errors.push(`词条「${title || slug}」标题或摘要包含 emoji，请删除`);
+                }
+
+                const ib = raw.infobox || {};
+                const cleanIb = {
+                    title: String(ib.title || title).trim(),
+                    image: normalizeImageSrc(ib.image),
+                    caption: String(ib.caption || '').trim(),
+                    rows: (ib.rows || [])
+                        .map(r => ({ label: String(r?.label || '').trim(), value: String(r?.value || '').trim() }))
+                        .filter(r => r.label || r.value)
+                };
+
+                const cleanBlocks = [];
+                (raw.blocks || []).forEach(b => {
+                    if (!b) return;
+                    if (b.type === 'h2' || b.type === 'h3') {
+                        const t = String(b.text || '').trim();
+                        if (t) cleanBlocks.push({ type: b.type, text: t });
+                    } else if (b.type === 'ul') {
+                        const items = (b.items || []).map(x => String(x || '').trim()).filter(Boolean);
+                        if (items.length) cleanBlocks.push({ type: 'ul', items });
+                    } else if (b.type === 'quote') {
+                        const t = String(b.text || '').trim();
+                        if (t) {
+                            const qObj = { type: 'quote', text: t };
+                            const cite = String(b.cite || '').trim();
+                            if (cite) qObj.cite = cite;
+                            cleanBlocks.push(qObj);
+                        }
+                    } else if (b.type === 'table') {
+                        const hs = (b.headers || []).map(x => String(x || '').trim());
+                        const rs = (b.rows || []).map(r => hs.map((_, i) => String((r && r[i]) || '').trim()));
+                        if (hs.length && rs.length) cleanBlocks.push({ type: 'table', headers: hs, rows: rs });
+                    } else if (b.type === 'img') {
+                        const src = normalizeImageSrc(b.src);
+                        if (src) cleanBlocks.push({ type: 'img', src, caption: String(b.caption || '').trim() });
+                    } else {
+                        const t = String(b.text || '').trim();
+                        if (t) cleanBlocks.push({ type: 'p', text: t });
+                    }
+                });
+                if (cleanBlocks.length === 0) {
+                    errors.push(`词条「${title || slug}」至少需要一段非空正文`);
+                }
+
+                return {
+                    slug,
+                    title,
+                    aliases: (raw.aliases || []).map(x => String(x || '').trim()).filter(Boolean),
+                    category: catIds.has(raw.category) ? raw.category : (wikiState.categories[0]?.id || 'build'),
+                    tags: (raw.tags || []).map(x => String(x || '').trim()).filter(Boolean),
+                    summary,
+                    updatedAt: /^\d{4}-\d{2}-\d{2}$/.test(String(raw.updatedAt || '')) ? raw.updatedAt : todayString(),
+                    author: String(raw.author || '').trim(),
+                    featured: Boolean(raw.featured),
+                    infobox: cleanIb,
+                    blocks: cleanBlocks,
+                    related: (raw.related || []).map(x => String(x || '').trim()).filter(Boolean),
+                    references: (raw.references || [])
+                        .map(rf => ({ label: String(rf?.label || '').trim(), url: String(rf?.url || '').trim() }))
+                        .filter(rf => rf.label)
+                };
+            });
+
+            if (errors.length > 0) {
+                throw new Error(errors.join('；'));
+            }
+            wikiState.entries = prepared;
+            if (!wikiState.entries.some(e => e.slug === selectedWikiSlug)) {
+                selectedWikiSlug = wikiState.entries[0]?.slug || '';
+            }
+            renderWikiAll();
+        }
+
+        function buildWikiOutputJSON() {
+            validateAndPrepareWiki();
+            wikiState.updatedAt = new Date().toISOString();
+            return JSON.stringify(wikiState, null, 2) + '\n';
+        }
+
+        // 百科工具栏与编辑器事件委托（输入不重建输入框 DOM）
+        document.getElementById('btnAddWikiEntry').addEventListener('click', () => {
+            createNewWikiEntry('新建百科词条');
+        });
+
+        document.getElementById('wikiFilterCat').addEventListener('change', (e) => {
+            wikiFilterCat = e.target.value || 'all';
+            renderWikiEntryList();
+        });
+
+        document.getElementById('wikiSearchInput').addEventListener('input', (e) => {
+            wikiSearchQuery = e.target.value || '';
+            renderWikiEntryList();
+        });
+
+        document.getElementById('wikiEntryList').addEventListener('click', (e) => {
+            const selBtn = e.target.closest('[data-select-wiki]');
+            if (selBtn) {
+                selectedWikiSlug = selBtn.getAttribute('data-select-wiki') || '';
+                renderWikiEntryList();
+                renderWikiEditorColumn();
+                renderWikiLivePreview();
+                return;
+            }
+            const delBtn = e.target.closest('[data-del-wiki]');
+            if (delBtn) {
+                const slug = delBtn.getAttribute('data-del-wiki') || '';
+                const idx = wikiState.entries.findIndex(x => x.slug === slug);
+                if (idx < 0) return;
+                const target = wikiState.entries[idx];
+                if (!confirm(`确定删除百科词条「${target.title || target.slug}」？`)) return;
+                wikiState.entries.splice(idx, 1);
+                if (selectedWikiSlug === slug) {
+                    selectedWikiSlug = wikiState.entries[Math.min(idx, wikiState.entries.length - 1)]?.slug || '';
+                }
+                renderWikiAll();
+                setWikiDirty(true);
+            }
+        });
+
+        const wikiEditorCol = document.getElementById('wikiEditorColumn');
+        function handleWikiInput(e) {
+            const entry = getCurrentWikiEntry();
+            if (!entry) return;
+            const t = e.target;
+
+            if (t.id === 'wikiFeaturedChk') {
+                entry.featured = Boolean(t.checked);
+                setWikiDirty(true);
+                updateActiveWikiRowSummary();
+                renderWikiLivePreview();
+                return;
+            }
+
+            const wField = t.getAttribute('data-wiki-field');
+            if (wField) {
+                if (wField === 'slug') {
+                    const prevSlug = entry.slug;
+                    const nextSlug = String(t.value || '').trim().toLowerCase();
+                    entry.slug = nextSlug;
+                    if (selectedWikiSlug === prevSlug) selectedWikiSlug = nextSlug;
+                    const row = Array.from(document.querySelectorAll('#wikiEntryList [data-wiki-row]')).find(el => el.getAttribute('data-wiki-row') === prevSlug);
+                    if (row) {
+                        row.setAttribute('data-wiki-row', nextSlug);
+                        row.querySelectorAll('[data-select-wiki],[data-del-wiki]').forEach(btn => {
+                            if (btn.hasAttribute('data-select-wiki')) btn.setAttribute('data-select-wiki', nextSlug);
+                            if (btn.hasAttribute('data-del-wiki')) btn.setAttribute('data-del-wiki', nextSlug);
+                        });
+                    }
+                } else if (wField === 'aliasesText') {
+                    entry.aliases = String(t.value || '').split(/[,，]/).map(x => x.trim()).filter(Boolean);
+                } else if (wField === 'tagsText') {
+                    entry.tags = String(t.value || '').split(/[,，]/).map(x => x.trim()).filter(Boolean);
+                } else if (wField === 'relatedText') {
+                    entry.related = String(t.value || '').split(/[,，]/).map(x => x.trim()).filter(Boolean);
+                } else {
+                    entry[wField] = t.value;
+                }
+                setWikiDirty(true);
+                updateActiveWikiRowSummary();
+                renderWikiLivePreview();
+                return;
+            }
+
+            const ibMeta = t.getAttribute('data-ib-meta');
+            if (ibMeta) {
+                entry.infobox = entry.infobox || { title: '', image: '', caption: '', rows: [] };
+                entry.infobox[ibMeta] = t.value;
+                if (ibMeta === 'image') {
+                    const thumb = document.getElementById('wikiCoverThumb');
+                    if (thumb) syncThumbElement(thumb, t.value, 'cover-thumb', '信息框配图', '暂无配图');
+                }
+                setWikiDirty(true);
+                renderWikiLivePreview();
+                return;
+            }
+
+            const ibRowIdx = t.getAttribute('data-ib-row');
+            if (ibRowIdx !== null) {
+                const idx = Number(ibRowIdx);
+                const field = t.getAttribute('data-ib-field');
+                if (entry.infobox && entry.infobox.rows && entry.infobox.rows[idx] && field) {
+                    entry.infobox.rows[idx][field] = t.value;
+                    setWikiDirty(true);
+                    renderWikiLivePreview();
+                }
+                return;
+            }
+
+            const bIdxAttr = t.getAttribute('data-wblock-idx');
+            if (bIdxAttr !== null) {
+                const bIdx = Number(bIdxAttr);
+                const field = t.getAttribute('data-wblock-field');
+                const block = entry.blocks && entry.blocks[bIdx];
+                if (block && field) {
+                    if (field === 'itemsText') {
+                        block.items = String(t.value || '').split(/\r?\n/);
+                    } else {
+                        block[field] = t.value;
+                    }
+                    if (field === 'src' && block.type === 'img') {
+                        const card = wikiEditorCol.querySelector(`[data-wblock-card="${bIdx}"]`);
+                        const thumb = card && card.querySelector('.img-block-thumb, .img-block-empty');
+                        if (thumb) syncThumbElement(thumb, t.value, 'img-block-thumb', '', '未设图片');
+                    }
+                    setWikiDirty(true);
+                    renderWikiLivePreview();
+                }
+                return;
+            }
+
+            const thSpec = t.getAttribute('data-wtable-head');
+            if (thSpec) {
+                const [bIdxStr, cIdxStr] = thSpec.split(':');
+                const block = entry.blocks[Number(bIdxStr)];
+                if (block && block.headers) {
+                    block.headers[Number(cIdxStr)] = t.value;
+                    setWikiDirty(true);
+                    renderWikiLivePreview();
+                }
+                return;
+            }
+
+            const tdSpec = t.getAttribute('data-wtable-cell');
+            if (tdSpec) {
+                const [bIdxStr, rIdxStr, cIdxStr] = tdSpec.split(':');
+                const block = entry.blocks[Number(bIdxStr)];
+                if (block && block.rows && block.rows[Number(rIdxStr)]) {
+                    block.rows[Number(rIdxStr)][Number(cIdxStr)] = t.value;
+                    setWikiDirty(true);
+                    renderWikiLivePreview();
+                }
+                return;
+            }
+
+            const refIdxAttr = t.getAttribute('data-ref-idx');
+            if (refIdxAttr !== null) {
+                const rIdx = Number(refIdxAttr);
+                const field = t.getAttribute('data-ref-field');
+                if (entry.references && entry.references[rIdx] && field) {
+                    entry.references[rIdx][field] = t.value;
+                    setWikiDirty(true);
+                    renderWikiLivePreview();
+                }
+            }
+        }
+
+        wikiEditorCol.addEventListener('input', handleWikiInput);
+        wikiEditorCol.addEventListener('change', (e) => {
+            const t = e.target;
+            if (t.id === 'wikiCoverInput') {
+                const entry = getCurrentWikiEntry();
+                const file = t.files && t.files[0];
+                if (!entry || !file) return;
+                uploadWikiImages([file], entry).then(res => {
+                    if (res.length) {
+                        entry.infobox = entry.infobox || { title: entry.title, image: '', caption: '', rows: [] };
+                        entry.infobox.image = res[0].repoPath;
+                        renderWikiEditorColumn();
+                        renderWikiLivePreview();
+                        setWikiDirty(true);
+                        showToast('已上传信息框配图：' + escapeHTML(res[0].repoPath));
+                    }
+                }).catch(err => showToast('上传失败：' + escapeHTML(err.message), true));
+                t.value = '';
+                return;
+            }
+            if (t.hasAttribute('data-wblock-img-input')) {
+                const entry = getCurrentWikiEntry();
+                const bIdx = Number(t.getAttribute('data-wblock-img-input'));
+                const file = t.files && t.files[0];
+                if (!entry || !file || !entry.blocks[bIdx]) return;
+                uploadWikiImages([file], entry).then(res => {
+                    if (res.length) {
+                        entry.blocks[bIdx].src = res[0].repoPath;
+                        renderWikiEditorColumn();
+                        renderWikiLivePreview();
+                        setWikiDirty(true);
+                        showToast('已上传词条插图：' + escapeHTML(res[0].repoPath));
+                    }
+                }).catch(err => showToast('上传失败：' + escapeHTML(err.message), true));
+                t.value = '';
+                return;
+            }
+            handleWikiInput(e);
+        });
+
+        wikiEditorCol.addEventListener('click', (e) => {
+            const entry = getCurrentWikiEntry();
+            if (!entry) return;
+            const t = e.target;
+
+            if (t.id === 'btnUploadWikiCover') {
+                const inp = document.getElementById('wikiCoverInput');
+                if (inp) inp.click();
+                return;
+            }
+            if (t.id === 'btnClearWikiCover') {
+                if (entry.infobox) entry.infobox.image = '';
+                renderWikiEditorColumn();
+                renderWikiLivePreview();
+                setWikiDirty(true);
+                return;
+            }
+            if (t.id === 'btnAddIbRow') {
+                entry.infobox = entry.infobox || { title: entry.title, image: '', caption: '', rows: [] };
+                entry.infobox.rows.push({ label: '', value: '' });
+                renderWikiEditorColumn();
+                renderWikiLivePreview();
+                setWikiDirty(true);
+                return;
+            }
+            const moveIb = t.closest('[data-move-ib-row]');
+            if (moveIb) {
+                const [idxStr, dStr] = moveIb.getAttribute('data-move-ib-row').split(':');
+                const i = Number(idxStr), ni = i + Number(dStr);
+                const rows = entry.infobox?.rows || [];
+                if (ni >= 0 && ni < rows.length) {
+                    [rows[i], rows[ni]] = [rows[ni], rows[i]];
+                    renderWikiEditorColumn();
+                    renderWikiLivePreview();
+                    setWikiDirty(true);
+                }
+                return;
+            }
+            const delIb = t.closest('[data-del-ib-row]');
+            if (delIb) {
+                const i = Number(delIb.getAttribute('data-del-ib-row'));
+                entry.infobox?.rows?.splice(i, 1);
+                renderWikiEditorColumn();
+                renderWikiLivePreview();
+                setWikiDirty(true);
+                return;
+            }
+
+            const addWb = t.closest('[data-add-wblock]');
+            if (addWb) {
+                const type = addWb.getAttribute('data-add-wblock');
+                if (type === 'ul') entry.blocks.push({ type: 'ul', items: [''] });
+                else if (type === 'table') entry.blocks.push({ type: 'table', headers: ['项目', '说明'], rows: [['', '']] });
+                else if (type === 'img') entry.blocks.push({ type: 'img', src: '', caption: '' });
+                else if (type === 'quote') entry.blocks.push({ type: 'quote', text: '', cite: '' });
+                else entry.blocks.push({ type, text: '' });
+                renderWikiAll();
+                setWikiDirty(true);
+                return;
+            }
+            const moveWb = t.closest('[data-move-wblock]');
+            if (moveWb) {
+                const [iStr, dStr] = moveWb.getAttribute('data-move-wblock').split(':');
+                const i = Number(iStr), ni = i + Number(dStr);
+                if (ni >= 0 && ni < entry.blocks.length) {
+                    [entry.blocks[i], entry.blocks[ni]] = [entry.blocks[ni], entry.blocks[i]];
+                    renderWikiEditorColumn();
+                    renderWikiLivePreview();
+                    setWikiDirty(true);
+                }
+                return;
+            }
+            const delWb = t.closest('[data-del-wblock]');
+            if (delWb) {
+                const i = Number(delWb.getAttribute('data-del-wblock'));
+                entry.blocks.splice(i, 1);
+                renderWikiAll();
+                setWikiDirty(true);
+                return;
+            }
+
+            const upWbImg = t.closest('[data-upload-wblock-img]');
+            if (upWbImg) {
+                const idx = upWbImg.getAttribute('data-upload-wblock-img');
+                const inp = wikiEditorCol.querySelector(`[data-wblock-img-input="${idx}"]`);
+                if (inp) inp.click();
+                return;
+            }
+
+            const addCol = t.closest('[data-wtable-addcol]');
+            if (addCol) {
+                const b = entry.blocks[Number(addCol.getAttribute('data-wtable-addcol'))];
+                if (b && b.headers) {
+                    b.headers.push('新列');
+                    (b.rows || []).forEach(r => r.push(''));
+                    renderWikiEditorColumn();
+                    renderWikiLivePreview();
+                    setWikiDirty(true);
+                }
+                return;
+            }
+            const delCol = t.closest('[data-wtable-delcol]');
+            if (delCol) {
+                const b = entry.blocks[Number(delCol.getAttribute('data-wtable-delcol'))];
+                if (b && b.headers && b.headers.length > 1) {
+                    b.headers.pop();
+                    (b.rows || []).forEach(r => r.pop());
+                    renderWikiEditorColumn();
+                    renderWikiLivePreview();
+                    setWikiDirty(true);
+                }
+                return;
+            }
+            const addRow = t.closest('[data-wtable-addrow]');
+            if (addRow) {
+                const b = entry.blocks[Number(addRow.getAttribute('data-wtable-addrow'))];
+                if (b && b.headers) {
+                    b.rows = b.rows || [];
+                    b.rows.push(b.headers.map(() => ''));
+                    renderWikiEditorColumn();
+                    renderWikiLivePreview();
+                    setWikiDirty(true);
+                }
+                return;
+            }
+            const delRow = t.closest('[data-wtable-delrow]');
+            if (delRow) {
+                const [bStr, rStr] = delRow.getAttribute('data-wtable-delrow').split(':');
+                const b = entry.blocks[Number(bStr)];
+                if (b && b.rows) {
+                    b.rows.splice(Number(rStr), 1);
+                    renderWikiEditorColumn();
+                    renderWikiLivePreview();
+                    setWikiDirty(true);
+                }
+                return;
+            }
+
+            if (t.id === 'btnAddWikiRef') {
+                entry.references = entry.references || [];
+                entry.references.push({ label: '', url: '' });
+                renderWikiEditorColumn();
+                renderWikiLivePreview();
+                setWikiDirty(true);
+                return;
+            }
+            const delRef = t.closest('[data-del-ref]');
+            if (delRef) {
+                const i = Number(delRef.getAttribute('data-del-ref'));
+                entry.references?.splice(i, 1);
+                renderWikiEditorColumn();
+                renderWikiLivePreview();
+                setWikiDirty(true);
+            }
+        });
+
         // ==================== 导入 / 导出 JSON ====================
         document.getElementById('btnExport').addEventListener('click', () => {
             try {
-                const isHistoryMode = activeTab === 'history';
-                const jsonText = isHistoryMode ? buildHistoryOutputJSON() : buildOutputJSON();
-                const fileName = isHistoryMode ? 'mc-history.json' : 'mc-news.json';
-                const targetDesc = isHistoryMode ? 'data/mc-history.json' : 'data/mc-news.json';
+                const mode = activeTab === 'history' ? 'history' : (activeTab === 'wiki' ? 'wiki' : 'news');
+                const jsonText = mode === 'history'
+                    ? buildHistoryOutputJSON()
+                    : (mode === 'wiki' ? buildWikiOutputJSON() : buildOutputJSON());
+                const fileName = mode === 'history'
+                    ? 'mc-history.json'
+                    : (mode === 'wiki' ? 'mc-wiki.json' : 'mc-news.json');
+                const targetDesc = 'data/' + fileName;
                 const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -3845,7 +5224,8 @@
                 a.download = fileName;
                 a.click();
                 URL.revokeObjectURL(url);
-                if (isHistoryMode) setHistoryDirty(false);
+                if (mode === 'history') setHistoryDirty(false);
+                else if (mode === 'wiki') setWikiDirty(false);
                 else setNewsDirty(false);
                 showToast(`已导出 ${fileName}，覆盖保存到网站根目录 ${targetDesc} 即可生效。`);
             } catch (err) {
@@ -3867,6 +5247,12 @@
                     setNewsDirty(true);
                     switchTab('news');
                     showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + state.articles.length + ' 篇新闻）。');
+                } else if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.entries)) {
+                    normalizeWikiState(parsed);
+                    renderWikiAll();
+                    setWikiDirty(true);
+                    switchTab('wiki');
+                    showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + wikiState.entries.length + ' 篇百科词条）。');
                 } else if (parsed && Array.isArray(parsed.entries)) {
                     normalizeHistoryState(parsed);
                     renderHistoryAll();
@@ -3874,7 +5260,7 @@
                     switchTab('history');
                     showToast('已成功导入 ' + escapeHTML(file.name) + '（共 ' + historyState.entries.length + ' 个历史节点）。');
                 } else {
-                    throw new Error('JSON 缺少 articles（新闻）或 entries（历史）数组');
+                    throw new Error('JSON 缺少 articles（新闻）、entries（历史）或 categories+entries（百科）数组');
                 }
             } catch (err) {
                 showToast('导入失败：' + escapeHTML(err.message), true);
@@ -3893,6 +5279,7 @@
                         branch: parsed.branch || 'main',
                         path: parsed.path || 'data/mc-news.json',
                         historyPath: parsed.historyPath || 'data/mc-history.json',
+                        wikiPath: parsed.wikiPath || 'data/mc-wiki.json',
                         token: parsed.token || ''
                     };
                 }
@@ -3905,11 +5292,12 @@
                         branch: p.branch || 'main',
                         path: 'data/mc-news.json',
                         historyPath: 'data/mc-history.json',
+                        wikiPath: 'data/mc-wiki.json',
                         token: p.token || ''
                     };
                 }
             } catch (_) {}
-            return { repo: '', branch: 'main', path: 'data/mc-news.json', historyPath: 'data/mc-history.json', token: '' };
+            return { repo: '', branch: 'main', path: 'data/mc-news.json', historyPath: 'data/mc-history.json', wikiPath: 'data/mc-wiki.json', token: '' };
         }
 
         function loadGhConfig() {
@@ -3918,6 +5306,7 @@
             document.getElementById('ghBranch').value = cfg.branch || 'main';
             document.getElementById('ghPath').value = cfg.path || 'data/mc-news.json';
             document.getElementById('ghHistoryPath').value = cfg.historyPath || 'data/mc-history.json';
+            document.getElementById('ghWikiPath').value = cfg.wikiPath || 'data/mc-wiki.json';
             document.getElementById('ghToken').value = cfg.token || '';
         }
 
@@ -3927,6 +5316,7 @@
                 branch: document.getElementById('ghBranch').value.trim() || 'main',
                 path: document.getElementById('ghPath').value.trim() || 'data/mc-news.json',
                 historyPath: document.getElementById('ghHistoryPath').value.trim() || 'data/mc-history.json',
+                wikiPath: document.getElementById('ghWikiPath').value.trim() || 'data/mc-wiki.json',
                 token: document.getElementById('ghToken').value.trim()
             };
             localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
@@ -4046,8 +5436,10 @@
                 showToast('请先在“服务器与密码设置”中填写 GitHub 仓库与 Token，或点击“导出 JSON”手动更新。', true);
                 return;
             }
-            const publishNews = isNewsDirty || (!isHistoryDirty && activeTab !== 'history');
-            const publishHistory = isHistoryDirty || (!isNewsDirty && activeTab === 'history');
+            const anyDirty = isNewsDirty || isHistoryDirty || isWikiDirty;
+            const publishNews = isNewsDirty || (!anyDirty && activeTab !== 'history' && activeTab !== 'wiki');
+            const publishHistory = isHistoryDirty || (!anyDirty && activeTab === 'history');
+            const publishWiki = isWikiDirty || (!anyDirty && activeTab === 'wiki');
 
             const btn = document.getElementById('btnPublish');
             btn.disabled = true;
@@ -4056,6 +5448,7 @@
                 const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
                 const newsJson = publishNews ? buildOutputJSON() : null;
                 const histJson = publishHistory ? buildHistoryOutputJSON() : null;
+                const wikiJson = publishWiki ? buildWikiOutputJSON() : null;
 
                 const publishedLabels = [];
                 let lastCommitUrl = '';
@@ -4080,6 +5473,17 @@
                     localStorage.removeItem(HISTORY_DRAFT_KEY);
                     setHistoryDirty(false);
                     publishedLabels.push('历史编年史 (mc-history.json)');
+                }
+                if (wikiJson !== null) {
+                    lastCommitUrl = await publishFileToGitHub(
+                        cfg,
+                        cfg.wikiPath || 'data/mc-wiki.json',
+                        wikiJson,
+                        'Update MC wiki via admin console (' + stamp + ')'
+                    );
+                    localStorage.removeItem(WIKI_DRAFT_KEY);
+                    setWikiDirty(false);
+                    publishedLabels.push('百科词条 (mc-wiki.json)');
                 }
 
                 showToast(

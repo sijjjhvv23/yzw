@@ -3,273 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>介绍 - YzwCraft</title>
+    <meta http-equiv="refresh" content="0; url=wiki.html">
+    <title>服务器百科跳转 - YzwCraft</title>
     <link rel="stylesheet" href="styles/theme.css">
     <style>
-        .intro-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .intro-card {
-            position: relative;
-            display: flex;
-            align-items: flex-end;
-            min-height: 240px;
-            padding: 26px 28px;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid var(--hairline);
+        .redirect-wrap {
+            max-width: 560px;
+            margin: 80px auto;
+            padding: 32px;
             background-color: var(--bg-surface);
-            transition: border-color var(--duration-fast) var(--ease-out);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            text-align: center;
         }
 
-        .intro-card:hover {
-            border-color: var(--accent-border);
-        }
-
-        .card-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            transition: transform var(--duration-media) var(--ease-out);
-        }
-
-        .intro-card:hover .card-bg {
-            transform: scale(1.04);
-        }
-
-        .card-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to top,
-                rgba(14, 15, 17, 0.92) 0%,
-                rgba(14, 15, 17, 0.56) 52%,
-                rgba(14, 15, 17, 0.28) 100%
-            );
-            transition: background var(--duration-fast) var(--ease-out);
-        }
-
-        .intro-card:hover .card-overlay {
-            background: linear-gradient(
-                to top,
-                rgba(14, 15, 17, 0.94) 0%,
-                rgba(14, 15, 17, 0.68) 58%,
-                rgba(14, 15, 17, 0.36) 100%
-            );
-        }
-
-        .card-body {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .card-label {
-            font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+        .redirect-wrap h1 {
+            font-size: var(--text-heading);
             font-weight: 700;
-            letter-spacing: -0.02em;
             color: var(--ink-primary);
+            margin-bottom: 10px;
         }
 
-        .card-arrow {
-            font-size: var(--text-sm);
+        .redirect-wrap p {
+            font-size: var(--text-body);
             color: var(--ink-secondary);
-            transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+            margin-bottom: 22px;
         }
 
-        .intro-card:hover .card-arrow {
-            color: var(--accent);
-            transform: translateX(4px);
+        .redirect-link {
+            display: inline-block;
+            padding: 9px 20px;
+            border-radius: 2px;
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-size: var(--text-sm);
+            font-weight: 600;
         }
 
-        .bg-industry  { background-image: url(images/intro/industry.jpg),  linear-gradient(150deg, #25282c 0%, #15171a 100%); }
-        .bg-build     { background-image: url(images/intro/build.jpg),     linear-gradient(150deg, #1f2822 0%, #15171a 100%); }
-        .bg-transport { background-image: url(images/intro/transport.jpg), linear-gradient(150deg, #20262e 0%, #15171a 100%); }
-        .bg-region    { background-image: url(images/intro/region.jpg),    linear-gradient(150deg, #2b231e 0%, #15171a 100%); }
-        .bg-plugin    { background-image: url(images/intro/plugin.jpg),    linear-gradient(150deg, #22232c 0%, #15171a 100%); }
-        .bg-culture   { background-image: url(images/intro/culture.jpg),   linear-gradient(150deg, #1e2828 0%, #15171a 100%); }
-
-        @media (max-width: 960px) {
-            .intro-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .intro-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .intro-card {
-                min-height: 170px;
-                padding: 20px 22px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .intro-card,
-            .card-bg,
-            .card-overlay,
-            .card-arrow {
-                transition: none !important;
-            }
-
-            .intro-card:hover .card-bg,
-            .intro-card:hover .card-arrow {
-                transform: none;
-            }
+        .redirect-link:hover {
+            background-color: var(--accent-hover);
         }
     </style>
+    <script>
+        (function () {
+            var target = 'wiki.html' + (window.location.search || '') + (window.location.hash || '');
+            window.location.replace(target);
+        })();
+    </script>
 </head>
 <body>
-    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
-
-    <header class="site-header" id="siteHeader">
-        <div class="header-inner">
-            <a href="mc.html" class="brand">YzwCraft</a>
-
-            <div class="nav-cluster">
-                <nav aria-label="MC 主导航">
-                    <ul class="nav-links" id="navLinks">
-                        <li><a href="index.html">主站</a></li>
-                        <li><a href="mc.html">首页</a></li>
-                        <li><a href="news.html">新闻</a></li>
-                        <li class="nav-dropdown">
-                            <a href="intro.html" class="active">介绍</a>
-                            <ul class="dropdown-menu">
-                                <li><a href="intro-industry.html">工业</a></li>
-                                <li><a href="intro-build.html">建筑</a></li>
-                                <li><a href="intro-transport.html">交通</a></li>
-                                <li><a href="intro-region.html">区域</a></li>
-                                <li><a href="intro-plugin.html">插件</a></li>
-                                <li><a href="intro-culture.html">文化</a></li>
-                            </ul>
-                        </li>
-                        <li><a href="map.html">地图室</a></li>
-                        <li><a href="history.html">历史</a></li>
-                        <li><a href="gallery.html">图册</a></li>
-                        <li><a href="faq.html">常见问题</a></li>
-                    </ul>
-                </nav>
-
-                <a href="mc-admin.html" class="nav-admin">管理后台</a>
-
-                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main id="main-content" tabindex="-1" class="page-main">
+    <main class="page-main">
         <div class="container">
-            <div class="editorial-header">
-                <h1>服务器介绍</h1>
-                <p>从工业生电、建筑风貌到交通脉络与服务器文化</p>
-            </div>
-
-            <div class="intro-grid">
-                <a href="intro-industry.html" class="intro-card">
-                    <div class="card-bg bg-industry" aria-hidden="true"></div>
-                    <div class="card-overlay" aria-hidden="true"></div>
-                    <div class="card-body">
-                        <span class="card-label">工业</span>
-                        <span class="card-arrow" aria-hidden="true">进入 &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="intro-build.html" class="intro-card">
-                    <div class="card-bg bg-build" aria-hidden="true"></div>
-                    <div class="card-overlay" aria-hidden="true"></div>
-                    <div class="card-body">
-                        <span class="card-label">建筑</span>
-                        <span class="card-arrow" aria-hidden="true">进入 &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="intro-transport.html" class="intro-card">
-                    <div class="card-bg bg-transport" aria-hidden="true"></div>
-                    <div class="card-overlay" aria-hidden="true"></div>
-                    <div class="card-body">
-                        <span class="card-label">交通</span>
-                        <span class="card-arrow" aria-hidden="true">进入 &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="intro-region.html" class="intro-card">
-                    <div class="card-bg bg-region" aria-hidden="true"></div>
-                    <div class="card-overlay" aria-hidden="true"></div>
-                    <div class="card-body">
-                        <span class="card-label">区域</span>
-                        <span class="card-arrow" aria-hidden="true">进入 &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="intro-plugin.html" class="intro-card">
-                    <div class="card-bg bg-plugin" aria-hidden="true"></div>
-                    <div class="card-overlay" aria-hidden="true"></div>
-                    <div class="card-body">
-                        <span class="card-label">插件</span>
-                        <span class="card-arrow" aria-hidden="true">进入 &rarr;</span>
-                    </div>
-                </a>
-
-                <a href="intro-culture.html" class="intro-card">
-                    <div class="card-bg bg-culture" aria-hidden="true"></div>
-                    <div class="card-overlay" aria-hidden="true"></div>
-                    <div class="card-body">
-                        <span class="card-label">文化</span>
-                        <span class="card-arrow" aria-hidden="true">进入 &rarr;</span>
-                    </div>
-                </a>
+            <div class="redirect-wrap">
+                <h1>“介绍”栏目已升级为“服务器百科”</h1>
+                <p>正在自动跳转到 YzwCraft 百科页面；如果浏览器未自动跳转，请点击下方按钮。</p>
+                <a href="wiki.html" class="redirect-link" id="manualLink">前往 YzwCraft 百科</a>
             </div>
         </div>
     </main>
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span>&copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。</span>
-            <div class="footer-links">
-                <a href="mc.html">返回首页</a>
-                <a href="mc-admin.html">管理后台</a>
-            </div>
-        </div>
-    </footer>
-
     <script>
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-
-        function setMenuOpen(isOpen) {
-            navLinks.classList.toggle('open', isOpen);
-            hamburger.setAttribute('aria-expanded', String(isOpen));
-        }
-
-        hamburger.addEventListener('click', () => {
-            setMenuOpen(!navLinks.classList.contains('open'));
-        });
-
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => setMenuOpen(false));
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-                setMenuOpen(false);
-                hamburger.focus();
+        (function () {
+            var link = document.getElementById('manualLink');
+            if (link) {
+                link.href = 'wiki.html' + (window.location.search || '') + (window.location.hash || '');
             }
-        });
+        })();
     </script>
 </body>
 </html>

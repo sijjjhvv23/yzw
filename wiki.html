@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务器百科 - YzwCraft</title>
+    <link rel="stylesheet" href="styles/theme.css">
+    <style>
+        .wiki-main {
+            padding-block: 36px 84px;
+        }
+
+        /* Portal Toolbar & Search */
+        .wiki-hero-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--hairline);
+            margin-bottom: 28px;
+        }
+
+        .wiki-hero-title h1 {
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        .wiki-hero-title p {
+            font-size: var(--text-body);
+            color: var(--ink-muted);
+        }
+
+        .wiki-portal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            flex: 1 1 360px;
+            justify-content: flex-end;
+        }
+
+        .wiki-search-box {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 420px;
+        }
+
+        .wiki-search-input {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 4px;
+            border: 1px solid var(--hairline-strong);
+            background-color: var(--bg-input);
+            color: var(--ink-primary);
+            font-family: inherit;
+            font-size: var(--text-sm);
+            transition: border-color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-search-input:focus {
+            outline: 1px solid var(--accent);
+            border-color: var(--accent);
+        }
+
+        .wiki-search-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            z-index: 60;
+            max-height: 360px;
+            overflow-y: auto;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline-strong);
+            border-radius: 4px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .wiki-search-dropdown[hidden] {
+            display: none;
+        }
+
+        .wiki-suggest-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--hairline);
+            cursor: pointer;
+            transition: background-color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-suggest-item:last-child {
+            border-bottom: 0;
+        }
+
+        .wiki-suggest-item:hover,
+        .wiki-suggest-item.is-active {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .wiki-suggest-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 2px;
+        }
+
+        .wiki-suggest-title {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .wiki-suggest-cat {
+            font-size: 12px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .wiki-suggest-desc {
+            font-size: 12px;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wiki-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 14px;
+            border-radius: 2px;
+            border: 1px solid var(--accent-border);
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-action-btn:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        /* 6 Category Cards Grid */
+        .wiki-cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .wiki-cat-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 172px;
+            padding: 20px 22px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-surface);
+            transition: border-color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-cat-card:hover,
+        .wiki-cat-card.is-selected {
+            border-color: var(--accent-border);
+        }
+
+        .wiki-cat-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform var(--duration-media) var(--ease-out);
+        }
+
+        .wiki-cat-card:hover .wiki-cat-bg {
+            transform: scale(1.04);
+        }
+
+        .wiki-cat-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(14, 15, 17, 0.94) 0%,
+                rgba(14, 15, 17, 0.64) 55%,
+                rgba(14, 15, 17, 0.34) 100%
+            );
+        }
+
+        .wiki-cat-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .wiki-cat-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .wiki-cat-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .wiki-cat-count {
+            font-size: 12px;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .wiki-cat-desc {
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
+        }
+
+        /* Category Filter Chips */
+        .wiki-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 12px 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+        }
+
+        .wiki-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wiki-chip {
+            padding: 5px 12px;
+            border-radius: 2px;
+            border: 1px solid var(--hairline);
+            background-color: transparent;
+            color: var(--ink-secondary);
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-chip:hover {
+            border-color: var(--hairline-strong);
+            color: var(--ink-primary);
+        }
+
+        .wiki-chip.is-active {
+            border-color: var(--accent-border);
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .wiki-stats-note {
+            font-size: 12px;
+            color: var(--ink-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Portal Sections */
+        .wiki-section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--hairline);
+            margin-bottom: 18px;
+        }
+
+        .wiki-section-head h2 {
+            font-size: var(--text-heading);
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .wiki-section-head span {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .wiki-featured-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .wiki-entry-card {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 20px 22px;
+            transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-entry-card:hover {
+            border-color: var(--accent-border);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .wiki-entry-kicker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .wiki-entry-date {
+            color: var(--ink-muted);
+            font-weight: 400;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .wiki-entry-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        .wiki-entry-aliases {
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+        }
+
+        .wiki-entry-summary {
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
+            line-height: 1.65;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        .wiki-tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .wiki-tag {
+            padding: 2px 8px;
+            border-radius: 2px;
+            border: 1px solid var(--hairline);
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .wiki-directory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .wiki-dir-group {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 18px 20px;
+        }
+
+        .wiki-dir-group-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .wiki-dir-group-head a {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .wiki-dir-group-head a:hover {
+            color: var(--accent);
+        }
+
+        .wiki-dir-group-head span {
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .wiki-dir-item {
+            display: block;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .wiki-dir-item:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .wiki-dir-item-title {
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-bottom: 2px;
+        }
+
+        .wiki-dir-item:hover .wiki-dir-item-title {
+            color: var(--accent);
+        }
+
+        .wiki-dir-item-desc {
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wiki-empty-box {
+            padding: 36px 24px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            text-align: center;
+            color: var(--ink-muted);
+        }
+
+        /* ==================== Wikipedia Article View ==================== */
+        .wiki-article-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--hairline);
+            margin-bottom: 28px;
+        }
+
+        .wiki-breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .wiki-breadcrumb a {
+            color: var(--ink-secondary);
+        }
+
+        .wiki-breadcrumb a:hover {
+            color: var(--accent);
+        }
+
+        .wiki-breadcrumb-current {
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        .wiki-article-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wiki-article-search {
+            width: 220px;
+        }
+
+        .wiki-edit-btn {
+            padding: 7px 13px;
+            border-radius: 2px;
+            border: 1px solid var(--hairline-strong);
+            background-color: var(--bg-surface);
+            color: var(--ink-secondary);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            white-space: nowrap;
+            transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+        }
+
+        .wiki-edit-btn:hover {
+            border-color: var(--accent-border);
+            color: var(--accent);
+        }
+
+        .wiki-layout {
+            display: grid;
+            grid-template-columns: 228px minmax(0, 1fr);
+            gap: 36px;
+            align-items: start;
+        }
+
+        .wiki-rail {
+            position: sticky;
+            top: 88px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .wiki-rail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 16px;
+        }
+
+        .wiki-rail-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--hairline);
+            margin-bottom: 10px;
+        }
+
+        .wiki-toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .wiki-toc-link {
+            display: block;
+            padding: 5px 8px;
+            border-left: 2px solid transparent;
+            border-radius: 0 2px 2px 0;
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
+            line-height: 1.45;
+        }
+
+        .wiki-toc-link.is-sub {
+            padding-left: 20px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .wiki-toc-link:hover {
+            color: var(--ink-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .wiki-toc-link.toc-active {
+            color: var(--accent);
+            border-left-color: var(--accent);
+            background-color: var(--accent-soft);
+            font-weight: 600;
+        }
+
+        .wiki-sibling-link {
+            display: block;
+            padding: 5px 0;
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .wiki-sibling-link:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .wiki-sibling-link:hover,
+        .wiki-sibling-link.is-current {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .wiki-mobile-toc {
+            display: none;
+            margin-bottom: 20px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 12px 16px;
+        }
+
+        .wiki-mobile-toc summary {
+            cursor: pointer;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .wiki-mobile-toc .wiki-toc-list {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--hairline);
+        }
+
+        /* Article Content */
+        .wiki-article {
+            min-width: 0;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 30px 34px 36px;
+        }
+
+        .wiki-article-header {
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--hairline-strong);
+            margin-bottom: 22px;
+        }
+
+        .wiki-article-title {
+            font-size: clamp(1.75rem, 2.8vw, 2.15rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .wiki-article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 16px;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .wiki-meta-cat {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Wikipedia-style Right-Floated Infobox */
+        .wiki-infobox {
+            float: right;
+            width: 300px;
+            margin: 0 0 20px 26px;
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--hairline-strong);
+            border-radius: 4px;
+            overflow: hidden;
+            font-size: var(--text-sm);
+        }
+
+        .wiki-infobox-head {
+            padding: 10px 14px;
+            background-color: var(--bg-surface-hover);
+            border-bottom: 1px solid var(--hairline);
+            text-align: center;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .wiki-infobox-figure {
+            margin: 0;
+            padding: 12px 12px 10px;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .wiki-infobox-img-btn {
+            display: block;
+            width: 100%;
+            cursor: zoom-in;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid var(--hairline);
+        }
+
+        .wiki-infobox-img-btn img {
+            width: 100%;
+            max-height: 210px;
+            object-fit: cover;
+        }
+
+        .wiki-infobox-caption {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--ink-muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .wiki-infobox-rows {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .wiki-infobox-row {
+            display: table-row;
+        }
+
+        .wiki-infobox-row + .wiki-infobox-row .wiki-infobox-label,
+        .wiki-infobox-row + .wiki-infobox-row .wiki-infobox-value {
+            border-top: 1px solid var(--hairline);
+        }
+
+        .wiki-infobox-label,
+        .wiki-infobox-value {
+            display: table-cell;
+            padding: 8px 12px;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .wiki-infobox-label {
+            width: 34%;
+            font-weight: 600;
+            color: var(--ink-muted);
+            background-color: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid var(--hairline);
+        }
+
+        .wiki-infobox-value {
+            color: var(--ink-primary);
+            word-break: break-word;
+        }
+
+        /* Article Prose */
+        .wiki-prose::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .wiki-lead {
+            font-size: 1rem;
+            color: var(--ink-primary);
+            line-height: 1.78;
+            margin-bottom: 22px;
+        }
+
+        .wiki-h2 {
+            display: flow-root;
+            font-size: 1.3125rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--hairline-strong);
+            margin-top: 30px;
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        .wiki-h2-num {
+            color: var(--accent);
+            margin-right: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .wiki-h3 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-top: 22px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .wiki-p {
+            font-size: var(--text-body);
+            color: var(--ink-secondary);
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .wiki-ul {
+            margin: 8px 0 18px 20px;
+            list-style: disc;
+            color: var(--ink-secondary);
+        }
+
+        .wiki-ul li {
+            margin-bottom: 7px;
+            line-height: 1.72;
+        }
+
+        .wiki-quote {
+            display: flow-root;
+            margin: 16px 0;
+            padding: 12px 18px;
+            border-left: 3px solid var(--accent);
+            background-color: var(--bg-canvas);
+            border-radius: 0 4px 4px 0;
+            color: var(--ink-primary);
+            font-size: var(--text-body);
+            line-height: 1.75;
+        }
+
+        .wiki-quote cite {
+            display: block;
+            margin-top: 6px;
+            font-style: normal;
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .wiki-table-wrap {
+            max-width: 100%;
+            overflow-x: auto;
+            margin: 16px 0 20px;
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+        }
+
+        .wiki-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            font-size: var(--text-sm);
+            background-color: var(--bg-canvas);
+        }
+
+        .wiki-table th,
+        .wiki-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--hairline);
+            border-right: 1px solid var(--hairline);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        .wiki-table th:last-child,
+        .wiki-table td:last-child {
+            border-right: 0;
+        }
+
+        .wiki-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .wiki-table th {
+            background-color: var(--bg-surface-hover);
+            color: var(--ink-primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .wiki-table td {
+            color: var(--ink-secondary);
+        }
+
+        .wiki-figure {
+            display: flow-root;
+            margin: 18px 0 22px;
+            padding: 10px;
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            max-width: 680px;
+        }
+
+        .wiki-figure-btn {
+            display: block;
+            width: 100%;
+            cursor: zoom-in;
+        }
+
+        .wiki-figure img {
+            width: 100%;
+            border-radius: 2px;
+        }
+
+        .wiki-figure figcaption {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        /* Wikipedia Internal Cross Links */
+        .wiki-link {
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent-border);
+        }
+
+        .wiki-link:hover {
+            color: var(--accent-hover);
+            border-bottom-color: var(--accent-hover);
+        }
+
+        .wiki-link-missing {
+            color: var(--danger);
+            border-bottom: 1px dashed var(--danger-border);
+        }
+
+        .wiki-link-missing:hover {
+            border-bottom-color: var(--danger);
+        }
+
+        .wiki-bottom-section {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .wiki-bottom-section h2 {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 10px;
+        }
+
+        .wiki-ref-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: var(--text-sm);
+            color: var(--ink-secondary);
+            padding-left: 18px;
+            list-style: decimal;
+        }
+
+        .wiki-ref-list a {
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent-border);
+        }
+
+        .wiki-ref-list a:hover {
+            color: var(--accent-hover);
+        }
+
+        .wiki-catbar {
+            margin-top: 26px;
+            padding: 12px 16px;
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            font-size: var(--text-sm);
+            color: var(--ink-muted);
+        }
+
+        .wiki-catbar a {
+            color: var(--accent);
+        }
+
+        /* Image Lightbox Dialog */
+        .wiki-dialog {
+            margin: auto;
+            max-width: min(94vw, 1080px);
+            max-height: 92vh;
+            padding: 0;
+            border: 1px solid var(--hairline-strong);
+            border-radius: 4px;
+            background-color: var(--bg-surface);
+            color: var(--ink-primary);
+            overflow: hidden;
+        }
+
+        .wiki-dialog::backdrop {
+            background: rgba(8, 9, 11, 0.85);
+        }
+
+        .wiki-dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .wiki-dialog-caption {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .wiki-dialog-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wiki-dialog-btn {
+            padding: 5px 11px;
+            border-radius: 2px;
+            border: 1px solid var(--hairline-strong);
+            background-color: var(--bg-surface-hover);
+            color: var(--ink-primary);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .wiki-dialog-btn:hover {
+            border-color: var(--accent-border);
+        }
+
+        .wiki-dialog-body {
+            padding: 14px;
+            max-height: calc(92vh - 58px);
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            background-color: var(--bg-canvas);
+        }
+
+        .wiki-dialog-body img {
+            max-width: 100%;
+            max-height: calc(92vh - 96px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media (max-width: 960px) {
+            .wiki-cat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .wiki-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .wiki-rail {
+                display: none;
+            }
+
+            .wiki-mobile-toc {
+                display: block;
+            }
+
+            .wiki-article {
+                padding: 22px 20px 28px;
+            }
+
+            .wiki-infobox {
+                float: none;
+                width: 100%;
+                margin: 0 0 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wiki-cat-grid,
+            .wiki-featured-grid,
+            .wiki-directory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wiki-article-search {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .wiki-cat-card,
+            .wiki-cat-bg,
+            .wiki-entry-card,
+            .wiki-chip,
+            .wiki-search-input {
+                transition: none !important;
+            }
+
+            .wiki-cat-card:hover .wiki-cat-bg {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">跳至正文</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="mc.html" class="brand">YzwCraft</a>
+
+            <div class="nav-cluster">
+                <nav aria-label="MC 主导航">
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">主站</a></li>
+                        <li><a href="mc.html">首页</a></li>
+                        <li><a href="news.html">新闻</a></li>
+                        <li class="nav-dropdown">
+                            <a href="wiki.html" class="active">百科</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="wiki.html?cat=industry">工业</a></li>
+                                <li><a href="wiki.html?cat=build">建筑</a></li>
+                                <li><a href="wiki.html?cat=transport">交通</a></li>
+                                <li><a href="wiki.html?cat=region">区域</a></li>
+                                <li><a href="wiki.html?cat=plugin">插件</a></li>
+                                <li><a href="wiki.html?cat=culture">文化</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="map.html">地图室</a></li>
+                        <li><a href="history.html">历史</a></li>
+                        <li><a href="gallery.html">图册</a></li>
+                        <li><a href="faq.html">常见问题</a></li>
+                    </ul>
+                </nav>
+
+                <a href="mc-admin.html" class="nav-admin">管理后台</a>
+
+                <button type="button" class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="page-main wiki-main">
+        <div class="container" id="wikiApp"></div>
+    </main>
+
+    <dialog class="wiki-dialog" id="wikiImgDialog" aria-labelledby="wikiDialogCaption">
+        <div class="wiki-dialog-head">
+            <span class="wiki-dialog-caption" id="wikiDialogCaption">图片详情</span>
+            <div class="wiki-dialog-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="wiki-dialog-btn" id="wikiDialogRaw">查看原图</a>
+                <button type="button" class="wiki-dialog-btn" id="wikiDialogClose">关闭</button>
+            </div>
+        </div>
+        <div class="wiki-dialog-body">
+            <img src="" alt="" id="wikiDialogImg">
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2024 - 2026 YzwCraft. 本服务器与 Mojang / Microsoft 无关。</span>
+            <div class="footer-links">
+                <a href="mc.html">返回首页</a>
+                <a href="mc-admin.html?tab=wiki">管理百科</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        hamburger.addEventListener('click', () => {
+            setMenuOpen(!navLinks.classList.contains('open'));
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
+
+        const REMOTE_WIKI_URLS = [
+            'https://ojolm.icu/data/mc-wiki.json',
+            'https://sijjjhvv23.github.io/yzw/data/mc-wiki.json',
+            'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/data/mc-wiki.json'
+        ];
+        const RAW_ASSET_PREFIX = 'https://raw.githubusercontent.com/sijjjhvv23/yzw/main/';
+
+        document.addEventListener('error', (e) => {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            const orig = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+            if (!orig || img.dataset.fallbackApplied === '1' || /^https?:/i.test(orig) || orig.includes('..')) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = RAW_ASSET_PREFIX + orig.replace(/^\/+/, '');
+        }, true);
+
+        const DEFAULT_WIKI_DATA = {
+  "updatedAt": "2026-12-10T14:15:00.000Z",
+  "categories": [
+    {
+      "id": "industry",
+      "label": "工业",
+      "desc": "生电设施、自动仓库与三次工业革命",
+      "image": "images/intro/industry.jpg"
+    },
+    {
+      "id": "build",
+      "label": "建筑",
+      "desc": "地标建筑、景观美学与杂化工程",
+      "image": "images/intro/build.jpg"
+    },
+    {
+      "id": "transport",
+      "label": "交通",
+      "desc": "地铁线路网、光速船与枢纽站点",
+      "image": "images/intro/transport.jpg"
+    },
+    {
+      "id": "region",
+      "label": "区域",
+      "desc": "十大建成区划与片区地理风貌",
+      "image": "images/intro/region.jpg"
+    },
+    {
+      "id": "plugin",
+      "label": "插件",
+      "desc": "服务端生态、辅助工具与进服规范",
+      "image": "images/intro/plugin.jpg"
+    },
+    {
+      "id": "culture",
+      "label": "文化",
+      "desc": "研制丸社群传统、命名梗与大事件",
+      "image": "images/intro/culture.jpg"
+    }
+  ],
+  "entries": [
+    {
+      "slug": "hybridization",
+      "title": "杂化工程",
+      "aliases": [
+        "sp3",
+        "sp3学",
+        "道路杂化"
+      ],
+      "category": "build",
+      "tags": [
+        "城市规划",
+        "景观美化",
+        "2026"
+      ],
+      "summary": "杂化工程（群内常戏称为 sp3 或 sp3学）是 YzwCraft 服务器自 2026 年 7 月起推进的系统性城镇美化工程。该工程在各片区主干石板路铺设完成后，通过多材质混铺、地形高低落差微调与植被小品串联，将原本孤立分散的单体建筑整合为自然、有“人味”的整体城镇。",
+      "updatedAt": "2026-12-10",
+      "author": "lxy, 1c39f49769",
+      "featured": true,
+      "infobox": {
+        "title": "杂化工程",
+        "image": "images/history/2026-11-15-java-shader-city.jpg",
+        "caption": "2026 年 11 月实装光影后的主城区风貌",
+        "rows": [
+          {
+            "label": "别称",
+            "value": "sp3、sp3学"
+          },
+          {
+            "label": "提出时间",
+            "value": "2026 年 7 月 12 日（ojolm 试点）"
+          },
+          {
+            "label": "核心模式",
+            "value": "石板路铺设 + 分区精细杂化"
+          },
+          {
+            "label": "主要发起人",
+            "value": "lxy、1c39f49769"
+          },
+          {
+            "label": "后勤配置",
+            "value": "15 盒九大类标准化杂化潜影盒"
+          },
+          {
+            "label": "重点推进区",
+            "value": "ojolm（宝瓶口）、主城区、市集区、晨曦酒庄区"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "词源与提出背景"
+        },
+        {
+          "type": "p",
+          "text": "“杂化”一方面指用多种石材、泥土与植被方块混合铺装以打破单调纹理，另一方面被成员戏称为化学名词“sp3 杂化轨道”，并将相应的城镇规划学习称为“sp3学”。"
+        },
+        {
+          "type": "p",
+          "text": "2026 年 8 月 8 日，lxy 与 1c39f49769 在对照海滨小镇规划实例后复盘了服务器早期建设的痛点：早年部分建筑群偏重功能性、相互孤立，形似多份孤立教程拼凑，尤其大平原北地势过于平坦，缺乏高低落差与细节过渡。为此，二人确立了以道路、楼梯与过渡景观连接建筑集群的改造原则。"
+        },
+        {
+          "type": "h2",
+          "text": "施工模式与建材体系"
+        },
+        {
+          "type": "p",
+          "text": "杂化工程沿用 ojolm（宝瓶口）片区确立的“石板路+杂化”标准流程：先铺通片区主干石板道路与地下连通通道，再划定分区逐块推进细化装饰，并酌情清理或迁移影响观感的旧功能装置（如 8 月 19 日原地拆除旧刷雪机）。"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "多材质路面与边缘过渡：混用多种石砖、沙土、草方块与阶梯，制造路面纹理与轻微地形起伏。",
+            "植物与自然景观细节：在刷花机旁补齐野花簇与樱花簇清单，并于水边和林地搭配枯叶堆、垂滴叶、花卉与溪岸驳岸。",
+            "生活化市政小品：增设路灯、小型公园（如主城区教堂公园）与庭院边界，提升区域“人味”。",
+            "标准化杂化盒后勤：2026 年 8 月 12 日，lxy 将 18 个杂化施工潜影盒整理压缩为 15 盒，涵盖花箱（3）、石箱（4）、木箱（2）、草箱（1）、红石箱（1）、石英箱（1）、水域箱（1）、杂物箱（1）与沙土箱（1）共 9 大类。"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "推进阶段"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "日期",
+            "区域 / 环节",
+            "阶段性成果"
+          ],
+          "rows": [
+            [
+              "2026-07-12",
+              "ojolm（宝瓶口）",
+              "lxy 开展道路杂化与装潢，确立“石板路+杂化”全服样板。"
+            ],
+            [
+              "2026-07-31",
+              "刷花机与协作试点",
+              "1c39f49769 补全花卉索引列表并开始参与杂化美化。"
+            ],
+            [
+              "2026-08-04",
+              "主城区",
+              "lxy 与 1c39f49769 完成主城区石板道路铺设并落成教堂公园，正式拉开主城区杂化序幕。"
+            ],
+            [
+              "2026-08-08 至 08-12",
+              "理念与后勤成型",
+              "完成设计复盘与枯叶堆等建材增补，并定型 15 盒分类杂化盒补给体系。"
+            ],
+            [
+              "2026-08-26",
+              "市集南",
+              "lxy 完工铁路展览馆历史厅后开启市集南杂化工程。"
+            ],
+            [
+              "2026-11-19",
+              "市集区",
+              "市集区铺路工程结束，正式进入分区逐块杂化阶段。"
+            ],
+            [
+              "2026-12-05",
+              "晨曦酒庄区",
+              "lxy 开启晨曦酒庄区杂化工程，整治片区早期“散装”风貌。"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "2026 年 11 月 21 日服务器年度工程盘点中，“杂化”与“[[十区地理与建成区概览|各主要新区建设]]”并列成为 2026 年核心主题，并与[[代表性地标建筑]]、[[轨道交通与光速船网络]]共同塑造了十区都会化面貌。"
+        }
+      ],
+      "related": [
+        "landmarks",
+        "regions-overview",
+        "transit-network"
+      ],
+      "references": [
+        {
+          "label": "服务器新闻 #5：生存服掀起暑期建设热潮",
+          "url": "news-detail.html?id=5"
+        },
+        {
+          "label": "YzwCraft 历史编年史（2026.07 — 2026.12）",
+          "url": "history.html"
+        }
+      ]
+    },
+    {
+      "slug": "landmarks",
+      "title": "代表性地标建筑",
+      "aliases": [
+        "地标建筑",
+        "著名建筑"
+      ],
+      "category": "build",
+      "tags": [
+        "地标",
+        "中式园林",
+        "高塔"
+      ],
+      "summary": "随着服务器进入“统筹规划 · 十区都会”时期，主城区、市集区、园林区与潘多拉城陆续落成一批兼顾视觉辨识度与公共功能的大型地标建筑，逐渐改变了早年“三大火柴盒”为主的单一聚落格局。",
+      "updatedAt": "2026-12-10",
+      "author": "lxy, xyb, 1c39f49769, fish",
+      "featured": false,
+      "infobox": {
+        "title": "代表性地标建筑",
+        "image": "images/history/2026-08-15-ojolm-tower.jpg",
+        "caption": "2026 年 8 月完工的 ojolm 瞭望塔与栈道",
+        "rows": [
+          {
+            "label": "所属类别",
+            "value": "建筑与景观工程"
+          },
+          {
+            "label": "代表高塔",
+            "value": "ojolm 瞭望塔、承影塔、盘龙哨塔、绯烟楼"
+          },
+          {
+            "label": "中式园林组群",
+            "value": "怿劾园、逊嘉苑、五号桥、四合院"
+          },
+          {
+            "label": "公共广场与场馆",
+            "value": "微软广场（市集广场）、教堂公园、展览馆、铁路文化展览馆"
+          },
+          {
+            "label": "大型单体",
+            "value": "潘多拉城竞技场、滨海酒店"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "主城与市集区高塔与公共广场"
+        },
+        {
+          "type": "p",
+          "text": "2026 年下半年，主城区与市集区迎来高度与天际线重塑。8 月 15 日，lxy 设计并建成 ojolm 瞭望塔，内部配备水电梯与高空观景平台，并以木栈道直连樱花庄园湖面；10 月 23 日，lxy 将 1c39f49769 于 9 月 6 日修建的主城地标高塔正式定名为“承影塔”。"
+        },
+        {
+          "type": "img",
+          "src": "images/history/2026-10-23-chengying-tower.jpg",
+          "caption": "2026 年 10 月定名的市集区地标“承影塔”"
+        },
+        {
+          "type": "p",
+          "text": "在公共开放空间方面，主城区于 2026 年 8 月 4 日伴随主干道铺设落成教堂公园，配合[[杂化工程]]营造街区生活气息；市集区核心的微软广场（又称市集广场）于 8 月 30 日动工、10 月 2 日正式竣工，形成市集南北之间的地标缓冲枢纽。"
+        },
+        {
+          "type": "h2",
+          "text": "园林区中式建筑集群"
+        },
+        {
+          "type": "p",
+          "text": "园林区汇集了服务器最密集的中式传统建筑群。2026 年 7 月底至 10 月下旬，xyb 先后建成怿劾园与逊嘉苑；8 月 3 日，lxy 修成横跨水面的五号桥（五桥），将园林区中式建筑群与 ojolm 片区串联成整体。同区内还坐落有四合院、盘龙哨塔与古漫寺等风貌节点。"
+        },
+        {
+          "type": "h2",
+          "text": "潘多拉城与金沙滩新兴地标"
+        },
+        {
+          "type": "p",
+          "text": "在西部片区，原竞技场区于 2026 年 8 月 5 日随着彩虹信标完工正式更名为“[[潘多拉城]]”，其中竞技场单体占地面积超过主城区总和，并配有 fish 与 1c39f49769 联合建成的海景灯条观景台。而在南部金沙滩，icu 修建的滨海酒店与 fbw 修建的 svv 小屋确立了海滨片区的聚落起点，与[[十区地理与建成区概览]]中的十区布局相互呼应。"
+        }
+      ],
+      "related": [
+        "hybridization",
+        "regions-overview",
+        "transit-network"
+      ],
+      "references": [
+        {
+          "label": "主要建成区域导览图（地图室）",
+          "url": "map.html"
+        },
+        {
+          "label": "服务器新闻 #5：园林区与潘多拉城建设报道",
+          "url": "news-detail.html?id=5"
+        }
+      ]
+    },
+    {
+      "slug": "industry-system",
+      "title": "工业区与生电自动化体系",
+      "aliases": [
+        "工业体系",
+        "新工业区",
+        "旧工业区",
+        "第三次工业革命"
+      ],
+      "category": "industry",
+      "tags": [
+        "生电",
+        "自动化",
+        "资源产线"
+      ],
+      "summary": "YzwCraft 的工业体系围绕“旧工业区—新工业区”双核演变，历经三次“工业革命”的产能跃升，并辅以新近建成的农耕控制枢纽与专业交易所，为全服城市化与[[杂化工程]]提供稳定的建材与物资保障。",
+      "updatedAt": "2026-12-10",
+      "author": "1c39f49769, xyb, lxy",
+      "featured": true,
+      "infobox": {
+        "title": "工业区与生电体系",
+        "image": "images/intro/industry.jpg",
+        "caption": "服务器生电产线与工业集群示意",
+        "rows": [
+          {
+            "label": "核心工业片区",
+            "value": "旧工业区、新工业区"
+          },
+          {
+            "label": "配套枢纽",
+            "value": "农耕控制枢纽（晨曦酒庄区东）、石英交易所"
+          },
+          {
+            "label": "标志性产线",
+            "value": "全重力刷沙机、多核骨粉机、新猪人塔、自动云杉树场"
+          },
+          {
+            "label": "经济制度",
+            "value": "公有制资源共享（《社会规则》）"
+          },
+          {
+            "label": "实时工业地图",
+            "value": "地图室提供 nind-v1.1 导览图"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "两次迁建与三次工业革命"
+        },
+        {
+          "type": "p",
+          "text": "服务器开荒初期，xyb 即启动第一个五年/五周工业化规划，在旧工业区搭建了早期火药塔、海带机与猪人塔，并经过“第二次工业革命”（红沙南湖苦力怕塔与刷铁机等项目）满足初期建材需求。2025 年春夏起，1c39f49769 在远离主城的远端片区主导建设新工业区，伴随全重力方块刷沙机、多核骨粉机（每秒约 2 个骨粉）、配备潜影盒打包机的新猪人塔与猪灵交易机投产，工业产线规模大幅扩张，被玩家称为“第三次工业革命”。"
+        },
+        {
+          "type": "img",
+          "src": "images/maps/nind-v1.1-preview.jpg",
+          "caption": "工业导览图预览（nind-v1.1，完整原图可在地图室下载）"
+        },
+        {
+          "type": "h2",
+          "text": "2026 年功能区延伸"
+        },
+        {
+          "type": "p",
+          "text": "进入 2026 年，工业设施开始兼顾建筑风貌与片区协同："
+        },
+        {
+          "type": "ul",
+          "items": [
+            "农耕控制枢纽：2026 年 7 月 11 日起由 1c39f49769 在晨曦酒庄区东部建造、7 月 18 日完工，占地约 71x40 格，采用半下沉现代风格，既提供集中农作与刷花列表支持，也串联起光速船、11 号线与旧工业区通道。",
+            "专业建材产线：7 月相继建成烈焰人塔、自动云杉树场、平原晶塔与地下通道新蜂场；8 月于主城北建成石英交易所。",
+            "市集工坊配套：fish 于市集南村民交易所旁修建灯火工坊与红石工坊，补足装饰灯具与红石原件供给。"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "运行与防误触规范"
+        },
+        {
+          "type": "p",
+          "text": "为保证服务端 TPS 稳定（配合[[服务端架构与常用插件]]中的 TPS 监控与清理策略），高实体密度机器（如刷沙机、刷怪塔、树场）严禁长时间无人值守挂机或超负荷刷取，此前曾发生过因实体溢出与刷物品机制讨论而制定的《工业设备使用守则》与《严禁刷物品决议》。"
+        }
+      ],
+      "related": [
+        "transit-network",
+        "regions-overview",
+        "server-plugins"
+      ],
+      "references": [
+        {
+          "label": "工业导览图 v1.1（地图室）",
+          "url": "map.html"
+        },
+        {
+          "label": "服务器新闻 #1：晨曦酒庄区开启农耕控制枢纽建设",
+          "url": "news-detail.html?id=1"
+        }
+      ]
+    },
+    {
+      "slug": "transit-network",
+      "title": "轨道交通与光速船网络",
+      "aliases": [
+        "地铁网",
+        "光速船",
+        "铁路系统"
+      ],
+      "category": "transport",
+      "tags": [
+        "地铁",
+        "光速船",
+        "枢纽"
+      ],
+      "summary": "以早期 1—11 号地铁网为骨架、2025 年后高速灵魂沙“光速船”特快线为干道，YzwCraft 构建起覆盖十大建成区与新旧工业区的复合轨道交通体系，并形成了以《地铁乘坐守则》与铁路文化展览馆为代表的铁路精神文化。",
+      "updatedAt": "2026-12-10",
+      "author": "lxy, xyb, 1c39f49769, jizai",
+      "featured": true,
+      "infobox": {
+        "title": "轨道交通与光速船网络",
+        "image": "images/intro/transport.jpg",
+        "caption": "地铁线路与高速水路网络",
+        "rows": [
+          {
+            "label": "地铁体系",
+            "value": "1—11 号线（含早期三线与扩展网络）"
+          },
+          {
+            "label": "特快网络",
+            "value": "光速船 E 线 / S 线体系（灵魂沙水路方案）"
+          },
+          {
+            "label": "核心枢纽",
+            "value": "家站、市集南站、红沙南站、新工业区站"
+          },
+          {
+            "label": "代表场馆",
+            "value": "铁路文化展览馆（历史厅等）"
+          },
+          {
+            "label": "导览图版本",
+            "value": "metro-v4.4（可在地图室下载原图）"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "地铁 1—11 号线演进"
+        },
+        {
+          "type": "p",
+          "text": "2023—2024 年“创世开疆 · 路网初成”时期，服务器围绕主城“家”与旧工业区、海畔村、合欢村陆续铺设 1 至 11 号早期地铁网络，形成各区块通达的基础骨架。2026 年随着光速船与地面城镇化推进，部分与光速船重叠或穿村影响观感的低效支线（如 6 号线部分路段、8 号线家至沙湖站、11 号线部分支线等）被陆续优化调整或改为观光线路。"
+        },
+        {
+          "type": "img",
+          "src": "images/maps/metro-v4.4-preview.jpg",
+          "caption": "最新轨道交通导览图预览（metro-v4.4，完整原图可在地图室下载）"
+        },
+        {
+          "type": "h2",
+          "text": "灵魂沙光速船与地下化改造"
+        },
+        {
+          "type": "p",
+          "text": "2025 年 8 月，lxy 联合 xyb、jizai 弃用高成本蓝冰方案，转而实测并立项采用高性价比灵魂沙方案的“光速船”特快网络，开通 E10（家—红沙南）、E11（红沙南—新工业区）与 E20（市集南—新工业区，单程约 1000 格）三条大线，一期总长约 2200 格。"
+        },
+        {
+          "type": "p",
+          "text": "2026 年起，针对早期高架水路穿村割裂地表景观的问题，lxy 启动光速船地下化上下坡与高延迟宽容 90 度转弯系统研发：市集南光速船地下线实现去程约 26 秒、回程约 30 秒稳定通车，并新建仿沈阳站砖石风格综合枢纽站；随后确立 S 编号体系（S1、S2 线），并于 8 月将光速船延伸至烟花广场，配合地面拆除恢复工程改善了地面风貌。"
+        },
+        {
+          "type": "h2",
+          "text": "运维与铁路精神"
+        },
+        {
+          "type": "p",
+          "text": "2026 年 11 月 22 日，1c39f49769 与 icu 曾通过实时地图排查并清理 11 号线海蜇刷怪塔对应海域堆积的溺尸，根治了光速船穿行卡顿问题。此外，lxy 于 2026 年 8 月在市集区兴建铁路文化展览馆记录历代站台与线路变迁，成为[[研制丸社群与服务器文化]]的重要载体。"
+        }
+      ],
+      "related": [
+        "industry-system",
+        "regions-overview",
+        "landmarks"
+      ],
+      "references": [
+        {
+          "label": "轨道交通导览图 v4.4（地图室）",
+          "url": "map.html"
+        },
+        {
+          "label": "YzwCraft 编年史中的铁路与光速船节点",
+          "url": "history.html"
+        }
+      ]
+    },
+    {
+      "slug": "regions-overview",
+      "title": "十区地理与建成区概览",
+      "aliases": [
+        "十大建成区",
+        "区划",
+        "十区都会"
+      ],
+      "category": "region",
+      "tags": [
+        "地理",
+        "区划",
+        "导览"
+      ],
+      "summary": "自 2026 年 7 月 30 日金沙滩随滨海酒店立项正式设区后，YzwCraft 形成“十大建成区”地理格局。2026 年 11 月中旬全服普查显示，十大片区及周边共统计有 63 处主要建筑地标。",
+      "updatedAt": "2026-12-10",
+      "author": "lxy, 全体成员",
+      "featured": true,
+      "infobox": {
+        "title": "十大建成区概览",
+        "image": "images/intro/region.jpg",
+        "caption": "十大建成区建筑与地理风貌",
+        "rows": [
+          {
+            "label": "建成区总数",
+            "value": "10 个主要区域"
+          },
+          {
+            "label": "地标普查数",
+            "value": "63 处建筑地标（2026.11 统计）"
+          },
+          {
+            "label": "核心繁华区",
+            "value": "主城区、市集区"
+          },
+          {
+            "label": "最新设区",
+            "value": "金沙滩（2026-07-30 第 10 区）"
+          },
+          {
+            "label": "配套图纸",
+            "value": "mid-1.1 建成区域导览图、实时网页大地图"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "十大建成区分布清单"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "区域名称",
+            "片区定位",
+            "代表地标与设施"
+          ],
+          "rows": [
+            [
+              "主城区",
+              "创世起源与核心行政聚落",
+              "家站、The Cube、旧地图室、教堂、教堂公园、牧场、ojolm 瞭望塔、水上信标塔"
+            ],
+            [
+              "市集区",
+              "交易中心与综合服务都会区",
+              "微软广场（市集广场）、市集南站、承影塔、铁路文化展览馆、图书馆、灯火/红石/石木工坊"
+            ],
+            [
+              "园林区",
+              "中式亭台与水乡园林聚落",
+              "怿劾园、逊嘉苑、五号桥、四合院、盘龙哨塔、古漫寺"
+            ],
+            [
+              "晨曦酒庄区",
+              "居住、现代别墅与东部农耕枢纽",
+              "晨曦酒庄、现代别墅、大棚、农耕控制枢纽、warm 信标塔、原金合欢林北遗址"
+            ],
+            [
+              "竹林沙区",
+              "樱花主题湖畔生态区",
+              "樱花庄园、樱花庄园站、中式塔楼、湖上小船"
+            ],
+            [
+              "潘多拉城",
+              "西北部巨构与沙漠都会规划区（原竞技场区）",
+              "竞技场、竞技场观景台、沙漠神殿、彩虹信标、红沙南站"
+            ],
+            [
+              "金沙滩",
+              "南部海滨休闲新区（第 10 个建成区）",
+              "滨海酒店、svv 小屋"
+            ],
+            [
+              "西港新城",
+              "西南拓展片区与雕塑公园",
+              "西港别墅、西港公园雕像、西南山站"
+            ],
+            [
+              "旧工业区",
+              "早期自动化设施发源地",
+              "旧火药塔、旧仙人掌机等初代基础产线"
+            ],
+            [
+              "新工业区",
+              "远端高产能生电制造中心",
+              "刷沙机、多核骨粉机、新猪人塔、猪灵交易所、自动白桦树场"
+            ]
+          ]
+        },
+        {
+          "type": "img",
+          "src": "images/maps/mid-1.1-preview.jpg",
+          "caption": "主要建成区域导览图预览（mid-1.1）"
+        },
+        {
+          "type": "h2",
+          "text": "跨区统筹与风貌演进"
+        },
+        {
+          "type": "p",
+          "text": "各片区之间通过[[轨道交通与光速船网络]]实现秒级或分钟级通达。进入 2026 年下半年后，开发重心由早期“跑马圈地建单体”转向分区美化与城市缝合——通过[[杂化工程]]对主城区、市集区、晨曦酒庄区等已建成片区开展路面统一与生态穿插，并在[[代表性地标建筑]]带动下逐步提升全图景观连贯度。"
+        }
+      ],
+      "related": [
+        "landmarks",
+        "hybridization",
+        "transit-network"
+      ],
+      "references": [
+        {
+          "label": "主要建成区域导览图 v1.1（地图室）",
+          "url": "map.html"
+        },
+        {
+          "label": "世界实时网页大地图（111.228.37.161:5110）",
+          "url": "http://111.228.37.161:5110"
+        }
+      ]
+    },
+    {
+      "slug": "server-plugins",
+      "title": "服务端架构与常用插件",
+      "aliases": [
+        "LeviLamina",
+        "进服说明",
+        "实时大地图"
+      ],
+      "category": "plugin",
+      "tags": [
+        "运维",
+        "插件",
+        "基岩版"
+      ],
+      "summary": "YzwCraft 运行在国际基岩版服务端平台 LeviLamina 之上，历经本地宿主机、NAS、京东云与高配云服务器迁移，配合 TPS 监控、自动备份、交互式网页大地图与官网管理后台保障长期稳定运行。",
+      "updatedAt": "2026-12-10",
+      "author": "lxy, Gemini AI",
+      "featured": false,
+      "infobox": {
+        "title": "服务端与插件生态",
+        "image": "images/history/2026-11-29-web-map-v2.jpg",
+        "caption": "2026 年 11 月上线的新版高德式交互网页实时大地图",
+        "rows": [
+          {
+            "label": "游戏版本",
+            "value": "国际基岩版 26.60.05（仅正版微软账号）"
+          },
+          {
+            "label": "服务端核心",
+            "value": "LeviLamina（支持插件扩展）"
+          },
+          {
+            "label": "推荐启动器",
+            "value": "LeviLauncher（多版本隔离防自动更新）"
+          },
+          {
+            "label": "连接地址",
+            "value": "111.228.37.161:19132（裸 IP 直连）"
+          },
+          {
+            "label": "网页实时地图",
+            "value": "111.228.37.161:5110"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "客户端版本与进服环境"
+        },
+        {
+          "type": "p",
+          "text": "服务器明确运行国际基岩版（不支持网易版或 Java 版）。由于服务端依赖 LeviLamina 插件生态，往往在游戏大版本发布后等待插件适配再统一切换版本。为避免微软商店自动升级导致版本不匹配，玩家通常使用 LeviLauncher 启动器管理独立游戏版本。"
+        },
+        {
+          "type": "p",
+          "text": "2026 年 11 月 14 日升级至 26.60.05 版本后，因游戏全面启用全新 NetherNet 网络协议及国内未备案域名 HTTP 信令拦截限制，服务器停用了原域名 ojolm.dog，统一改为裸 IP 111.228.37.161（默认端口 19132）直连；受该协议与 iOS 网络策略影响，iOS 端玩家暂无法通过裸 IP 进入，建议使用 Windows 或 Android 客户端。"
+        },
+        {
+          "type": "h2",
+          "text": "核心运维插件与网页生态"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "实时网页大地图：2026 年 2 月初版上线，11 月 29 日升级为高德式交互网页大地图（111.228.37.161:5110），支持实时浏览区块地形与地标坐标。",
+            "性能监控与故障排查：部署 TPS 监控插件辅助定位卡顿；2026 年 8 月 1 日曾查明并清除占用 11GB 内存的云服务器监控插件，显著改善全服流畅度。",
+            "自动备份与安全防护：历经 2026 年 2 月高速穿区块反作弊误判事件后升级自动备份插件，结合公有制《社会规则》保障存档安全。",
+            "Java 光影兼容：2026 年 11 月 15 日成功在基岩版跑通加载 Java 光影，兼顾流畅帧率与实景渲染表现。"
+          ]
+        }
+      ],
+      "related": [
+        "industry-system",
+        "server-culture"
+      ],
+      "references": [
+        {
+          "label": "常见问题解答（版本与连接说明）",
+          "url": "faq.html"
+        },
+        {
+          "label": "服务器新闻 #6：26.60 版本进服方式调整说明",
+          "url": "news-detail.html?id=6"
+        }
+      ]
+    },
+    {
+      "slug": "server-culture",
+      "title": "研制丸社群与服务器文化",
+      "aliases": [
+        "研制丸",
+        "ojolm",
+        "MMGA",
+        "三大精神"
+      ],
+      "category": "culture",
+      "tags": [
+        "社群",
+        "史记",
+        "周年庆"
+      ],
+      "summary": "YzwCraft 起源于 2023 年 8 月 6 日创世存档，8 月 8 日确立“研制丸（Yzw）”创始小群。三年多来积累了“三大精神”、五周计划、MMGA 复兴运动、ojolm 抽象地名梗以及《MC 史记》编年史等独特社群文化。",
+      "updatedAt": "2026-12-10",
+      "author": "lxy, xyb, 全体成员",
+      "featured": false,
+      "infobox": {
+        "title": "研制丸社群与文化",
+        "image": "images/history/2026-08-07-anniv3-fireworks.jpg",
+        "caption": "2026 年 8 月 7 日服务器三周年庆典烟花留念",
+        "rows": [
+          {
+            "label": "开服创世日",
+            "value": "2023 年 8 月 6 日（8 月 8 日为周年纪念日）"
+          },
+          {
+            "label": "社群名称",
+            "value": "研制丸（Yzw / YzwCraft）"
+          },
+          {
+            "label": "三大精神",
+            "value": "晨曦酒庄精神、工业革命精神、铁路精神"
+          },
+          {
+            "label": "治图机制",
+            "value": "五周计划与周期述职"
+          },
+          {
+            "label": "官网域名",
+            "value": "ojolm.icu（整合 MC 与 PUBG 分区）"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "三大精神与公有制规则"
+        },
+        {
+          "type": "quote",
+          "text": "我们的精神：晨曦酒庄精神、工业革命精神、铁路精神。",
+          "cite": "2024 年 5 月群公告《社会规则》修订版"
+        },
+        {
+          "type": "p",
+          "text": "2024 年 5 月经历群际冲突与制度重塑后，xyb 在群公告中成文《地铁乘坐守则》《社会规则》与公有制经济制度，确定公共设施与[[工业区与生电自动化体系]]产出的共享原则。同年秋季升入高中后，受学业影响经历短暂休眠，随后由 icu 喊出“Make Minecraft Great Again（MMGA）”推动全员重振主服建设。"
+        },
+        {
+          "type": "h2",
+          "text": "五周计划与史记编年史"
+        },
+        {
+          "type": "p",
+          "text": "自 2026 年 3 月起，lxy 引入“五周计划”机制并手写落笔一至四期工作清单，辅以周期性“述职”复盘建设节奏。与此同时，群内长期保持“记史”传统，系统梳理 2023 年 8 月至 2026 年 12 月共四个时期、两百余个日期节点的完整编年史，连同《新闻》与本《百科》共同托管于综合官网。"
+        },
+        {
+          "type": "h2",
+          "text": "命名传统：从“东南西北”到 ojolm"
+        },
+        {
+          "type": "p",
+          "text": "群成员在日常讨论中总结出服务器地名的“四大命名法”：早期的东南西北地理方位法（如旧工业区、新工业区），与后期充满群内用典的“ojolm（宝瓶口）”“怿劾园”“逊嘉苑”等抽象命名。“ojolm”一词更在存档中兼具三重含义：一台机器、一个片区与一条道路，并最终成为官网域名 ojolm.icu 的由来。"
+        }
+      ],
+      "related": [
+        "hybridization",
+        "landmarks",
+        "regions-overview"
+      ],
+      "references": [
+        {
+          "label": "YzwCraft 历史编年史",
+          "url": "history.html"
+        },
+        {
+          "label": "服务器新闻列表",
+          "url": "news.html"
+        }
+      ]
+    }
+  ]
+};
+
+        let wikiData = structuredClone(DEFAULT_WIKI_DATA);
+        let activeCat = 'all';
+        let activeSlug = '';
+        let searchQuery = '';
+        let tocObserver = null;
+
+        function escapeHTML(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeImageSrc(raw) {
+            const src = String(raw || '').trim();
+            if (!src) return '';
+            if (/^https?:\/\//i.test(src)) return src;
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src)) return '';
+            if (src.includes('..')) return '';
+            return src.replace(/^\/+/, '');
+        }
+
+        function normalizeRefUrl(raw) {
+            const u = String(raw || '').trim();
+            if (!u) return '';
+            if (/^https?:\/\//i.test(u)) return u;
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u) || u.includes('..')) return '';
+            return u.replace(/^\/+/, '');
+        }
+
+        function getCategoryMap() {
+            const map = new Map();
+            (wikiData.categories || []).forEach(c => map.set(c.id, c));
+            return map;
+        }
+
+        function findEntryByKey(rawKey) {
+            const key = String(rawKey || '').trim().toLowerCase();
+            if (!key) return null;
+            return (wikiData.entries || []).find(entry => {
+                if (String(entry.slug || '').toLowerCase() === key) return true;
+                if (String(entry.title || '').toLowerCase() === key) return true;
+                return (entry.aliases || []).some(a => String(a || '').toLowerCase() === key);
+            }) || null;
+        }
+
+        function renderWikiRichText(rawText) {
+            const str = String(rawText ?? '');
+            const re = /\[\[([^\[\]]+?)\]\]/g;
+            let out = '';
+            let lastIdx = 0;
+            let m;
+            while ((m = re.exec(str)) !== null) {
+                if (m.index > lastIdx) {
+                    out += escapeHTML(str.slice(lastIdx, m.index));
+                }
+                const inner = m[1];
+                const pipeIdx = inner.indexOf('|');
+                const targetRaw = (pipeIdx >= 0 ? inner.slice(0, pipeIdx) : inner).trim();
+                const displayRaw = (pipeIdx >= 0 ? inner.slice(pipeIdx + 1) : inner).trim();
+                const matched = findEntryByKey(targetRaw);
+                if (matched) {
+                    out += `<a href="wiki.html?slug=${encodeURIComponent(matched.slug)}" class="wiki-link" data-wiki-slug="${escapeHTML(matched.slug)}">${escapeHTML(displayRaw || matched.title)}</a>`;
+                } else {
+                    const createUrl = 'mc-admin.html?tab=wiki&createTitle=' + encodeURIComponent(targetRaw);
+                    out += `<a href="${escapeHTML(createUrl)}" class="wiki-link-missing" title="词条尚未创建，管理员可点击前往新建">${escapeHTML(displayRaw || targetRaw)}</a>`;
+                }
+                lastIdx = re.lastIndex;
+            }
+            if (lastIdx < str.length) {
+                out += escapeHTML(str.slice(lastIdx));
+            }
+            return out;
+        }
+
+        function getEntrySearchBlob(entry) {
+            const parts = [
+                entry.title || '',
+                (entry.aliases || []).join(' '),
+                (entry.tags || []).join(' '),
+                entry.summary || ''
+            ];
+            (entry.blocks || []).forEach(b => {
+                if (b.text) parts.push(b.text);
+                if (Array.isArray(b.items)) parts.push(b.items.join(' '));
+                if (Array.isArray(b.headers)) parts.push(b.headers.join(' '));
+                if (Array.isArray(b.rows)) b.rows.forEach(r => parts.push((r || []).join(' ')));
+                if (b.caption) parts.push(b.caption);
+            });
+            return parts.join(' ').toLowerCase();
+        }
+
+        function searchEntries(query, catFilter = 'all') {
+            const q = String(query || '').trim().toLowerCase();
+            return (wikiData.entries || []).filter(entry => {
+                if (catFilter && catFilter !== 'all' && entry.category !== catFilter) return false;
+                if (!q) return true;
+                return getEntrySearchBlob(entry).includes(q);
+            });
+        }
+
+        function navigateToWiki(opts = {}, pushHistory = true) {
+            activeSlug = opts.slug || '';
+            activeCat = opts.cat || 'all';
+            if (typeof opts.query === 'string') searchQuery = opts.query;
+
+            const params = new URLSearchParams();
+            if (activeSlug) params.set('slug', activeSlug);
+            else if (activeCat && activeCat !== 'all') params.set('cat', activeCat);
+            const qs = params.toString();
+            const nextUrl = qs ? `wiki.html?${qs}` : 'wiki.html';
+
+            if (pushHistory && typeof history !== 'undefined' && typeof history.pushState === 'function') {
+                try {
+                    if (typeof location === 'undefined' || location.protocol !== 'file:') {
+                        history.pushState({ slug: activeSlug, cat: activeCat }, '', nextUrl);
+                    }
+                } catch (_) {}
+            }
+
+            renderWikiView();
+            if (typeof window.scrollTo === 'function') {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+        }
+
+        function buildArticleBlocksAndToc(blocks) {
+            const toc = [];
+            let h2Idx = 0;
+            let h3Idx = 0;
+            const htmlParts = [];
+
+            (blocks || []).forEach((block) => {
+                if (!block || typeof block !== 'object') return;
+                if (block.type === 'h2') {
+                    h2Idx += 1;
+                    h3Idx = 0;
+                    const hid = `sec-${h2Idx}`;
+                    const text = String(block.text || '').trim();
+                    toc.push({ id: hid, num: String(h2Idx), text, level: 2 });
+                    htmlParts.push(`<h2 class="wiki-h2" id="${hid}"><span class="wiki-h2-num">${h2Idx}</span>${escapeHTML(text)}</h2>`);
+                } else if (block.type === 'h3') {
+                    h3Idx += 1;
+                    const hid = `sec-${h2Idx || 1}-${h3Idx}`;
+                    const text = String(block.text || '').trim();
+                    const num = `${h2Idx || 1}.${h3Idx}`;
+                    toc.push({ id: hid, num, text, level: 3 });
+                    htmlParts.push(`<h3 class="wiki-h3" id="${hid}">${escapeHTML(num + ' ' + text)}</h3>`);
+                } else if (block.type === 'p') {
+                    htmlParts.push(`<p class="wiki-p">${renderWikiRichText(block.text || '')}</p>`);
+                } else if (block.type === 'ul') {
+                    const items = (block.items || []).map(it => `<li>${renderWikiRichText(it)}</li>`).join('');
+                    htmlParts.push(`<ul class="wiki-ul">${items}</ul>`);
+                } else if (block.type === 'quote') {
+                    const cite = block.cite ? `<cite>${escapeHTML(block.cite)}</cite>` : '';
+                    htmlParts.push(`<blockquote class="wiki-quote">${renderWikiRichText(block.text || '')}${cite}</blockquote>`);
+                } else if (block.type === 'table') {
+                    const headers = Array.isArray(block.headers) ? block.headers : [];
+                    const rows = Array.isArray(block.rows) ? block.rows : [];
+                    const thead = headers.length
+                        ? `<thead><tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead>`
+                        : '';
+                    const tbody = rows.map(row =>
+                        `<tr>${(row || []).map(cell => `<td>${renderWikiRichText(cell)}</td>`).join('')}</tr>`
+                    ).join('');
+                    htmlParts.push(`<div class="wiki-table-wrap"><table class="wiki-table">${thead}<tbody>${tbody}</tbody></table></div>`);
+                } else if (block.type === 'img') {
+                    const src = normalizeImageSrc(block.src);
+                    if (src) {
+                        const cap = String(block.caption || '').trim();
+                        const capHtml = cap ? `<figcaption>${escapeHTML(cap)}</figcaption>` : '';
+                        htmlParts.push(`
+                            <figure class="wiki-figure">
+                                <button type="button" class="wiki-figure-btn" data-open-img="${escapeHTML(src)}" data-open-caption="${escapeHTML(cap || '百科插图')}">
+                                    <img src="${escapeHTML(src)}" data-orig-src="${escapeHTML(src)}" alt="${escapeHTML(cap || '百科插图')}" loading="lazy" decoding="async">
+                                </button>
+                                ${capHtml}
+                            </figure>
+                        `);
+                    }
+                }
+            });
+
+            return { toc, bodyHtml: htmlParts.join('') };
+        }
+
+        function setupSearchWidget(inputId, dropdownId) {
+            const input = document.getElementById(inputId);
+            const dropdown = document.getElementById(dropdownId);
+            if (!input || !dropdown) return;
+            let activeIdx = -1;
+
+            function renderSuggestions() {
+                const q = input.value.trim();
+                if (!q) {
+                    dropdown.hidden = true;
+                    dropdown.innerHTML = '';
+                    activeIdx = -1;
+                    return;
+                }
+                const matches = searchEntries(q, 'all').slice(0, 8);
+                const catMap = getCategoryMap();
+                if (matches.length === 0) {
+                    dropdown.innerHTML = `<div class="wiki-suggest-item"><div class="wiki-suggest-title">未找到“${escapeHTML(q)}”</div><div class="wiki-suggest-desc">可前往管理后台新建该百科词条</div></div>`;
+                    dropdown.hidden = false;
+                    activeIdx = -1;
+                    return;
+                }
+                dropdown.innerHTML = matches.map((m, idx) => {
+                    const cat = catMap.get(m.category);
+                    return `
+                        <button type="button" class="wiki-suggest-item${idx === activeIdx ? ' is-active' : ''}" role="option" data-suggest-slug="${escapeHTML(m.slug)}">
+                            <div class="wiki-suggest-head">
+                                <span class="wiki-suggest-title">${escapeHTML(m.title)}</span>
+                                <span class="wiki-suggest-cat">${escapeHTML(cat ? cat.label : m.category)}</span>
+                            </div>
+                            <div class="wiki-suggest-desc">${escapeHTML(m.summary || '')}</div>
+                        </button>
+                    `;
+                }).join('');
+                dropdown.hidden = false;
+            }
+
+            input.addEventListener('input', () => {
+                activeIdx = -1;
+                renderSuggestions();
+                if (!activeSlug && inputId === 'wikiSearchInput') {
+                    searchQuery = input.value || '';
+                    renderPortalDirectoryOnly();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                const items = Array.from(dropdown.querySelectorAll('[data-suggest-slug]'));
+                if (e.key === 'ArrowDown' && items.length) {
+                    e.preventDefault();
+                    activeIdx = (activeIdx + 1) % items.length;
+                    items.forEach((it, i) => it.classList.toggle('is-active', i === activeIdx));
+                } else if (e.key === 'ArrowUp' && items.length) {
+                    e.preventDefault();
+                    activeIdx = activeIdx <= 0 ? items.length - 1 : activeIdx - 1;
+                    items.forEach((it, i) => it.classList.toggle('is-active', i === activeIdx));
+                } else if (e.key === 'Enter') {
+                    if (activeIdx >= 0 && items[activeIdx]) {
+                        e.preventDefault();
+                        const s = items[activeIdx].getAttribute('data-suggest-slug');
+                        dropdown.hidden = true;
+                        if (s) navigateToWiki({ slug: s });
+                    } else if (items.length === 1) {
+                        e.preventDefault();
+                        const s = items[0].getAttribute('data-suggest-slug');
+                        dropdown.hidden = true;
+                        if (s) navigateToWiki({ slug: s });
+                    }
+                } else if (e.key === 'Escape') {
+                    dropdown.hidden = true;
+                }
+            });
+
+            dropdown.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-suggest-slug]');
+                if (!btn) return;
+                const slug = btn.getAttribute('data-suggest-slug');
+                dropdown.hidden = true;
+                if (slug) navigateToWiki({ slug });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.hidden = true;
+                }
+            });
+        }
+
+        function renderEntryCardHtml(entry, catMap) {
+            const cat = catMap.get(entry.category);
+            const aliases = (entry.aliases || []).length
+                ? `<div class="wiki-entry-aliases">又称：${escapeHTML(entry.aliases.join(' / '))}</div>`
+                : '';
+            const tags = (entry.tags || []).map(t => `<span class="wiki-tag">${escapeHTML(t)}</span>`).join('');
+            return `
+                <a href="wiki.html?slug=${encodeURIComponent(entry.slug)}" class="wiki-entry-card" data-wiki-slug="${escapeHTML(entry.slug)}">
+                    <div class="wiki-entry-kicker">
+                        <span>${escapeHTML(cat ? cat.label : entry.category)}</span>
+                        <span class="wiki-entry-date">${escapeHTML(entry.updatedAt || '')}</span>
+                    </div>
+                    <div class="wiki-entry-title">${escapeHTML(entry.title)}</div>
+                    ${aliases}
+                    <p class="wiki-entry-summary">${escapeHTML(entry.summary || '')}</p>
+                    <div class="wiki-tag-row">${tags}</div>
+                </a>
+            `;
+        }
+
+        function renderPortalDirectoryOnly() {
+            const target = document.getElementById('wikiPortalResults');
+            if (!target) return;
+            const catMap = getCategoryMap();
+            const q = searchQuery.trim();
+            const filtered = searchEntries(q, activeCat);
+            const stats = document.getElementById('wikiStatsNote');
+            if (stats) {
+                stats.textContent = `显示 ${filtered.length} / ${(wikiData.entries || []).length} 个词条`;
+            }
+
+            if (filtered.length === 0) {
+                target.innerHTML = `<div class="wiki-empty-box">未找到匹配的百科词条，请更换关键词或分类筛选。</div>`;
+                return;
+            }
+
+            if (activeCat === 'all' && !q) {
+                const featured = filtered.filter(e => e.featured);
+                const featuredHtml = featured.length ? `
+                    <div class="wiki-section-head">
+                        <h2>推荐词条</h2>
+                        <span>核心档案与重点机制</span>
+                    </div>
+                    <div class="wiki-featured-grid">
+                        ${featured.map(e => renderEntryCardHtml(e, catMap)).join('')}
+                    </div>
+                ` : '';
+
+                const groupedHtml = (wikiData.categories || []).map(cat => {
+                    const list = filtered.filter(e => e.category === cat.id);
+                    if (list.length === 0) return '';
+                    return `
+                        <section class="wiki-dir-group">
+                            <div class="wiki-dir-group-head">
+                                <a href="wiki.html?cat=${encodeURIComponent(cat.id)}" data-wiki-cat="${escapeHTML(cat.id)}">${escapeHTML(cat.label)}</a>
+                                <span>${list.length} 条</span>
+                            </div>
+                            ${list.map(e => `
+                                <a href="wiki.html?slug=${encodeURIComponent(e.slug)}" class="wiki-dir-item" data-wiki-slug="${escapeHTML(e.slug)}">
+                                    <div class="wiki-dir-item-title">${escapeHTML(e.title)}</div>
+                                    <div class="wiki-dir-item-desc">${escapeHTML(e.summary || '')}</div>
+                                </a>
+                            `).join('')}
+                        </section>
+                    `;
+                }).join('');
+
+                target.innerHTML = `
+                    ${featuredHtml}
+                    <div class="wiki-section-head">
+                        <h2>全部分类索引</h2>
+                        <span>共 ${filtered.length} 篇词条</span>
+                    </div>
+                    <div class="wiki-directory-grid">${groupedHtml}</div>
+                `;
+            } else {
+                const activeCatObj = catMap.get(activeCat);
+                const heading = q
+                    ? `检索结果：“${q}”`
+                    : (activeCatObj ? `${activeCatObj.label}分类词条` : '词条列表');
+                target.innerHTML = `
+                    <div class="wiki-section-head">
+                        <h2>${escapeHTML(heading)}</h2>
+                        <span>共 ${filtered.length} 篇</span>
+                    </div>
+                    <div class="wiki-featured-grid">
+                        ${filtered.map(e => renderEntryCardHtml(e, catMap)).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function renderPortalView() {
+            const app = document.getElementById('wikiApp');
+            const cats = wikiData.categories || [];
+            const entries = wikiData.entries || [];
+            document.title = '服务器百科 - YzwCraft';
+
+            const catCardsHtml = cats.map(cat => {
+                const count = entries.filter(e => e.category === cat.id).length;
+                const imgSrc = normalizeImageSrc(cat.image) || 'images/intro/build.jpg';
+                const isSel = activeCat === cat.id;
+                return `
+                    <a href="wiki.html?cat=${encodeURIComponent(cat.id)}"
+                       class="wiki-cat-card${isSel ? ' is-selected' : ''}"
+                       data-wiki-cat="${escapeHTML(cat.id)}">
+                        <div class="wiki-cat-bg" style="background-image: url(${escapeHTML(imgSrc)}), linear-gradient(150deg, #1f2822 0%, #15171a 100%);" aria-hidden="true"></div>
+                        <div class="wiki-cat-overlay" aria-hidden="true"></div>
+                        <div class="wiki-cat-content">
+                            <div class="wiki-cat-top">
+                                <span class="wiki-cat-name">${escapeHTML(cat.label)}</span>
+                                <span class="wiki-cat-count">${count} 词条</span>
+                            </div>
+                            <p class="wiki-cat-desc">${escapeHTML(cat.desc || '')}</p>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            const chipsHtml = [
+                `<button type="button" class="wiki-chip${activeCat === 'all' ? ' is-active' : ''}" data-filter-cat="all">全部 (${entries.length})</button>`,
+                ...cats.map(c => {
+                    const count = entries.filter(e => e.category === c.id).length;
+                    return `<button type="button" class="wiki-chip${activeCat === c.id ? ' is-active' : ''}" data-filter-cat="${escapeHTML(c.id)}">${escapeHTML(c.label)} (${count})</button>`;
+                })
+            ].join('');
+
+            app.innerHTML = `
+                <div class="wiki-hero-bar">
+                    <div class="wiki-hero-title">
+                        <h1>YzwCraft 服务器百科</h1>
+                        <p>收录工业生电、地标建筑、交通脉络、十大建成区、服务端插件与社群文化档案</p>
+                    </div>
+                    <div class="wiki-portal-actions">
+                        <div class="wiki-search-box">
+                            <input type="search" class="wiki-search-input" id="wikiSearchInput" value="${escapeHTML(searchQuery)}" placeholder="搜索词条名、别称或正文关键词..." aria-label="搜索百科词条">
+                            <div class="wiki-search-dropdown" id="wikiSearchDropdown" role="listbox" hidden></div>
+                        </div>
+                        <a href="mc-admin.html?tab=wiki&new=1" class="wiki-action-btn">+ 新建词条</a>
+                    </div>
+                </div>
+
+                <div class="wiki-cat-grid">${catCardsHtml}</div>
+
+                <div class="wiki-filter-bar">
+                    <div class="wiki-chip-row" id="wikiCatChips">${chipsHtml}</div>
+                    <span class="wiki-stats-note" id="wikiStatsNote"></span>
+                </div>
+
+                <div id="wikiPortalResults"></div>
+            `;
+
+            setupSearchWidget('wikiSearchInput', 'wikiSearchDropdown');
+            renderPortalDirectoryOnly();
+
+            document.getElementById('wikiCatChips').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-filter-cat]');
+                if (!btn) return;
+                const nextCat = btn.getAttribute('data-filter-cat') || 'all';
+                navigateToWiki({ cat: nextCat });
+            });
+        }
+
+        function attachTocObserver() {
+            if (tocObserver) {
+                tocObserver.disconnect();
+                tocObserver = null;
+            }
+            if (typeof IntersectionObserver !== 'function') return;
+            const headings = Array.from(document.querySelectorAll('.wiki-prose .wiki-h2, .wiki-prose .wiki-h3'));
+            const tocLinks = Array.from(document.querySelectorAll('#wikiDesktopToc .wiki-toc-link'));
+            if (!headings.length || !tocLinks.length) return;
+
+            tocObserver = new IntersectionObserver((entries) => {
+                const visible = entries.filter(en => en.isIntersecting);
+                if (!visible.length) return;
+                const activeId = visible[0].target.id;
+                tocLinks.forEach(a => a.classList.toggle('toc-active', a.getAttribute('href') === '#' + activeId));
+            }, { rootMargin: '-84px 0px -65% 0px', threshold: 0.1 });
+
+            headings.forEach(h => tocObserver.observe(h));
+        }
+
+        function renderArticleView(slug) {
+            const app = document.getElementById('wikiApp');
+            const entry = findEntryByKey(slug);
+            const catMap = getCategoryMap();
+
+            if (!entry) {
+                document.title = '未找到词条 - YzwCraft 百科';
+                app.innerHTML = `
+                    <div class="wiki-article-bar">
+                        <nav class="wiki-breadcrumb" aria-label="面包屑">
+                            <a href="wiki.html" data-wiki-cat="all">百科首页</a>
+                            <span>/</span>
+                            <span class="wiki-breadcrumb-current">词条未收录</span>
+                        </nav>
+                    </div>
+                    <div class="wiki-empty-box">
+                        <h1 style="font-size: 1.375rem; color: var(--ink-primary); margin-bottom: 10px;">尚未收录词条“${escapeHTML(slug)}”</h1>
+                        <p style="margin-bottom: 18px;">该词条目前尚未创建，你可以返回百科首页或前往管理后台添加该词条。</p>
+                        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                            <a href="wiki.html" class="wiki-edit-btn" data-wiki-cat="all">返回百科首页</a>
+                            <a href="mc-admin.html?tab=wiki&createTitle=${encodeURIComponent(slug)}" class="wiki-action-btn">+ 去后台创建此词条</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const cat = catMap.get(entry.category);
+            const catLabel = cat ? cat.label : entry.category;
+            document.title = `${entry.title} - YzwCraft 百科`;
+
+            const { toc, bodyHtml } = buildArticleBlocksAndToc(entry.blocks || []);
+            const tocItemsHtml = toc.length
+                ? toc.map(item => `<a href="#${escapeHTML(item.id)}" class="wiki-toc-link${item.level === 3 ? ' is-sub' : ''}">${escapeHTML(item.num + ' ' + item.text)}</a>`).join('')
+                : '<span style="font-size:12px; color:var(--ink-muted);">本词条暂无二级章节</span>';
+
+            const siblings = (wikiData.entries || []).filter(e => e.category === entry.category);
+            const siblingsHtml = siblings.map(s => `
+                <a href="wiki.html?slug=${encodeURIComponent(s.slug)}" class="wiki-sibling-link${s.slug === entry.slug ? ' is-current' : ''}" data-wiki-slug="${escapeHTML(s.slug)}">
+                    ${escapeHTML(s.title)}
+                </a>
+            `).join('');
+
+            let infoboxHtml = '';
+            const ib = entry.infobox;
+            if (ib && (ib.title || ib.image || (Array.isArray(ib.rows) && ib.rows.length))) {
+                const ibImg = normalizeImageSrc(ib.image);
+                const ibFig = ibImg ? `
+                    <figure class="wiki-infobox-figure">
+                        <button type="button" class="wiki-infobox-img-btn" data-open-img="${escapeHTML(ibImg)}" data-open-caption="${escapeHTML(ib.caption || entry.title)}">
+                            <img src="${escapeHTML(ibImg)}" data-orig-src="${escapeHTML(ibImg)}" alt="${escapeHTML(ib.caption || entry.title)}" decoding="async">
+                        </button>
+                        ${ib.caption ? `<figcaption class="wiki-infobox-caption">${escapeHTML(ib.caption)}</figcaption>` : ''}
+                    </figure>
+                ` : '';
+                const ibRows = (ib.rows || []).filter(r => r && (r.label || r.value)).map(r => `
+                    <div class="wiki-infobox-row">
+                        <div class="wiki-infobox-label">${escapeHTML(r.label || '')}</div>
+                        <div class="wiki-infobox-value">${renderWikiRichText(r.value || '')}</div>
+                    </div>
+                `).join('');
+                infoboxHtml = `
+                    <aside class="wiki-infobox" aria-label="词条信息框">
+                        <div class="wiki-infobox-head">${escapeHTML(ib.title || entry.title)}</div>
+                        ${ibFig}
+                        <div class="wiki-infobox-rows">${ibRows}</div>
+                    </aside>
+                `;
+            }
+
+            const relatedEntries = (entry.related || []).map(rSlug => findEntryByKey(rSlug)).filter(Boolean);
+            const relatedHtml = relatedEntries.length ? `
+                <section class="wiki-bottom-section">
+                    <h2>参见</h2>
+                    <ul class="wiki-ul">
+                        ${relatedEntries.map(r => `<li><a href="wiki.html?slug=${encodeURIComponent(r.slug)}" class="wiki-link" data-wiki-slug="${escapeHTML(r.slug)}">${escapeHTML(r.title)}</a></li>`).join('')}
+                    </ul>
+                </section>
+            ` : '';
+
+            const refs = (entry.references || []).filter(rf => rf && rf.label);
+            const refsHtml = refs.length ? `
+                <section class="wiki-bottom-section">
+                    <h2>参考资料</h2>
+                    <ol class="wiki-ref-list">
+                        ${refs.map(rf => {
+                            const safeUrl = normalizeRefUrl(rf.url);
+                            if (safeUrl) {
+                                const isExt = /^https?:\/\//i.test(safeUrl);
+                                return `<li><a href="${escapeHTML(safeUrl)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHTML(rf.label)}</a></li>`;
+                            }
+                            return `<li>${escapeHTML(rf.label)}</li>`;
+                        }).join('')}
+                    </ol>
+                </section>
+            ` : '';
+
+            const aliasesText = (entry.aliases || []).length ? `<span>别称：${escapeHTML(entry.aliases.join(' / '))}</span>` : '';
+            const authorText = entry.author ? `<span>整理：${escapeHTML(entry.author)}</span>` : '';
+            const tagsHtml = (entry.tags || []).map(t => `<span class="wiki-tag">${escapeHTML(t)}</span>`).join('');
+
+            app.innerHTML = `
+                <div class="wiki-article-bar">
+                    <nav class="wiki-breadcrumb" aria-label="面包屑">
+                        <a href="wiki.html" data-wiki-cat="all">百科首页</a>
+                        <span>/</span>
+                        <a href="wiki.html?cat=${encodeURIComponent(entry.category)}" data-wiki-cat="${escapeHTML(entry.category)}">${escapeHTML(catLabel)}</a>
+                        <span>/</span>
+                        <span class="wiki-breadcrumb-current">${escapeHTML(entry.title)}</span>
+                    </nav>
+                    <div class="wiki-article-tools">
+                        <div class="wiki-search-box wiki-article-search">
+                            <input type="search" class="wiki-search-input" id="wikiArticleSearch" placeholder="跳转其他词条..." aria-label="跳转其他词条">
+                            <div class="wiki-search-dropdown" id="wikiArticleDropdown" role="listbox" hidden></div>
+                        </div>
+                        <a href="mc-admin.html?tab=wiki&slug=${encodeURIComponent(entry.slug)}" class="wiki-edit-btn">编辑此词条</a>
+                    </div>
+                </div>
+
+                <div class="wiki-layout">
+                    <aside class="wiki-rail" aria-label="词条目录与同分类导航">
+                        <div class="wiki-rail-card">
+                            <div class="wiki-rail-title">目录</div>
+                            <nav class="wiki-toc-list" id="wikiDesktopToc">${tocItemsHtml}</nav>
+                        </div>
+                        <div class="wiki-rail-card">
+                            <div class="wiki-rail-title">同分类：${escapeHTML(catLabel)}</div>
+                            <div>${siblingsHtml}</div>
+                        </div>
+                    </aside>
+
+                    <article class="wiki-article">
+                        <header class="wiki-article-header">
+                            <h1 class="wiki-article-title">${escapeHTML(entry.title)}</h1>
+                            <div class="wiki-article-meta">
+                                <span class="wiki-meta-cat">分类：${escapeHTML(catLabel)}</span>
+                                ${aliasesText}
+                                ${authorText}
+                                <span>更新日期：${escapeHTML(entry.updatedAt || '')}</span>
+                            </div>
+                        </header>
+
+                        <details class="wiki-mobile-toc">
+                            <summary>展开本文目录 (${toc.length})</summary>
+                            <nav class="wiki-toc-list">${tocItemsHtml}</nav>
+                        </details>
+
+                        <div class="wiki-prose">
+                            ${infoboxHtml}
+                            <p class="wiki-lead">${renderWikiRichText(entry.summary || '')}</p>
+                            ${bodyHtml}
+                        </div>
+
+                        ${relatedHtml}
+                        ${refsHtml}
+
+                        <div class="wiki-catbar">
+                            <span>分类：<a href="wiki.html?cat=${encodeURIComponent(entry.category)}" data-wiki-cat="${escapeHTML(entry.category)}">${escapeHTML(catLabel)}</a></span>
+                            ${tagsHtml}
+                        </div>
+                    </article>
+                </div>
+            `;
+
+            setupSearchWidget('wikiArticleSearch', 'wikiArticleDropdown');
+            attachTocObserver();
+        }
+
+        function renderWikiView() {
+            if (activeSlug) {
+                renderArticleView(activeSlug);
+            } else {
+                renderPortalView();
+            }
+        }
+
+        // Lightbox dialog & link delegation
+        const wikiDialog = document.getElementById('wikiImgDialog');
+        const wikiDialogImg = document.getElementById('wikiDialogImg');
+        const wikiDialogCaption = document.getElementById('wikiDialogCaption');
+        const wikiDialogRaw = document.getElementById('wikiDialogRaw');
+        document.getElementById('wikiDialogClose').addEventListener('click', () => wikiDialog.close());
+        wikiDialog.addEventListener('click', (e) => {
+            if (e.target === wikiDialog) wikiDialog.close();
+        });
+
+        document.getElementById('wikiApp').addEventListener('click', (e) => {
+            const imgBtn = e.target.closest('[data-open-img]');
+            if (imgBtn) {
+                const src = normalizeImageSrc(imgBtn.getAttribute('data-open-img'));
+                const cap = imgBtn.getAttribute('data-open-caption') || '百科插图';
+                if (src) {
+                    wikiDialogImg.dataset.fallbackApplied = '';
+                    wikiDialogImg.setAttribute('data-orig-src', src);
+                    wikiDialogImg.src = src;
+                    wikiDialogImg.alt = cap;
+                    wikiDialogCaption.textContent = cap;
+                    wikiDialogRaw.href = src;
+                    if (typeof wikiDialog.showModal === 'function') {
+                        wikiDialog.showModal();
+                    } else {
+                        window.open(src, '_blank', 'noopener,noreferrer');
+                    }
+                }
+                return;
+            }
+
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const slugLink = e.target.closest('[data-wiki-slug]');
+            if (slugLink) {
+                e.preventDefault();
+                navigateToWiki({ slug: slugLink.getAttribute('data-wiki-slug') || '' });
+                return;
+            }
+
+            const catLink = e.target.closest('[data-wiki-cat]');
+            if (catLink) {
+                e.preventDefault();
+                const targetCat = catLink.getAttribute('data-wiki-cat') || 'all';
+                if (!activeSlug && activeCat === targetCat && targetCat !== 'all') {
+                    navigateToWiki({ cat: 'all' });
+                } else {
+                    navigateToWiki({ cat: targetCat });
+                }
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            const params = new URLSearchParams(window.location.search || '');
+            activeSlug = params.get('slug') || '';
+            activeCat = params.get('cat') || 'all';
+            renderWikiView();
+        });
+
+        async function syncLiveWikiData() {
+            const proto = typeof location !== 'undefined' ? location.protocol : '';
+            if (typeof fetch !== 'function' || !['http:', 'https:', 'file:'].includes(proto)) return;
+            const urls = proto === 'file:'
+                ? REMOTE_WIKI_URLS
+                : ['data/mc-wiki.json', ...REMOTE_WIKI_URLS];
+            for (const url of urls) {
+                try {
+                    const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    if (data && Array.isArray(data.categories) && Array.isArray(data.entries)) {
+                        wikiData = data;
+                        renderWikiView();
+                        break;
+                    }
+                } catch (_) {}
+            }
+        }
+
+        // Init from URL params
+        (function initWikiPage() {
+            const params = new URLSearchParams(window.location.search || '');
+            activeSlug = params.get('slug') || '';
+            activeCat = params.get('cat') || 'all';
+            renderWikiView();
+            syncLiveWikiData();
+        })();
+    </script>
+</body>
+</html>

@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $repoRoot
 
-$protectedJsonPaths = @('data/pubg-data.json', 'data/mc-news.json', 'data/mc-history.json')
+$protectedJsonPaths = @('data/pubg-data.json', 'data/mc-news.json', 'data/mc-history.json', 'data/mc-wiki.json')
 
 function Invoke-Git {
     param([Parameter(Mandatory = $true)][string[]]$ArgsList)
@@ -35,7 +35,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $repoRoot '.git'))) {
 $branch = (& git rev-parse --abbrev-ref HEAD 2>$null).Trim()
 if (-not $branch) { $branch = 'main' }
 
-# 1. 检查本地是否改动了已跟踪的线上后台 JSON（pubg-data.json / mc-news.json / mc-history.json），防止误覆盖线上数据
+# 1. 检查本地是否改动了已跟踪的线上后台 JSON（pubg-data.json / mc-news.json / mc-history.json / mc-wiki.json），防止误覆盖线上数据
 $modifiedTrackedJson = @()
 foreach ($jsonPath in $protectedJsonPaths) {
     $trackedList = (& git ls-files -- $jsonPath)
