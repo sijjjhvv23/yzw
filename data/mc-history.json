@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:02:23.332Z",
+  "updatedAt": "2026-12-25T16:51:53.482Z",
   "eras": [
     {
       "id": "era-4",
@@ -3884,6 +3884,19 @@
         {
           "cat": "transport",
           "text": "lxy 开启晨曦酒庄区杂化工程。"
+        }
+      ]
+    },
+    {
+      "id": 243,
+      "date": "2026-12-26",
+      "displayYear": "2026年",
+      "displayDate": "12月26日",
+      "era": "era-4",
+      "events": [
+        {
+          "cat": "build",
+          "text": "lxy 建成市集南音符盒地上广场"
         }
       ]
     }
