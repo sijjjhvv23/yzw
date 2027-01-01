@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:27:10.583Z",
+  "updatedAt": "2027-01-01T14:31:38.118Z",
   "scores": {
     "players": [
       "Bearshopen （admin）",
@@ -139,6 +139,12 @@
       }
     ],
     "records": [
+      {
+        "type": "settlement",
+        "date": "2027-01-01",
+        "note": "2026年第四季度积分结算",
+        "clearGold": true
+      },
       {
         "type": "classic",
         "date": "2027-01-01",
